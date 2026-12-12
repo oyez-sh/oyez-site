@@ -5,7 +5,7 @@ import { asMarkdown } from "../docs/markdown";
 import { ordered } from "../docs/pages";
 
 export const GET: APIRoute = async ({ site }) => {
-  const base = site ?? new URL("https://oyez.baussart.me");
+  const base = site ?? new URL("https://oyez.sh");
   const docs = await ordered();
   // Each doc a level down, under the file's own title; a fence's lines (a shell comment) left be.
   const demote = (markdown: string) => {

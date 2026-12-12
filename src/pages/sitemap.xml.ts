@@ -5,7 +5,7 @@ import { lastChanged, shallowBoundary } from "../docs/git";
 import { href, ordered } from "../docs/pages";
 
 export const GET: APIRoute = async ({ site }) => {
-  const base = site ?? new URL("https://oyez.baussart.me");
+  const base = site ?? new URL("https://oyez.sh");
   const root = fileURLToPath(new URL("../..", import.meta.url));
   const oldest = await shallowBoundary(root);
   const landing = await lastChanged(root, ["src/pages/index.astro", "src/sections"], oldest);

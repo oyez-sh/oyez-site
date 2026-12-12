@@ -11,6 +11,6 @@ export const getStaticPaths = (async () =>
   }))) satisfies GetStaticPaths;
 
 export const GET: APIRoute<{ doc: Doc }> = ({ props, site }) =>
-  new Response(asMarkdown(props.doc, site ?? new URL("https://oyez.baussart.me")), {
+  new Response(asMarkdown(props.doc, site ?? new URL("https://oyez.sh")), {
     headers: { "content-type": "text/markdown; charset=utf-8" },
   });

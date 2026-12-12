@@ -223,7 +223,7 @@ it, `oyez.sh – Oh, Yeah.`
 - **Button:** Download for Mac, large, and the install command beside it (the page's only other
   blue).
 - **Footer:** the wordmark, `OYEZ.`, across the whole width; under a bone rule, the page's
-  sections; GitHub, Changelog, @oyez (pending L0 calls 1 and 4, L9); oyez.sh (pending L0 call 1),
+  sections; GitHub, Changelog, @oyez (pending L0 calls 1 and 4, L9); oyez.sh,
   Made in Saint-Ouen, bisous. © 2026. No tagline. The address reads `oyez.sh – Oh, Yeah.`
 
 ---
@@ -251,11 +251,11 @@ it, `oyez.sh – Oh, Yeah.`
 
 1. ~~The name and the domain~~ **Answered (David, 11 December 2026): the name is oyez**, written
    `oyez` as a word and OYEZ at full volume (the oyez repo's `positioning.md` §7 rule 9 and §8).
-   The domain is `oyez.sh`, free when checked on 11 December and **to buy** (David; about USD 31
-   the first year at Porkbun, 47 after, if it is not premium-priced). The trademark search
+   The domain is `oyez.sh`, **bought** by David at OVH on 12 December 2026; the site is served
+   from it, and `www.oyez.sh` and `oyez.baussart.me` redirect to it (308). The trademark search
    (classes 9 and 42) is a lawyer's, before the launch. Atelier was dropped for its namesakes in
    the category (`atelier.so`, `atelier.dev`, `bipa-app/atelier`) and its taken domains. The page
-   says oyez (`landing-page/site-goes-loud`); the address and the cask wait on the domain.
+   says oyez (`landing-page/site-goes-loud`) and lives at `oyez.sh`; the cask waits on item 3.
 2. Price words: "free for individuals" as a promise or a direction.
 3. Download path: the Homebrew cask name, and early access until M6.1 (signing) lands.
 4. Each performance number, measured on the release build on a stated Mac.

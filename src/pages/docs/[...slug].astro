@@ -26,7 +26,7 @@ interface Props {
 const { doc, docs } = Astro.props;
 const { Content, headings } = await render(doc);
 const path = href(doc);
-const site = Astro.site ?? new URL("https://oyez.baussart.me");
+const site = Astro.site ?? new URL("https://oyez.sh");
 const url = new URL(path, site).href;
 const at = docs.indexOf(doc);
 const previous = docs[at - 1];

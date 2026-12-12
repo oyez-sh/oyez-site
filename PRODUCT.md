@@ -64,8 +64,8 @@ orchestration", not "AI IDE").
 - No AI of its own, no cloud runs, no tracking or telemetry; no plugins, git panel or browser.
 - Native: Rust, GPUI, `alacritty_terminal`. Performance numbers are said only once measured on the
   release build on a stated Mac (pending).
-- Undecided, marked pending on the page: the domain (`oyez.sh`, to buy), the Homebrew cask and
-  download path (signing lands in M6.1), each measured number, open source or not, the GitHub and
+- The domain is `oyez.sh` (bought 12 December 2026).
+- Undecided, marked pending on the page: the Homebrew cask and download path (signing lands in M6.1), each measured number, open source or not, the GitHub and
   social links.
 - The page (this repo): static Astro, no UI or CSS framework, the Content-Security-Policy self
   only, fonts self-hosted, no third-party scripts, client JavaScript only where the product moves.

@@ -34,7 +34,7 @@ const {
   kind = "website",
   data = [],
 } = Astro.props;
-const site = Astro.site ?? new URL("https://oyez.baussart.me");
+const site = Astro.site ?? new URL("https://oyez.sh");
 const canonical = path === undefined ? undefined : new URL(path, site).href;
 const card = new URL(image, site).href;
 

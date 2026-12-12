@@ -5,8 +5,9 @@ import { feedback } from "./scripts/feedback.mjs";
 // Static output, no adapter: the landing page and the docs are files; nothing needs a server.
 export default defineConfig({
   // The site's address, in this one place: canonical URLs, the sitemap, llms.txt and the Open Graph
-  // cards read it. It moves to https://oyez.sh once the domain is bought (L0 call 1, L9).
-  site: "https://oyez.baussart.me",
+  // cards read it. oyez.sh, bought 12 December 2026 (L0 call 1, L9); www.oyez.sh and
+  // oyez.baussart.me redirect to it (Vercel, 308).
+  site: "https://oyez.sh",
   // One URL a page: /docs/agents/mcp, never /docs/agents/mcp/ beside it. Each page is a file
   // (docs/agents/mcp.html) that Vercel serves without its extension (vercel.json, cleanUrls).
   trailingSlash: "never",

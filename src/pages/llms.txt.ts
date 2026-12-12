@@ -4,7 +4,7 @@ import type { APIRoute } from "astro";
 import { grouped, markdownHref, ordered } from "../docs/pages";
 
 export const GET: APIRoute = async ({ site }) => {
-  const base = site ?? new URL("https://oyez.baussart.me");
+  const base = site ?? new URL("https://oyez.sh");
   const docs = await ordered();
   const lines = [
     "# oyez",

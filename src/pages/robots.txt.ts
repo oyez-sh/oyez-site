@@ -24,7 +24,7 @@ const answerEngines = [
 ];
 
 export const GET: APIRoute = ({ site }) => {
-  const base = site ?? new URL("https://oyez.baussart.me");
+  const base = site ?? new URL("https://oyez.sh");
   const rules = ["Allow: /", "Disallow: /frame"];
   const text = [
     "User-agent: *",

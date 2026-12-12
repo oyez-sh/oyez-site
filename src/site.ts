@@ -14,12 +14,12 @@ export const download: { label: string; href: string | undefined; pending: strin
 
 /**
  * The install command beside the button (oyez repo, brand/studio-brief.md, Part B). The cask is
- * named for the app (positioning.md §8, the name); the domain it goes with is L0 call 1's and the
- * cask L0 call 2's, and none is published yet, so the page marks it pending.
+ * named for the app (positioning.md §8, the name); the cask is L0 call 2's and is not published
+ * yet, so the page marks it pending.
  */
 export const install: { command: string; pending: string | undefined } = {
   command: "brew install --cask oyez",
-  pending: "L0 calls 1 and 2",
+  pending: "L0 call 2",
 };
 
 /**
