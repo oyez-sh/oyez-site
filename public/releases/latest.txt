@@ -1,2 +1,2 @@
-{"version":"0.1.0","headline":"Never leave an agent waiting.","notes":"https://oyez.sh/docs/releases/0.1.0"}
-MEUCIAOLsIIROAhTljdn5Wps3BPRIOLdylMGibMablEnvMmdAiEA68Ssn1KnejYzKTTVCETq9TCgh1+fULcTRxP6glT/h2o=
+{"version":"0.1.1","headline":"Close the window and your agents keep working. oyez stays in the menu bar, and says which one waits on you.","notes":"https://oyez.sh/docs/releases/0.1.1","earlier":[{"version":"0.1.0","headline":"Never leave an agent waiting."}]}
+MEQCIE+OxcGSVbkKrgc4Cx22VjrTPKtzAT5ekOZQ+YsdoqyFAiBN8REMLINad+3BbFevzrzryc+8YfEc0OfI3pCrmJTQIw==
