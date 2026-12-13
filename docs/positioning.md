@@ -50,9 +50,10 @@ keep the sections' old places.
   its own terminals, branch and markdown file, and **one dot, everywhere, tells you which agent is
   working and which is waiting on you.** (the last clause in the primary tone)
 - **Button (the one solid blue):** Download for Mac, in the nav, beside a text link (How it works)
-  and across from the box, as the brand draws a hero. Beside the sub, `brew install --cask oyez`
+  and across from the box, as the brand draws a hero. Beside the sub, `brew install --cask oyez-sh/tap/oyez`
   with a copy button; under it, quiet: `MACOS · FREE FOR INDIVIDUALS`, then Claude Code, Codex, pi
-  and any CLI agent. **confirm** the cask (L0 calls 1 and 2) and the price line (L0 call 3).
+  and any CLI agent. The button gets the latest release's DMG and the cask is in oyez's own tap
+  (L0 call 2, made: David, 13 December 2026); **confirm** the price line (L0 call 3).
 - **Visual** (David, 12 December 2026): the loop, thirty seconds of the app recorded as it runs
   (`docs/video/script.md`): five agents at work; one asks before a migration, ⇧⌘U, `yes`, it
   carries on; another fixes its test, writes its summary and moves its own task to review; it is
@@ -257,7 +258,9 @@ it, `oyez.sh – Oh, Yeah.`
    the category (`atelier.so`, `atelier.dev`, `bipa-app/atelier`) and its taken domains. The page
    says oyez (`landing-page/site-goes-loud`) and lives at `oyez.sh`; the cask waits on item 3.
 2. Price words: "free for individuals" as a promise or a direction.
-3. Download path: the Homebrew cask name, and early access until M6.1 (signing) lands.
+3. ~~Download path~~: made (David, 13 December 2026). The signed DMG of the latest GitHub Release
+   (`releases/latest/download/oyez.dmg`), and `brew install --cask oyez-sh/tap/oyez` until
+   Homebrew's main list takes the cask.
 4. Each performance number, measured on the release build on a stated Mac.
 5. Whether to name competitors anywhere, and each claim about them checked.
 6. Agent logos (trademark use) or names in type only. Recommendation: type only.

@@ -2,24 +2,24 @@
 
 /**
  * The download button's words and target, as the boards draw them (oyez repo, brand/oyez,
- * creative-work, B2-Applied). Pending L0 call 2 (David's): a DMG to early users, a waitlist or the Homebrew
- * cask, until signing lands (M6.1). Until then it leads nowhere and says so (`data-pending`): set
- * `href` when the call is made.
+ * creative-work, B2-Applied). L0 call 2, made (David, 13 December 2026): the signed DMG of the
+ * latest GitHub Release. The address never changes: every release's DMG is `oyez.dmg`, so
+ * `releases/latest/download/oyez.dmg` serves the newest (oyez repo, `docs/plans/signing-and-release.md`).
  */
 export const download: { label: string; href: string | undefined; pending: string | undefined } = {
   label: "Download for Mac",
-  href: undefined,
-  pending: "L0 call 2",
+  href: "https://github.com/xd4v/oyez/releases/latest/download/oyez.dmg",
+  pending: undefined,
 };
 
 /**
  * The install command beside the button (oyez repo, brand/studio-brief.md, Part B). The cask is
- * named for the app (positioning.md §8, the name); the cask is L0 call 2's and is not published
- * yet, so the page marks it pending.
+ * named for the app (positioning.md §8, the name), in oyez's own tap, `oyez-sh/homebrew-tap`,
+ * until Homebrew's main list takes it; then the command is `brew install --cask oyez`.
  */
 export const install: { command: string; pending: string | undefined } = {
-  command: "brew install --cask oyez",
-  pending: "L0 call 2",
+  command: "brew install --cask oyez-sh/tap/oyez",
+  pending: undefined,
 };
 
 /**

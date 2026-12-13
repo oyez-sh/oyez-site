@@ -5,8 +5,6 @@ section: start
 order: 2
 ---
 
-> Not published yet. The download and the Homebrew cask come with the first signed release; this page says how it installs once they do.
-
 ## What do I need?
 
 - A Mac.
@@ -19,16 +17,16 @@ order: 2
 With Homebrew:
 
 ```sh
-brew install --cask oyez
+brew install --cask oyez-sh/tap/oyez
 ```
 
-Or download it, open the disk image, and drag oyez to Applications.
+Or [download it](https://github.com/xd4v/oyez/releases/latest/download/oyez.dmg), open the disk image, and drag oyez to Applications. It is signed and notarized by Apple, built for Apple silicon and Intel Macs, and needs macOS 10.15 or later.
 
 ## Where is the `oyez` command?
 
 Inside the app: `/Applications/oyez.app/Contents/MacOS/oyez`. Every pane oyez opens has it on its `PATH`, and so does every hook a board runs, so in oyez you type `oyez` and it is there.
 
-To use it in another terminal, link it into a folder on your `PATH`, here Homebrew's:
+Installed with Homebrew, it is on your `PATH` already. Installed from the disk image, link it into a folder on your `PATH` to use it in another terminal, here Homebrew's:
 
 ```sh
 ln -s /Applications/oyez.app/Contents/MacOS/oyez /opt/homebrew/bin/oyez
