@@ -7,6 +7,9 @@ export const sections = [
   { id: "automation", title: "Automation" },
   { id: "reference", title: "Reference" },
   { id: "help", title: "Help" },
+  // One page a release, newest first, written by the oyez repo's `cargo xtask release --publish`
+  // with the update feed (public/releases/latest.txt) in the same commit.
+  { id: "releases", title: "Releases" },
 ] as const;
 
 export type SectionId = (typeof sections)[number]["id"];
