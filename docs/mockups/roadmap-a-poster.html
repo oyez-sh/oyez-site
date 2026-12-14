@@ -47,6 +47,8 @@ code{font-family:var(--font);color:var(--bone)}
 .say{position:sticky;top:32px;align-self:start}
 h1{margin:0;color:var(--bone);font:900 var(--size-display-l)/.88 var(--font-display);letter-spacing:var(--tracking-display);text-transform:uppercase;font-feature-settings:"case"}
 .lede{max-width:40ch;margin:28px 0 0;color:var(--bone-lede);font-size:var(--size-lede);line-height:1.6}
+h1 sup{font-size:.32em;vertical-align:top;position:relative;top:.12em;margin-left:.04em}
+.fine{max-width:44ch;margin:16px 0 0;color:var(--bone-quiet);font-size:11px;line-height:1.5}
 .shipped{display:inline-block;margin-top:28px;color:var(--bone);font-size:var(--size-label);text-underline-offset:4px;text-decoration-color:var(--bone-quiet)}
 
 .list{margin:0;padding:0;list-style:none}
@@ -107,8 +109,9 @@ li.draft::after{top:auto;bottom:6px;left:auto;right:0}
     <div class="wrap">
       <div class="inner">
         <div class="say">
-          <h1>What’s coming.</h1>
-          <p class="lede">What oyez does next, in plain words. No dates and no order: we would only be guessing.</p>
+          <h1>What’s coming.<sup>*</sup></h1>
+          <p class="lede">What we'll build next. No dates and no order.</p>
+          <p class="fine">*Subject to change without notice. Features may ship smaller, later or better than described. Agents sold separately.</p>
           <a class="shipped" href="#">What already shipped: the release notes</a>
         </div>
 
@@ -134,7 +137,7 @@ li.draft::after{top:auto;bottom:6px;left:auto;right:0}
           </li>
           <li>
             <h2>Tags</h2>
-            <p>See a task’s tags on its card, filter the board by one, find them with <code>#auth</code>.</p>
+            <p>See a task's tags on its card, filter the board by one, find them with <code>#auth</code>.</p>
           </li>
           <li>
             <h2>Boards in order</h2>
@@ -153,11 +156,6 @@ li.draft::after{top:auto;bottom:6px;left:auto;right:0}
             <h2>Nicer markdown</h2>
             <p>Task files that read better: headings and structure in colour as you write, and a preview set like a
             good page.</p>
-          </li>
-          <li class="draft" data-draft="themes we make, or files you bring?">
-            <h2>Themes</h2>
-            <p>Light, dark, or whichever your Mac is set to. And more of them: Dracula, Solarized and their kind, a dot
-            still meaning the same in each.</p>
           </li>
           <li>
             <h2>Feedback from the app</h2>

@@ -59,6 +59,8 @@ h1{margin:0;color:var(--bone);font:900 clamp(40px,5vw,72px)/.92 var(--font-displ
 .lede{max-width:62ch;margin:24px 0 0;color:var(--bone-lede);font-size:17px;line-height:1.6}
 .lede a{color:var(--bone);text-underline-offset:4px;text-decoration-color:var(--bone-quiet)}
 
+h1 sup{font-size:.32em;vertical-align:top;position:relative;top:.12em;margin-left:.04em}
+.fine{max-width:62ch;margin:14px 0 0;color:var(--bone-quiet);font-size:11px;line-height:1.5}
 .list{margin:48px 0 0;padding:0;list-style:none;border-top:var(--rule) solid var(--bone)}
 .list li{padding:18px 0 20px;border-bottom:1px solid var(--frame)}
 .list strong{display:block;color:var(--bone);font-weight:600}
@@ -113,8 +115,10 @@ h1{margin:0;color:var(--bone);font:900 clamp(40px,5vw,72px)/.92 var(--font-displ
   <main class="main">
     <article class="doc">
       <p class="crumbs"><a href="#">Docs</a><span aria-hidden="true">/</span>Releases</p>
-      <h1>What’s coming</h1>
-      <p class="lede">What oyez does next, in plain words. No dates and no order: we would only be guessing.</p>
+      <h1>What’s coming<sup>*</sup></h1>
+      <p class="lede">What we'll build next. No dates and no order.</p>
+
+      <p class="fine">*Subject to change without notice. Features may ship smaller, later or better than described. Agents sold separately.</p>
 
       <ul class="list">
         <li><strong>Panes you can name</strong><span>Every terminal pane gets a short name you can say, like
@@ -125,7 +129,7 @@ h1{margin:0;color:var(--bone);font:900 clamp(40px,5vw,72px)/.92 var(--font-displ
         named, its output under it. Click the task to see where it is.</span></li>
         <li><strong>Your own order</strong><span>Drag a task above another, and the column keeps the order you gave
         it.</span></li>
-        <li><strong>Tags</strong><span>See a task’s tags on its card, filter the board by one, find them with
+        <li><strong>Tags</strong><span>See a task's tags on its card, filter the board by one, find them with
         <code>#auth</code>.</span></li>
         <li><strong>Boards in order</strong><span>Drag a board in the sidebar to where you want it. Its ⌘ key
         follows.</span></li>
@@ -135,9 +139,6 @@ h1{margin:0;color:var(--bone);font:900 clamp(40px,5vw,72px)/.92 var(--font-displ
         task. ⌘-click to go there.</span></li>
         <li><strong>Nicer markdown</strong><span>Task files that read better: headings and structure in colour as you
         write, and a preview set like a good page.</span></li>
-        <li class="draft" data-draft="themes we make, or files you bring?"><strong>Themes</strong><span>Light, dark, or
-        whichever your Mac is set to. And more of them: Dracula, Solarized and their kind, a dot still meaning the same in
-        each.</span></li>
         <li><strong>Feedback from the app</strong><span>Tell us what is wrong, or what you want, without leaving
         oyez.</span></li>
         <li><strong>What’s new, in a line</strong><span>After an update, one small banner says what it brought. Click
