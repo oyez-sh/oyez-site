@@ -1,4 +1,4 @@
-// /sitemap.xml: the landing page and every doc, each with when git last changed it.
+// /sitemap.xml: the landing page, what is coming and every doc, each with when git last changed it.
 import type { APIRoute } from "astro";
 import { fileURLToPath } from "node:url";
 import { lastChanged, shallowBoundary } from "../docs/git";
@@ -9,8 +9,10 @@ export const GET: APIRoute = async ({ site }) => {
   const root = fileURLToPath(new URL("../..", import.meta.url));
   const oldest = await shallowBoundary(root);
   const landing = await lastChanged(root, ["src/pages/index.astro", "src/sections"], oldest);
+  const roadmap = await lastChanged(root, ["src/pages/roadmap.astro", "src/roadmap.ts"], oldest);
   const pages = [
     { url: base.href, lastmod: landing },
+    { url: new URL("/roadmap", base).href, lastmod: roadmap },
     ...(await ordered()).map((doc) => ({
       url: new URL(href(doc), base).href,
       lastmod: doc.data.updated,

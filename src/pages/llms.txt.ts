@@ -26,6 +26,7 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     `- [Every doc in one file](${new URL("/llms-full.txt", base).href}): all of the above, as one Markdown file.`,
     `- [oyez](${base.href}): the landing page.`,
+    `- [What's coming](${new URL("/roadmap", base).href}): what we'll build next in oyez, no dates and no order.`,
     "",
   ];
   return new Response(lines.join("\n"), {

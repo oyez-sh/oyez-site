@@ -118,6 +118,14 @@ if (doc.data.faq) {
     <div class="prose">
       <Content />
       {
+        // A release's notes say what shipped; what is coming is one click on (/roadmap).
+        doc.data.section === "releases" && (
+          <p>
+            What is coming next: <a href="/roadmap">the roadmap</a>.
+          </p>
+        )
+      }
+      {
         // The first page lists every page: where the search link leads without its script.
         doc.id === "index" && (
           <>

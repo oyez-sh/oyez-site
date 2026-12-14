@@ -235,6 +235,11 @@ it, `oyez.sh – Oh, Yeah.`
   one line)
 - **Meta description:** Run Claude Code, Codex and pi side by side. Every task gets its own
   space, and one dot tells you which agent is waiting on you.
+- **What's coming** (`/roadmap`, David, 15 December 2026): "What’s coming." with an asterisk,
+  "What we'll build next. No dates and no order.", then the fine print, ad-style: "\*Subject to
+  change without notice. Features may ship smaller, later or better than described. Agents sold
+  separately." (true: oyez brings no agent). The list is `src/roadmap.ts`, each line what you will
+  feel, checked against the oyez board; linked from the header, the foot and each release's notes.
 - **Favicon:** the bone `O.`, the app icon drawn for 16 px (`brand/oyez`, B2-Applied).
 - **Show HN title:** Show HN: oyez, a native Mac workspace for running coding agents in parallel
 - **The short post** (launch, social): "I kept losing agents in terminal tabs. One would sit for

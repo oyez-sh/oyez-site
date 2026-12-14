@@ -1,0 +1,172 @@
+---
+// What is coming, at /roadmap, as roadmap-a-poster draws it (the direction David kept, 15
+// December 2026): the landing page's header and foot, and one section between them, its title and
+// words on the left, the list on the right. The list is src/roadmap.ts's, so the `roadmap` task
+// swaps its source without touching this page. Its fine print, ad-style, is David's call: what is
+// coming is never a promise.
+import Layout from "../layouts/Layout.astro";
+import Top from "../components/Top.astro";
+import Footer from "../components/Footer.astro";
+import { coming } from "../roadmap";
+import { inlineHtml } from "../docs/inline";
+import { href, ordered } from "../docs/pages";
+
+// The newest release's notes: releases are ordered newest first.
+const latest = (await ordered()).find((doc) => doc.data.section === "releases");
+---
+
+<Layout
+  title="What's coming · oyez"
+  description="What we'll build next in oyez, the native Mac workspace for running coding agents. No dates and no order."
+  path="/roadmap"
+>
+  <Top />
+  <main>
+    <section class="coming">
+      <div class="wrap">
+        <div class="inner">
+          <div class="say">
+            <h1>
+              What’s coming.<sup>*</sup>
+            </h1>
+            <p class="lede">What we'll build next. No dates and no order.</p>
+            <p class="fine">
+              *Subject to change without notice. Features may ship smaller, later or better than
+              described. Agents sold separately.
+            </p>
+            {latest && (
+              <a class="shipped" href={href(latest)}>
+                What already shipped: the release notes
+              </a>
+            )}
+          </div>
+          <ul class="list">
+            {coming.map((each) => (
+              <li>
+                <h2>{each.name}</h2>
+                <p set:html={inlineHtml(each.line)} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .coming {
+    padding: clamp(48px, 6vw, 96px) 0 var(--section-top);
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--col-gap);
+    padding-top: 24px;
+    border-top: var(--rule) solid var(--bone);
+  }
+
+  /* The words stay in view while the list scrolls past them. */
+  .say {
+    position: sticky;
+    top: 32px;
+    align-self: start;
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--bone);
+    font: 900 var(--size-display-l) / var(--leading-display-l) var(--font-display);
+    font-feature-settings: var(--features-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+  }
+
+  sup {
+    position: relative;
+    top: 0.12em;
+    margin-left: 0.04em;
+    font-size: max(0.32em, 18px);
+    vertical-align: top;
+  }
+
+  .lede {
+    max-width: 40ch;
+    margin: 28px 0 0;
+    color: var(--bone-lede);
+    font: var(--size-lede) / var(--leading-text) var(--font);
+  }
+
+  .fine {
+    max-width: 44ch;
+    margin: 16px 0 0;
+    color: var(--bone-quiet);
+    font: 11px / 1.5 var(--font);
+  }
+
+  .shipped {
+    display: inline-block;
+    margin-top: 28px;
+    color: var(--bone);
+    font-size: var(--size-label);
+    text-decoration-color: var(--bone-quiet);
+    text-underline-offset: 4px;
+  }
+
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .list li {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 8px var(--col-gap);
+    padding: 22px 0 24px;
+    border-top: var(--hairline-width) solid var(--frame);
+  }
+
+  .list li:first-child {
+    padding-top: 4px;
+    border-top: 0;
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--bone);
+    font: 900 var(--size-display-s) / 0.95 var(--font-display);
+    font-feature-settings: var(--features-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+  }
+
+  .list p {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--bone-body);
+  }
+
+  .list :global(code) {
+    color: var(--bone);
+  }
+
+  @media (max-width: 960px) {
+    .inner {
+      grid-template-columns: 1fr;
+    }
+
+    .say {
+      position: static;
+      margin-bottom: 40px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .list li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
