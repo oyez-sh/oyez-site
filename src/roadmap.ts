@@ -25,6 +25,10 @@ export const coming: Coming[] = [
     line: "When a task moves, its hooks run in a pane of the task: each step named, its output under it. Click the task to see where it is.",
   },
   {
+    name: "Search, agents included",
+    line: "⇧⌘F already finds your tasks and what your terminals show. Next, everything you and your agents said, in any task, closed sessions included. Claude Code and pi first.",
+  },
+  {
     name: "Your own order",
     line: "Drag a task above another, and the column keeps the order you gave it.",
   },
