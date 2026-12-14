@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What's coming · oyez · mockup B, With the releases</title>
+<!--
+  The roadmap, direction B: With the releases. /roadmap in the docs' frame (the masthead, as the 404 uses it), at the
+  top of the sidebar's Releases, so what is next sits beside what shipped. The title in Oyez Display capitals without
+  the full stop (the docs' rule), the list in mono, each line a name in bone and what you will feel.
+  A static mockup (landing-page/light-roadmap). Fonts from src/assets/fonts: open it from /mockups/ under pnpm dev.
+-->
+<style>
+@font-face{font-family:"JetBrains Mono";src:url("../../src/assets/fonts/JetBrainsMono-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"JetBrains Mono";src:url("../../src/assets/fonts/JetBrainsMono-SemiBold.woff2") format("woff2");font-weight:600}
+@font-face{font-family:"Oyez Display";src:url("../../src/assets/fonts/OyezDisplay.woff2") format("woff2");font-weight:900}
+
+:root{
+  --night:#0e0f13;--bone:#ece8df;--bone-lede:#d9d6cf;--bone-body:#b9b5ac;--bone-quiet:#8c887f;--frame:#2a2c33;
+  --you:#7c9cff;--you-hover:#a3b8ff;
+  --font-display:"Oyez Display","Arial Black",sans-serif;--font:"JetBrains Mono",ui-monospace,monospace;
+  --tracking-display:-0.045em;--rule:1.5px;--gutter:clamp(20px,2.4vw,40px);--docs-top:80px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{color-scheme:dark}
+body{margin:0;background:var(--night);color:var(--bone-body);font:15px/1.7 var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit}
+code{font-family:var(--font);color:var(--bone)}
+
+/* The docs' header (DocsTop.astro). */
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:24px;height:var(--docs-top);padding:0 var(--gutter);border-bottom:var(--rule) solid var(--bone);background:var(--night)}
+.home{display:flex}
+.mark{display:block;width:auto;height:30px}
+.slab{fill:var(--bone)}.letters{fill:var(--night)}.ring{fill:none;stroke:var(--night)}
+.docs{margin-left:-6px;color:var(--bone);font:900 26px/1 var(--font-display);letter-spacing:var(--tracking-display);text-decoration:none;text-transform:uppercase}
+.search-btn{display:flex;align-items:center;justify-content:space-between;gap:16px;width:300px;height:40px;margin-left:24px;padding:0 14px;border:1px solid var(--frame);color:var(--bone-quiet);font:13px var(--font);text-decoration:none}
+.search-btn kbd{font:inherit}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{color:var(--bone-body);font:13px var(--font);text-decoration:none}
+.links a:hover{color:var(--bone)}
+.download{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;background:var(--you);color:var(--night);font:600 13px var(--font);text-decoration:none;white-space:nowrap}
+.download:hover{background:var(--you-hover)}
+
+/* The docs' frame (Docs.astro): the sidebar, then the page; no table of contents, it has no questions. */
+.shell{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1520px;margin:0 auto}
+.side{position:sticky;top:var(--docs-top);align-self:start;height:calc(100vh - var(--docs-top));overflow:auto;padding:40px 32px 48px var(--gutter)}
+.group{margin-bottom:28px}
+.group-title{margin:0 0 8px;color:var(--bone);font:900 17px/1 var(--font-display);letter-spacing:var(--tracking-display);text-transform:uppercase}
+.side ul{margin:0;padding:0;list-style:none}
+.side a{display:block;padding:4px 0 4px 12px;border-left:var(--rule) solid var(--frame);color:var(--bone-quiet);font-size:13px;line-height:1.5;text-decoration:none}
+.side a:hover{color:var(--bone)}
+.side a[aria-current]{border-left-color:var(--bone);color:var(--bone)}
+.main{padding:56px clamp(24px,4.5vw,72px) 140px}
+
+.doc{max-width:780px}
+.crumbs{display:flex;gap:8px;margin:0 0 20px;color:var(--bone-quiet);font-size:12px;letter-spacing:.04em}
+.crumbs a{color:var(--bone-quiet);text-decoration:none}
+h1{margin:0;color:var(--bone);font:900 clamp(40px,5vw,72px)/.92 var(--font-display);letter-spacing:var(--tracking-display);text-transform:uppercase;font-feature-settings:"case"}
+.lede{max-width:62ch;margin:24px 0 0;color:var(--bone-lede);font-size:17px;line-height:1.6}
+.lede a{color:var(--bone);text-underline-offset:4px;text-decoration-color:var(--bone-quiet)}
+
+.list{margin:48px 0 0;padding:0;list-style:none;border-top:var(--rule) solid var(--bone)}
+.list li{padding:18px 0 20px;border-bottom:1px solid var(--frame)}
+.list strong{display:block;color:var(--bone);font-weight:600}
+.list span{display:block;max-width:64ch;margin-top:4px}
+
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:72px}
+.pager a{display:flex;flex-direction:column;gap:4px;padding:16px 0;border-top:var(--rule) solid var(--bone);color:var(--bone);font:900 22px/1.1 var(--font-display);letter-spacing:-.02em;text-decoration:none}
+.pager .next{grid-column:2;text-align:right}
+.pager span{color:var(--bone-quiet);font:12px var(--font);letter-spacing:.04em;text-transform:uppercase}
+
+/* A proposal for David to judge in place, as the Layout marks one. */
+.draft{outline:1px dashed #ff4d6d;outline-offset:4px;position:relative}
+.draft::after{content:"draft · " attr(data-draft);position:absolute;right:0;bottom:6px;color:#ff4d6d;font:11px/1.3 var(--font);white-space:nowrap}
+
+.menu{display:none}
+@media (max-width:960px){.search-btn{width:auto;margin-left:auto}.search-btn span{display:none}.links{display:none}}
+@media (max-width:860px){
+  .shell{display:block}.side{display:none}
+  .menu{display:block;padding:16px var(--gutter);border-bottom:1px solid var(--frame);color:var(--bone);font-size:13px}
+  .main{padding:40px var(--gutter) 96px}
+}
+@media (max-width:480px){.top{gap:14px}.mark{height:24px}.docs{font-size:21px}.download{display:none}.draft::after{position:static;display:block;margin-top:6px}}
+
+.mock-switch{position:fixed;left:16px;bottom:16px;z-index:100;display:flex;gap:14px;align-items:center;padding:8px 12px;background:#0b0c0f;border:1px dashed #ff4d6d;color:#ff4d6d;font:11px/1 "JetBrains Mono",monospace}
+.mock-switch span{display:flex;gap:12px}
+.mock-switch a{color:#8b8d98;text-decoration:none}
+.mock-switch a[aria-current]{color:#ff4d6d}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="home" href="#" aria-label="oyez, home"><svg class="mark" viewBox="-34 -36 522 172" aria-hidden="true"><rect x="-34" y="-36" width="522" height="172" class="slab"/><g class="letters"><circle class="ring" cx="66" cy="50" r="37" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg></a>
+  <a class="docs" href="#">Docs</a>
+  <a class="search-btn" href="#"><span>Search the docs</span><kbd>⌘K</kbd></a>
+  <nav class="links"><a href="#">Home</a></nav>
+  <a class="download" href="#">Download for Mac</a>
+</header>
+
+<div class="shell">
+  <p class="menu">Every page</p>
+  <aside class="side" aria-label="Docs">
+    <div class="group"><p class="group-title">Getting started</p><ul><li><a href="#">Introduction</a></li><li><a href="#">Install</a></li><li><a href="#">Your first task</a></li></ul></div>
+    <div class="group"><p class="group-title">Concepts</p><ul><li><a href="#">Vaults</a></li><li><a href="#">Boards and columns</a></li><li><a href="#">Tasks</a></li><li><a href="#">Repos and worktrees</a></li><li><a href="#">Spaces and panes</a></li><li><a href="#">The dots</a></li><li><a href="#">Review</a></li><li><a href="#">Git and sync</a></li></ul></div>
+    <div class="group"><p class="group-title">Agents</p><ul><li><a href="#">Connecting agents</a></li><li><a href="#">MCP server</a></li><li><a href="#">The command line</a></li><li><a href="#">Environment</a></li><li><a href="#">For agents</a></li></ul></div>
+    <div class="group"><p class="group-title">Automation</p><ul><li><a href="#">Hooks</a></li><li><a href="#">Recipes</a></li></ul></div>
+    <div class="group"><p class="group-title">Reference</p><ul><li><a href="#">MCP tools</a></li><li><a href="#">CLI commands</a></li><li><a href="#">Keyboard shortcuts</a></li><li><a href="#">Settings</a></li><li><a href="#">Files and folders</a></li></ul></div>
+    <div class="group"><p class="group-title">Help</p><ul><li><a href="#">FAQ</a></li><li><a href="#">Troubleshooting</a></li></ul></div>
+    <div class="group"><p class="group-title">Releases</p><ul><li><a href="#" aria-current="page">What’s coming</a></li><li><a href="#">0.2.0</a></li><li><a href="#">0.1.1</a></li><li><a href="#">0.1.0</a></li></ul></div>
+  </aside>
+
+  <main class="main">
+    <article class="doc">
+      <p class="crumbs"><a href="#">Docs</a><span aria-hidden="true">/</span>Releases</p>
+      <h1>What’s coming</h1>
+      <p class="lede">What oyez does next, in plain words. No dates and no order: we would only be guessing. When one
+      ships, it comes off this list and into <a href="#">the release notes</a>.</p>
+
+      <ul class="list">
+        <li><strong>Panes you can name</strong><span>Every terminal pane gets a short name you can say, like
+        <code>tamo</code>, so you and your agents mean the same one. ⌘L copies it.</span></li>
+        <li class="draft" data-draft="from cross-space-panes"><strong>Panes across tasks</strong><span>Ask an agent to
+        check the server log in another task, and it reads that pane. No copying output across.</span></li>
+        <li><strong>Your own order</strong><span>Drag a task above another, and the column keeps the order you gave
+        it.</span></li>
+        <li><strong>Tags</strong><span>See a task’s tags on its card, filter the board by one, find them with
+        <code>#auth</code>.</span></li>
+        <li><strong>Boards in order</strong><span>Drag a board in the sidebar to where you want it. Its ⌘ key
+        follows.</span></li>
+        <li><strong>Drop files on a pane</strong><span>Drag a file from Finder onto a terminal and its path is typed at
+        the prompt. A screenshot goes straight to your agent.</span></li>
+        <li><strong>Links between tasks</strong><span>Write <code>[[fix-auth]]</code> in a task and it links to that
+        task. ⌘-click to go there.</span></li>
+        <li><strong>A light theme</strong><span>Light, dark, or whichever your Mac is set to.</span></li>
+        <li><strong>Feedback from the app</strong><span>Tell us what is wrong, or what you want, without leaving
+        oyez.</span></li>
+        <li><strong>What’s new, in a line</strong><span>After an update, one small banner says what it brought. Click
+        it for the notes, or close it.</span></li>
+      </ul>
+
+      <nav class="pager" aria-label="Next">
+        <a href="#" class="next"><span>Latest release</span>0.2.0</a>
+      </nav>
+    </article>
+  </main>
+</div>
+
+<div class="mock-switch">mockup<span><a href="roadmap-a-poster.html">A · Poster</a><a href="roadmap-b-releases.html" aria-current="page">B · With the releases</a></span></div>
+
+</body>
+</html>

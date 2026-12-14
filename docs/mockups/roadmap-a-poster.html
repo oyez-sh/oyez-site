@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What's coming · oyez · mockup A, Poster</title>
+<!--
+  The roadmap, direction A: Poster. A page of its own at /roadmap, at the landing page's volume: its header, one
+  section (a bone rule, the title in Oyez Display capitals with its full stop, the words under it on the left), the
+  list on the right, each line a name in Oyez Display and what you will feel in mono. Then the landing page's foot.
+  A static mockup (landing-page/light-roadmap). Fonts from src/assets/fonts: open it from /mockups/ under pnpm dev.
+-->
+<style>
+@font-face{font-family:"JetBrains Mono";src:url("../../src/assets/fonts/JetBrainsMono-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"JetBrains Mono";src:url("../../src/assets/fonts/JetBrainsMono-SemiBold.woff2") format("woff2");font-weight:600}
+@font-face{font-family:"Oyez Display";src:url("../../src/assets/fonts/OyezDisplay.woff2") format("woff2");font-weight:900}
+
+:root{
+  --night:#0e0f13;--bone:#ece8df;--bone-lede:#d9d6cf;--bone-body:#b9b5ac;--bone-quiet:#8c887f;--frame:#2a2c33;
+  --you:#7c9cff;--you-hover:#a3b8ff;
+  --font-display:"Oyez Display","Arial Black",sans-serif;--font:"JetBrains Mono",ui-monospace,monospace;
+  --tracking-display:-0.045em;--tracking-label:.04em;--rule:1.5px;
+  --gutter:clamp(20px,2.4vw,40px);--col-gap:24px;--wrap:1520px;
+  --size-display-l:clamp(44px,7.4vw,108px);--size-display-s:clamp(22px,2.1vw,32px);
+  --size-lede:16px;--size-text:15px;--size-label:13px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{color-scheme:dark}
+body{margin:0;background:var(--night);color:var(--bone-body);font:var(--size-text)/1.6 var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit}
+code{font-family:var(--font);color:var(--bone)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+
+/* The landing page's header (Top.astro): the box, a text link or two, the one blue. */
+.top .wrap{display:flex;align-items:center;gap:clamp(16px,2vw,32px);height:96px}
+.home{margin-right:auto}
+.mark{display:block;width:auto;height:34px}
+.slab{fill:var(--bone)}.letters{fill:var(--night)}.ring{fill:none;stroke:var(--night)}
+.link{color:var(--bone-body);font:var(--size-label) var(--font);text-decoration:none}
+.link:hover,.link[aria-current]{color:var(--bone)}
+.download{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;background:var(--you);color:var(--night);font:600 var(--size-label) var(--font);text-decoration:none;white-space:nowrap}
+.download:hover{background:var(--you-hover)}
+
+/* The one section: a bone rule, the title and its words on the left, the list on the right. */
+.coming{padding:clamp(48px,6vw,96px) 0 clamp(96px,12vw,176px)}
+.coming .wrap>.inner{display:grid;grid-template-columns:5fr 7fr;gap:var(--col-gap);padding-top:24px;border-top:var(--rule) solid var(--bone)}
+.say{position:sticky;top:32px;align-self:start}
+h1{margin:0;color:var(--bone);font:900 var(--size-display-l)/.88 var(--font-display);letter-spacing:var(--tracking-display);text-transform:uppercase;font-feature-settings:"case"}
+.lede{max-width:40ch;margin:28px 0 0;color:var(--bone-lede);font-size:var(--size-lede);line-height:1.6}
+.shipped{display:inline-block;margin-top:28px;color:var(--bone);font-size:var(--size-label);text-underline-offset:4px;text-decoration-color:var(--bone-quiet)}
+
+.list{margin:0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px var(--col-gap);padding:22px 0 24px;border-top:1px solid var(--frame)}
+.list li:first-child{border-top:0;padding-top:4px}
+.list h2{margin:0;color:var(--bone);font:900 var(--size-display-s)/.95 var(--font-display);letter-spacing:var(--tracking-display);text-transform:uppercase;font-feature-settings:"case"}
+.list p{margin:0;max-width:52ch}
+
+/* The landing page's foot (Footer.astro), shortened. */
+footer{padding:0 0 48px;color:var(--bone-body);font:var(--size-label)/1.7 var(--font)}
+.big{display:block;width:100%;height:auto}
+.big .letters{fill:var(--bone)}.big .ring{stroke:var(--bone)}
+.under{margin-top:clamp(32px,4vw,56px);padding-top:20px;border-top:var(--rule) solid var(--bone)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--col-gap)}
+.cols>div{display:flex;flex-direction:column;align-items:flex-start}
+.cols h3{margin:0 0 10px;color:var(--bone);font:var(--size-label) var(--font);letter-spacing:var(--tracking-label);text-transform:uppercase}
+.cols a{text-decoration:none}.cols a:hover{color:var(--bone)}
+.cols span{color:var(--bone-quiet)}
+
+/* A proposal for David to judge in place, as the Layout marks one. */
+.draft{outline:1px dashed #ff4d6d;outline-offset:4px;position:relative}
+.draft::after{content:"draft · " attr(data-draft);position:absolute;left:0;top:100%;margin-top:8px;color:#ff4d6d;font:11px/1.3 var(--font);white-space:nowrap;z-index:2}
+li.draft::after{top:auto;bottom:6px;left:auto;right:0}
+
+@media (max-width:960px){
+  .coming .wrap>.inner{grid-template-columns:1fr}
+  .say{position:static;margin-bottom:40px}
+}
+@media (max-width:640px){
+  .list li{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .top .wrap{height:72px}
+  .mark{height:26px}
+  .link{display:none}
+}
+
+.mock-switch{position:fixed;left:16px;bottom:16px;z-index:100;display:flex;gap:14px;align-items:center;padding:8px 12px;background:#0b0c0f;border:1px dashed #ff4d6d;color:#ff4d6d;font:11px/1 "JetBrains Mono",monospace}
+.mock-switch span{display:flex;gap:12px}
+.mock-switch a{color:#8b8d98;text-decoration:none}
+.mock-switch a[aria-current]{color:#ff4d6d}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="#" aria-label="oyez, home"><svg class="mark" viewBox="-34 -36 522 172" aria-hidden="true"><rect x="-34" y="-36" width="522" height="172" class="slab"/><g class="letters"><circle class="ring" cx="66" cy="50" r="37" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg></a>
+    <a class="link" href="#">How it works</a>
+    <a class="link draft" data-draft="in the nav too?" href="#" aria-current="page">What’s coming</a>
+    <a class="download" href="#">Download for Mac</a>
+  </div>
+</header>
+
+<main>
+  <section class="coming">
+    <div class="wrap">
+      <div class="inner">
+        <div class="say">
+          <h1>What’s coming.</h1>
+          <p class="lede">What oyez does next, in plain words. No dates and no order: we would only be guessing.
+          When one ships, it comes off this list and into the release notes.</p>
+          <a class="shipped" href="#">What already shipped: the release notes</a>
+        </div>
+
+        <ul class="list">
+          <li>
+            <h2>Panes you can name</h2>
+            <p>Every terminal pane gets a short name you can say, like <code>tamo</code>, so you and your agents mean
+            the same one. ⌘L copies it.</p>
+          </li>
+          <li class="draft" data-draft="from cross-space-panes, not in the spec's list">
+            <h2>Panes across tasks</h2>
+            <p>Ask an agent to check the server log in another task, and it reads that pane. No copying output
+            across.</p>
+          </li>
+          <li>
+            <h2>Your own order</h2>
+            <p>Drag a task above another, and the column keeps the order you gave it.</p>
+          </li>
+          <li>
+            <h2>Tags</h2>
+            <p>See a task’s tags on its card, filter the board by one, find them with <code>#auth</code>.</p>
+          </li>
+          <li>
+            <h2>Boards in order</h2>
+            <p>Drag a board in the sidebar to where you want it. Its ⌘ key follows.</p>
+          </li>
+          <li>
+            <h2>Drop files on a pane</h2>
+            <p>Drag a file from Finder onto a terminal and its path is typed at the prompt. A screenshot goes
+            straight to your agent.</p>
+          </li>
+          <li>
+            <h2>Links between tasks</h2>
+            <p>Write <code>[[fix-auth]]</code> in a task and it links to that task. ⌘-click to go there.</p>
+          </li>
+          <li>
+            <h2>A light theme</h2>
+            <p>Light, dark, or whichever your Mac is set to.</p>
+          </li>
+          <li>
+            <h2>Feedback from the app</h2>
+            <p>Tell us what is wrong, or what you want, without leaving oyez.</p>
+          </li>
+          <li>
+            <h2>What’s new, in a line</h2>
+            <p>After an update, one small banner says what it brought. Click it for the notes, or close it.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <svg class="mark big" viewBox="16 -2 424 104" role="img" aria-label="OYEZ."><g class="letters"><circle class="ring" cx="66" cy="50" r="37" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg>
+    <div class="under">
+      <div class="cols">
+        <div><h3>product</h3><a href="#">Download</a><a href="#">How it works</a><a href="#">Docs</a><a href="#" class="draft" data-draft="new line">What’s coming</a><a href="#">Pricing</a><a href="#">FAQ</a></div>
+        <div><h3>elsewhere</h3><a>GitHub</a><a>Changelog</a><a>@oyez</a></div>
+        <div><h3>oyez.sh <span style="color:var(--bone);text-transform:none">– Oh, Yeah.</span></h3><span>Made in Saint-Ouen, bisous.</span><span>© 2026</span></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="mock-switch">mockup<span><a href="roadmap-a-poster.html" aria-current="page">A · Poster</a><a href="roadmap-b-releases.html">B · With the releases</a></span></div>
+
+</body>
+</html>
