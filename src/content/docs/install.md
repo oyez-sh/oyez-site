@@ -20,7 +20,7 @@ With Homebrew:
 brew install --cask oyez-sh/tap/oyez
 ```
 
-Or [download it](https://github.com/xd4v/oyez/releases/latest/download/oyez.dmg), open the disk image, and drag oyez to Applications. It is signed and notarized by Apple, built for Apple silicon and Intel Macs, and needs macOS 10.15 or later.
+Or [download it](https://oyez.sh/download), open the disk image, and drag oyez to Applications. It is signed and notarized by Apple, built for Apple silicon and Intel Macs, and needs macOS 10.15 or later.
 
 ## Where is the `oyez` command?
 

@@ -5,10 +5,14 @@
  * creative-work, B2-Applied). L0 call 2, made (David, 13 December 2026): the signed DMG of the
  * latest GitHub Release. The address never changes: every release's DMG is `oyez.dmg`, so
  * `releases/latest/download/oyez.dmg` serves the newest (oyez repo, `docs/plans/signing-and-release.md`).
+ * The button goes through the site's own `/download`, which redirects there (`vercel.json`), so
+ * each click is a request Vercel sees (its Observability and logs), with no script on the page
+ * (David, 16 December 2026). The redirect is temporary (307), so no browser caches it and every
+ * click reaches Vercel.
  */
 export const download: { label: string; href: string | undefined; pending: string | undefined } = {
   label: "Download for Mac",
-  href: "https://github.com/xd4v/oyez/releases/latest/download/oyez.dmg",
+  href: "/download",
   pending: undefined,
 };
 

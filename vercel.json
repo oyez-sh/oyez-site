@@ -7,6 +7,13 @@
   },
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/download",
+      "destination": "https://github.com/xd4v/oyez/releases/latest/download/oyez.dmg",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

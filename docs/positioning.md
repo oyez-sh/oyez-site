@@ -265,7 +265,8 @@ it, `oyez.sh – Oh, Yeah.`
 2. Price words: "free for individuals" as a promise or a direction.
 3. ~~Download path~~: made (David, 13 December 2026). The signed DMG of the latest GitHub Release
    (`releases/latest/download/oyez.dmg`), and `brew install --cask oyez-sh/tap/oyez` until
-   Homebrew's main list takes the cask.
+   Homebrew's main list takes the cask. The page links to it through `oyez.sh/download`, a
+   redirect Vercel counts (David, 16 December 2026).
 4. Each performance number, measured on the release build on a stated Mac.
 5. Whether to name competitors anywhere, and each claim about them checked.
 6. Agent logos (trademark use) or names in type only. Recommendation: type only.
