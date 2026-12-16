@@ -2,12 +2,13 @@
 // The page's foot, as the brand ends a board (oyez repo, creative-work, B2-Manifesto): the
 // wordmark across the whole width, then, under a bone rule, the page's sections, the links
 // elsewhere and where it is made, in mono. No tagline (positioning.md §11: "your atelier" is
-// retired). The address waits on the domain (L0 call 1).
+// retired). The address waits on the domain (L0 call 1). Download goes to the DMG through
+// `/download`, as the button does, so Vercel counts it too.
 import Mark from "./Mark.astro";
 import { elsewhere } from "../site";
 
 const product: [string, string][] = [
-  ["Download", "/#download"],
+  ["Download", "/download"],
   ["How it works", "/#how"],
   ["Docs", "/docs"],
   ["What's coming", "/roadmap"],
