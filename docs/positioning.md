@@ -67,6 +67,13 @@ The numbers below keep the sections' old places.
   No laptop frame, no gradient. The board drawn live it replaced (`HeroBoard`: three agents
   breathe lime, one turns blue, ⇧⌘U, a task slides into review on its own) stays for reuse.
 
+**Proposed** (28 December 2026, drawn on the page as a draft after David's note: "can we be a
+little clearer on our value prop? What do we solve, how different are we"): **Tasks. Not tabs.**,
+and the sub: Terminal tabs don't know what they're for, so an agent sits waiting in one you
+forgot. oyez is a Mac terminal built around tasks: each gets its own terminals and branch, and
+**one dot tells you which agent is waiting on you.** Kept, it changes the oyez repo's
+`positioning.md` first (§7 "Lines we use" names the headline, §3 the category).
+
 Headline alternatives, in order of preference: "Run five agents. Miss none." / "See every agent.
 Answer the one that needs you."
 
@@ -85,8 +92,8 @@ section). Plain words at the top of the page; keys and how it works come further
   where you are needed at a glance.**
 - **Visual:** the answer only, beside the words: three agents on a board, each with its light (one
   working, lime; one waiting on you, blue; one finished, in review; its blue card says
-  `done · 12m`, a finished turn not yet seen, §7), the status bar under it. Its caption: A click in
-  the status bar brings you where you're needed.
+  `done · 12m`, a finished turn not yet seen, §7), the status bar under it. No caption (David,
+  28 December 2026).
 - **Cut** (28 December 2026): the terminal with nine tabs, the page's only "before" image (the
   words say it), and the answer's own heading, "Every agent. One glance." (`positioning.md` §9
   still titles the act with it).
@@ -98,13 +105,16 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 
 ### 4. The space (Pillar 2)
 
-- **Heading:** Every task gets its own desk.
+- **Heading:** Every task gets its own space. (David, 28 December 2026; it was "its own desk")
 - **Body:** Open a task and its space opens: its terminals, its own branch, its markdown file.
   Type `claude`, `codex` or `pi` as you always do. **Quit, reboot, come back Monday: everything
   is where you left it, agents included.**
-- **Visual:** a task's space, drawn: an agent working and one asking permission to run
-  `cargo test` at the left, the task file and a source file at the right, the status bar under
-  them (`1 agent working · 1 waiting on you`).
+- **Visual:** a task's space, drawn as the app is since its pane handles (`decisions.md` §6, the
+  oyez repo's `mockups/oyez-pane-names`): at the left, `tamo claude` thinking, its tests run in a
+  pane of their own (`oyez run`, `fabu, beside this one`), and `zofi pi` under it, `needs you`
+  with a question; at the right, the task file, then `fabu cargo` running `cargo test · 16s`; the
+  status bar under them (`1 agent working · 1 waiting on you`). No source file (David, 28
+  December 2026: "I don't write code, I write prompts").
 - **Cut** (28 December 2026): the four notes under it (long commands get their own pane, every
   task gets its own branch, nothing is lost, ⌘-click everything). The docs say them.
 
@@ -130,7 +140,7 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 A quarter of the facts' band since 28 December 2026, beside your agents.
 
 - **Heading:** Your board is a folder.
-- **Body:** Every task is a markdown file in your git. Moving one rewrites a line, and oyez
+- **Body:** Every task is a markdown file in your git repository. Moving one rewrites a line, and oyez
   commits it. Read your tasks on GitHub, edit them in vim. There is no database to lock you in.
 - **Visual:** the one-line `git diff`, in the app's type: `boards/payments/stripe-retries.md`,
   `-status: review` `+status: done`, committed by oyez, 17:52. The task file and the `board.yml`

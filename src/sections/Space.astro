@@ -1,7 +1,9 @@
 ---
 // 4. The space, Pillar 2 (`docs/positioning.md` §7): relief, still. A task's space drawn at the
-// app's 1280 px and scaled to fit (`Drawn`): an agent working and one waiting on you at the left,
-// the task file and a source file at the right, the status bar under them. Its four notes (long
+// app's 1280 px and scaled to fit (`Drawn`), as the app draws it since its pane handles (oyez repo,
+// mockups/oyez-pane-names): Claude Code working at the left, its tests run in a pane of their own
+// beside it (`fabu`), pi waiting on you under it, the task file at the right. No source file (David,
+// 28 December 2026: "I don't write code, I write prompts"). Its four notes (long
 // commands, worktrees, nothing lost, ⌘-click) are cut for a shorter page (28 December 2026): the
 // docs say them.
 import Section from "../components/Section.astro";
@@ -10,7 +12,7 @@ import Dot from "../components/Dot.astro";
 ---
 
 <Section>
-  <h2 class="h">Every task gets its own desk.</h2>
+  <h2 class="h">Every task gets its own space.</h2>
   <p class="lede">
     Open a task and its space opens: its terminals, its own branch, its markdown file. Type{" "}
     <code>claude</code>, <code>codex</code> or <code>pi</code> as you always do.{" "}
@@ -19,7 +21,7 @@ import Dot from "../components/Dot.astro";
   <div class="stage">
     <Drawn
       class="space-shot"
-      label="A task space: one agent working in a terminal, a second agent asking permission to run cargo test, the task's markdown file and a source file, with the status bar underneath."
+      label="A task space: Claude Code working in a terminal, its tests running in a pane of their own beside it, pi waiting on you with a question, and the task's markdown file, with the status bar underneath."
     >
       <div class="win">
         <div class="tbar">
@@ -38,50 +40,47 @@ import Dot from "../components/Dot.astro";
               <div class="ptabs">
                 <span class="on">
                   <Dot state="working" />
-                  Claude Opus 5.5 high
+                  tamo<span class="for">claude</span>
                 </span>
-                <span>zsh</span>
+                <span>rizu</span>
                 <span class="r">thinking</span>
               </div>
               <pre class="term"><span class="m">$</span> claude "Drag tasks between columns"
 
-<span class="m">read</span>   src/board/mod.rs
 <span class="m">read</span>   src/board/column.rs
-
 <span class="m">edit</span>   src/board/drag.rs  <span class="m">+38 −2</span>
-       pub struct DragState &#123;
-           task: TaskId,
-           origin: ColumnId,
-           hover: Option&lt;ColumnId&gt;,
-       &#125;
 
-<span class="m">run</span>    cargo check  <span class="m">ok · 3.4s</span>
+<span class="m">oyez</span> run  cargo test board::drag
+<span class="m">        fabu, beside this one</span>
+<span class="m">oyez</span> wait_for_exit  fabu
 
-<span class="agent">thinking</span> <span class="m">· drop-target highlight</span> <i class="caret"></i></pre>
+The drag keeps the order within a column, and
+Escape puts the card back. Waiting on the tests
+in fabu before I write the summary.
+
+<span class="agent">thinking</span> <span class="m">· waiting on fabu</span> <i class="caret"></i></pre>
             </div>
             <div class="pane">
               <div class="ptabs">
                 <span class="on">
                   <Dot state="waiting" />
-                  Claude Haiku 5.5
+                  zofi<span class="for">pi</span>
                 </span>
-                <span class="r">needs permission</span>
+                <span class="r">needs you</span>
               </div>
-              <pre class="term"><span class="m">$</span> claude --model haiku "Write tests for DragState"
+              <pre class="term"><span class="m">$</span> pi "Highlight the column under a dragged card"
 
-<span class="m">write</span>  tests/board/drag_test.rs  <span class="m">+64</span>
+The drop target now uses the column's hairline,
+as the board draws it. Should it also show
+while dragging over the column a card came from?
 
-Allow Bash: cargo test board::drag ?
-<span class="you">›</span> 1. Yes
-  2. Yes, and don't ask again for cargo test
-  3. No, tell Claude what to do differently</pre>
+<span class="you">›</span> <i class="caret wait"></i></pre>
             </div>
           </div>
           <div class="column files">
             <div class="pane">
               <div class="ptabs">
                 <span class="on">drag-cards.md</span>
-                <span>README.md</span>
               </div>
               <pre class="term"><span class="m">---
 id: drag-cards
@@ -94,27 +93,27 @@ Drag a task to another column to change its
 status. Escape cancels. Order within a column
 is kept.
 
-## Decisions
-<span class="m">- 12-01: commit on drop, not on hover</span></pre>
+## Implementation
+<span class="m">Written by the agent when it moves the task
+to review.</span></pre>
             </div>
             <div class="pane">
               <div class="ptabs">
-                <span>zsh</span>
-                <span>cargo test</span>
-                <span class="on">drag.rs</span>
-                <span class="r">src/board · modified</span>
+                <span>doka</span>
+                <span class="on">
+                  fabu<span class="for">cargo</span>
+                </span>
+                <span class="r">cargo test · 16s</span>
               </div>
-              <pre class="term"><span class="ln">1</span><span class="m">use</span> gpui::&#123;Pixels, Point&#125;;
-<span class="ln">2</span>
-<span class="ln">3</span><span class="m">/// A task being dragged between columns.</span>
-<span class="ln">4</span><span class="m">pub struct</span> DragState &#123;
-<span class="ln">5</span>    task: TaskId,
-<span class="ln">6</span>    origin: ColumnId,
-<span class="ln">7</span>    hover: Option&lt;ColumnId&gt;,
-<span class="ln">8</span>&#125;
-<span class="ln">9</span>
-<span class="ln">10</span><span class="m">impl</span> DragState &#123;
-<span class="ln">11</span>    <span class="m">fn</span> hit_test(&amp;self, pos: Point&lt;Pixels&gt;) -&gt; Option&lt;ColumnId&gt; &#123;</pre>
+              <pre class="term"><span class="m">$</span> cargo test board::drag
+    Finished `test` profile in 4.1s
+     Running unittests src/lib.rs
+
+running 7 tests
+test board::drag::drops_on_a_column ... ok
+test board::drag::escape_puts_it_back ... ok
+test board::drag::keeps_the_order ... ok
+<i class="caret run"></i></pre>
             </div>
           </div>
         </div>
@@ -156,10 +155,22 @@ is kept.
   }
 
   .files {
-    grid-template-rows: 1fr 1fr;
+    grid-template-rows: 3fr 2fr;
   }
 
   .sbar {
     padding: 8px 16px;
+  }
+
+  /* What a pane is for, beside its handle, in grey (decisions.md §6, "Every terminal pane has a
+   * handle"). */
+  .for {
+    color: var(--text-secondary);
+  }
+
+  /* The caret where you type, waiting on you; and a run's, which is not an agent's. */
+  .caret.wait,
+  .caret.run {
+    background: var(--text);
   }
 </style>
