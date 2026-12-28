@@ -40,14 +40,29 @@ page with what you shipped (12); the close is the release. Every section belongs
 feelings; a section that belongs to none is cut.
 
 **Shorter** (`oyez-site/a-shorter-clearer-landing-page`, 28 December 2026: "shorter and clear,
-with a clear value prop"): six sections, about half the page's length. The hero says what oyez is
-and what it does for you in two sentences; the story is three sections; the facts are one band;
-what the docs say better (the space's notes, the FAQ) is left to them.
+with a clear value prop"): five sections, about half the page's length. The hero says the
+juggling, what oyez is and how it does the juggling; the story is two sections (the problem and
+its answer, the space); the rest of oyez is one grid, each cell opening its docs page; what the
+docs say better (the space's notes, the FAQ) is left to them.
 
-**The order:** 1 (the hero), 2 (the problem and its answer, one section), 4 (the space), 5 (the
-checks); then one band of four quarters: 7 (your agents), 6 (plain files), 9 (what it doesn't do,
-speed in a line of it) and 10 (the price); then the close (13). 3, 8, 11 and 12 are off the page.
-The numbers below keep the sections' old places.
+**The order:** 1 (the hero), 2 (the problem and its answer, one section), 4 (the space); then
+**what else it does**, a grid of six cells (5, 14, 15, 7, 6, 8); then what it doesn't do (9) and
+the price (10), side by side; then the close (13), the mantra. 3, 11 and 12 are off the page. The
+numbers below keep the sections' old places.
+
+**What else it does** (David, 28 December 2026: "oyez is also: hooks, diffs, cmd clicks, fast,
+and it'd open to other pages with more info"; a draft): the heading **What else it does.** (the
+name is never in display capitals, so not "oyez is also"), then two columns of cells, a hairline
+over each row, each a title in display capitals, one line, and its docs page:
+
+| Cell                                                                                                                                                       | Docs page           |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| **Checks on every move.** Move a task on and your board's checks run after it: tests, push, the pull request. One that fails takes it back. (5)            | Hooks →             |
+| **A diff of each round.** Only what changed since you last looked. Select lines, press ⌘L, and your note goes to the agent. (14)                           | Review →            |
+| **⌘-click everything.** A path, a URL, a task's id, a pane's name: whatever a terminal prints takes you there. (15)                                        | Spaces and panes →  |
+| **Bring your own agent.** Claude Code, Codex and pi connect in one click; any other CLI agent with one line. Switch tomorrow; the board does not care. (7) | Connecting agents → |
+| **Your board is a folder.** Every task is a markdown file in your git repository. Read it on GitHub, edit it in vim. No database to lock you in. (6)       | Boards →            |
+| **Native, and fast.** Rust, drawn on the GPU with GPUI, the framework behind Zed. Not a website in a trench coat. (8)                                      | none yet            |
 
 ### 1. Hero
 
@@ -128,47 +143,34 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 
 ### 5. The checks (Pillar 3)
 
+A cell of what else it does since 28 December 2026 (David: it was the one section a newcomer
+could not tie to the headline). What the section said, for when it comes back:
+
 - **Heading:** Push without the flinch.
 - **Body:** Your agent moves its task to review on its own and writes what it did in the task
   file. When it is right, move it on: **the task moves at once, and your board's checks run after
   it**: tests, push, the pull request. One that fails takes the task back, and shows you why.
-
-  The diff and `⌘L` paragraph is cut (28 December 2026): the checks are the point, and the diff is
-  not yet where David reviews (§9 here, item 8).
-
-- **Visual:** the checks lead (Pillar 3's **confirm**), drawn: `on move to done · from board.yml`,
-  `cargo test` failed (`6.2s`), `git push` and `gh pr create` not run, the test's output, then
-  `Not moved to done: step failed · back in review · send to Claude Code ⌘L`;
-  under it, one round later, `✓ cargo test · 41 passed  ✓ git push  ✓ gh pr create`.
-  `oyez-review` (the diff) takes the lead once it is where David reviews.
+- **Visual:** the checks, drawn: `on move to done · from board.yml`, `cargo test` failed
+  (`6.2s`), `git push` and `gh pr create` not run, the test's output, then
+  `Not moved to done: step failed · back in review · send to Claude Code ⌘L`; under it, one round
+  later, `✓ cargo test · 41 passed  ✓ git push  ✓ gh pr create`.
 - **Under it:** Your agent says it's done. Your tests get a vote.
 
 ### 6. Plain files (Foundation A)
 
-A quarter of the facts' band since 28 December 2026, beside your agents.
-
-- **Heading:** Your board is a folder.
-- **Body:** Every task is a markdown file in your git repository. Moving one rewrites a line, and oyez
-  commits it. Read your tasks on GitHub, edit them in vim. There is no database to lock you in.
-- **Visual:** the one-line `git diff`, in the app's type: `boards/payments/stripe-retries.md`,
-  `-status: review` `+status: done`, committed by oyez, 17:52. The task file and the `board.yml`
-  beside it are cut.
+A cell of what else it does since 28 December 2026: Your board is a folder. Its one-line
+`git diff` (`-status: review` `+status: done`, committed by oyez, 17:52) is cut with the quarter.
 
 ### 7. Your agents (Foundation B)
 
-- **Heading:** Bring your own agent.
-- **Body:** Claude Code, Codex and pi connect in one click. Any other reports with one line.
-  Switch tomorrow; the board does not care. Above it, the names as one piece of word art:
-  `CLAUDE CODE/CODEX/PI/ANY CLI AGENT`.
-- **Visual:** the agent names in display capitals, no logos (**confirm** logo use, L0 call 6).
-  The `oyez status working | waiting | done` lines and what each lights are cut (28 December
-  2026): the docs show them.
+A cell of what else it does since 28 December 2026: Bring your own agent. The names as word art
+(`CLAUDE CODE/CODEX/PI/ANY CLI AGENT`) are cut with the quarter; names in type only, no logos
+(L0 call 6).
 
 ### 8. Speed (Foundation C)
 
-Not a quarter of its own since 28 December 2026: a line of what it doesn't do (9), without numbers
-(David, 26 December 2026: "take the benchmark off the site; just say it's fast"). The hero says
-native.
+A cell of what else it does since 28 December 2026, without numbers (David, 26 December 2026:
+"take the benchmark off the site; just say it's fast"): Native, and fast.
 
 ### 9. What oyez is not
 
@@ -178,9 +180,8 @@ native.
   - It doesn't start or prompt your agents. You do.
   - It has no AI of its own. No model, no tokens, no bill from us.
   - It doesn't need an account. Open it and point it at a folder.
-  - It isn't a website in a trench coat. Rust, drawn on the GPU with GPUI, the framework behind
-    Zed.
 - **Cut** (28 December 2026): It doesn't impose a process. No plugins, no git panel, no browser.
+  The trench coat went to the speed cell (8).
 
 ### 10. Pricing
 
@@ -227,6 +228,12 @@ Off the page since 28 December 2026, for a shorter page: the close is the releas
   title is loud, and the work, finished, stays quiet under it.
 - Not a pillar: it is not part of the loop, it is what the loop gives you. It sits last, just
   before the close, as the story's last feeling.
+
+### 14. The diff, and 15. ⌘-click
+
+Cells of what else it does (28 December 2026), each a line and its docs page; no section of their
+own. The diff's line is true of the app (`decisions.md` §9); it leads nothing until it is where
+David reviews (§9 here, item 8).
 
 ### 13. Close
 

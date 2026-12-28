@@ -1,24 +1,60 @@
 ---
-// 6 to 10. The facts, after the story (`docs/positioning.md` §7; David, 12 December 2026, with
-// Impeccable's critique: the story runs on its own, the facts in one band you scan in ten
-// seconds). Four quarters under the band's rule, each a title and what proves it: your agents
-// (Foundation B), plain files (Foundation A, its own section until the page got shorter, 28
-// December 2026: its three files are now the one-line diff), what it doesn't do (speed, Foundation
-// C, said there in a line, without numbers: David, 26 December 2026), and the price (L0 call 3).
-// Bone rules between them, as the manifesto sets columns.
+// 5 to 10. What else it does, then the facts (`docs/positioning.md` §7). After the story (the
+// juggling and its answer), the rest of oyez in a grid you scan in ten seconds (David, 28 December
+// 2026: "oyez is also: hooks, diffs, ⌘-click, fast", each opening a page with more): two
+// columns, a cell each, its title in display capitals, one line, and the docs page that says
+// more. The checks were a section of their own until then (Pillar 3), and your agents and plain
+// files a quarter each (Foundations B and A). Then the two facts the page keeps whole, under the
+// band's rule: what it doesn't do (speed, Foundation C, in a line of it, without numbers: David,
+// 26 December 2026) and the price (L0 call 3). Bone rules between them, as the manifesto sets
+// columns.
 import Section from "../components/Section.astro";
 import { pricing } from "../site";
 
-const agents = ["Claude Code", "Codex", "pi"];
+interface Also {
+  title: string;
+  line: string;
+  /** The docs page that says more, and its link's words; none when there is no page yet. */
+  more?: { href: string; label: string };
+}
+
+const also: Also[] = [
+  {
+    title: "Checks on every move.",
+    line: "Move a task on and your board's checks run after it: tests, push, the pull request. One that fails takes it back.",
+    more: { href: "/docs/automation/hooks", label: "Hooks" },
+  },
+  {
+    title: "A diff of each round.",
+    line: "Only what changed since you last looked. Select lines, press ⌘L, and your note goes to the agent.",
+    more: { href: "/docs/concepts/review", label: "Review" },
+  },
+  {
+    title: "⌘-click everything.",
+    line: "A path, a URL, a task's id, a pane's name: whatever a terminal prints takes you there.",
+    more: { href: "/docs/concepts/spaces-and-panes", label: "Spaces and panes" },
+  },
+  {
+    title: "Bring your own agent.",
+    line: "Claude Code, Codex and pi connect in one click; any other CLI agent with one line. Switch tomorrow; the board does not care.",
+    more: { href: "/docs/agents/connecting", label: "Connecting agents" },
+  },
+  {
+    title: "Your board is a folder.",
+    line: "Every task is a markdown file in your git repository. Read it on GitHub, edit it in vim. No database to lock you in.",
+    more: { href: "/docs/concepts/boards", label: "Boards" },
+  },
+  {
+    title: "Native, and fast.",
+    line: "Rust, drawn on the GPU with GPUI, the framework behind Zed. Not a website in a trench coat.",
+  },
+];
+
 const nots: [string, string][] = [
   ["It doesn't run agents in the cloud.", "They run on your Mac, where you can see them."],
   ["It doesn't start or prompt your agents.", "You do."],
   ["It has no AI of its own.", "No model, no tokens, no bill from us."],
   ["It doesn't need an account.", "Open it and point it at a folder."],
-  [
-    "It isn't a website in a trench coat.",
-    "Rust, drawn on the GPU with GPUI, the framework behind Zed.",
-  ],
 ];
 
 const gives = [
@@ -32,32 +68,24 @@ const cheek = "We don't want your email either.";
 ---
 
 <Section id="pricing">
+  <div class="draft" data-draft="the rest of oyez, each cell opening its docs page">
+    <h2 class="h">What else it does.</h2>
+    <div class="also">
+      {also.map(({ title, line, more }) => (
+        <div class="cell">
+          <h3 class="t">{title}</h3>
+          <p class="say">{line}</p>
+          {more && (
+            <a class="more" href={more.href}>
+              {more.label} →
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+
   <div class="facts">
-    <div class="q">
-      <h2 class="t">Bring your own agent.</h2>
-      <p class="names">
-        {agents.map((name) => (
-          <span>{name}</span>
-        ))}
-        <span class="any">any CLI agent</span>
-      </p>
-      <p class="say">
-        Claude Code, Codex and pi connect in one click. Any other reports with one line. Switch
-        tomorrow; the board does not care.
-      </p>
-    </div>
-
-    <div class="q">
-      <h2 class="t">Your board is a folder.</h2>
-      <p class="say">
-        Every task is a markdown file in your git repository. Moving one rewrites a line, and oyez
-        commits it. Read your tasks on GitHub, edit them in vim. There is no database to lock you
-        in.
-      </p>
-      <pre class="diff"><span class="m">boards/payments/stripe-retries.md</span>
-<span class="del">-status: review</span><span class="add">+status: done</span><span class="m">committed by oyez, 17:52</span></pre>
-    </div>
-
     <div class="q">
       <h2 class="t">What it doesn’t do.</h2>
       <ul class="lines">
@@ -82,10 +110,46 @@ const cheek = "We don't want your email either.";
 </Section>
 
 <style>
-  /* Two by two, a bone rule between the columns and over the second row. */
+  /* Two columns of cells, a hairline over each row: scanned, not read. */
+  .also {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(20px, 3vw, 48px);
+    margin-top: clamp(28px, 3.4vw, 48px);
+  }
+
+  .cell {
+    padding: 24px 0 32px;
+    border-top: var(--hairline-width) solid var(--frame);
+  }
+
+  .cell .t {
+    font-size: var(--size-display-s);
+    line-height: var(--leading-display-s);
+  }
+
+  .cell .say {
+    margin-top: 12px;
+  }
+
+  .more {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--bone-quiet);
+    font: var(--size-label) var(--font);
+    text-decoration: none;
+  }
+
+  .more:hover {
+    color: var(--bone);
+  }
+
+  /* The two facts kept whole: side by side under a bone rule, a bone rule between them. */
   .facts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: clamp(40px, 5vw, 72px);
+    border-top: var(--rule) solid var(--bone);
   }
 
   .q {
@@ -96,10 +160,6 @@ const cheek = "We don't want your email either.";
     padding-right: 0;
     padding-left: clamp(20px, 3vw, 48px);
     border-left: var(--rule) solid var(--bone);
-  }
-
-  .q:nth-child(n + 3) {
-    border-top: var(--rule) solid var(--bone);
   }
 
   .t {
@@ -116,65 +176,6 @@ const cheek = "We don't want your email either.";
     margin: 20px 0 0;
     color: var(--bone-body);
     font: var(--size-text) / var(--leading-text) var(--font);
-  }
-
-  .say code {
-    color: var(--bone);
-  }
-
-  /* The agents' names as one piece of word art, run together, no space at the slashes (David's
-   * note); the open door quieter. */
-  .names {
-    display: flex;
-    flex-wrap: wrap;
-    margin: 20px 0 0;
-    color: var(--bone);
-    font: 900 var(--size-display-s) / 1.1 var(--font-display);
-    font-feature-settings: var(--features-display);
-    letter-spacing: var(--tracking-display);
-    text-transform: uppercase;
-  }
-
-  .names span:not(:last-child)::after {
-    content: "/";
-    color: var(--bone-quiet);
-  }
-
-  .names .any {
-    color: var(--bone-quiet);
-  }
-
-  /* The product's own words: the one line oyez rewrote and committed, as the app draws a diff. */
-  .diff {
-    margin: 24px 0 0;
-    padding: 14px 18px;
-    overflow: hidden;
-    border: var(--hairline-width) solid var(--hairline-strong);
-    border-radius: var(--radius);
-    color: var(--text);
-    font: 13px/1.8 var(--font);
-    white-space: pre;
-  }
-
-  .diff .m {
-    color: var(--text-secondary);
-  }
-
-  .diff .del,
-  .diff .add {
-    display: block;
-    margin: 0 -18px;
-    padding: 0 18px;
-  }
-
-  .diff .del {
-    background: var(--sheet);
-    color: var(--text-secondary);
-  }
-
-  .diff .add {
-    background: var(--diff-added);
-    color: var(--bone);
   }
 
   .lines {
@@ -196,6 +197,7 @@ const cheek = "We don't want your email either.";
   }
 
   @media (max-width: 960px) {
+    .also,
     .facts {
       grid-template-columns: 1fr;
     }
