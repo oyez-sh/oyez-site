@@ -67,17 +67,18 @@ The numbers below keep the sections' old places.
   No laptop frame, no gradient. The board drawn live it replaced (`HeroBoard`: three agents
   breathe lime, one turns blue, ⇧⌘U, a task slides into review on its own) stays for reuse.
 
-**Proposed** (28 December 2026, drawn on the page as a draft after David's notes: "what do we
-solve, how different are we"; "we need to expose the problem"; "it's important to say oyez is a
-Mac terminal"): **Which tab was it?**, the problem's title moved up, and the sub: oyez is a Mac
-terminal for running coding agents. No more agents lost in tabs: every task gets its own space,
-and **one dot tells you which agent is waiting on you.** The problem (2) then answers it, titled
-"Every agent. One glance.", its body in a line (Nine tabs, four of them called zsh, and the one
-that needs you has been begging for permission since lunch.) and without its statement, which a
-"Mac terminal" in the hero contradicts. Kept, it changes the oyez repo's `positioning.md` first:
-§7 "Lines we use" names the headline, and §3 says the category is not "terminal". Drawn before
-it and dropped: "Tasks. Not tabs." (the solution, which the loop shows) and "Five agents. Nine
-tabs. One needs you." (too long).
+**Proposed** (28 December 2026, drawn on the page as drafts; the oyez repo's `positioning.md`
+changed first, `oyez/positioning-the-juggling`: running agents in parallel leaves the juggling to
+you, a copy of the code for each agent, a terminal for each task, noticing which one waits):
+
+- **Headline:** **Your agents work in parallel. Your terminal can’t.** At the act's size
+  (display-l), so the loop still starts in the first screen.
+- **Sub:** oyez is a Mac terminal for running coding agents in parallel. Every task gets its own
+  copy of each repo it touches, set up and ready, and **one dot tells you which agent is waiting
+  on you.**
+- Drawn before it and dropped: "Tasks. Not tabs." (the solution, which the loop shows), "Five
+  agents. Nine tabs. One needs you." (too long), "Which tab was it?" (the tabs alone, without the
+  copies; back as the problem's title).
 
 Headline alternatives, in order of preference: "Run five agents. Miss none." / "See every agent.
 Answer the one that needs you."
@@ -89,10 +90,12 @@ typical terminal with tabs is a pain; we built a board with lights"; it absorbed
 section). Plain words at the top of the page; keys and how it works come further down.
 
 - **Heading:** Which tab was it?
-- **Body** (David, 12 December 2026, cheekier; shortened 28 December 2026): Three agents, nine
-  tabs, four of them called zsh. One has been begging for permission since lunch.
-  `:this-is-fine:` (the Slack reaction, in the paragraph's grey). Then, in Oyez Display, sentence
-  case: **Terminals have no idea what they are for.** Then the answer: In oyez every task is a
+- **Body** (David, 12 December 2026, cheekier; 28 December 2026, the juggling building up, as a
+  draft): The second agent needs its own copy of the code: a worktree, its dependencies, its
+  `.env` again. The third makes nine tabs, four of them called zsh. And the one that needs you has
+  been begging for permission since lunch. `:this-is-fine:` (the Slack reaction, in the
+  paragraph's grey). The statement, "Terminals have no idea what they are for.", is cut: the hero
+  calls oyez a Mac terminal. Then the answer: In oyez every task is a
   card, and every agent on it has a light: lime while it works, blue when it needs you. **You see
   where you are needed at a glance.**
 - **Visual:** the answer only, beside the words: three agents on a board, each with its light (one
@@ -111,9 +114,12 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 ### 4. The space (Pillar 2)
 
 - **Heading:** Every task gets its own space. (David, 28 December 2026; it was "its own desk")
-- **Body:** Open a task and its space opens: its terminals, its own branch, its markdown file.
-  Type `claude`, `codex` or `pi` as you always do. **Quit, reboot, come back Monday: everything
-  is where you left it, agents included.**
+- **Body** (28 December 2026, a draft: the other half of the juggling): Open a task and its space
+  opens: its terminals, its markdown file, and its own copy of each repo it touches, on its own
+  branch, set up before your shell starts. Git worktrees, if you know them, made and cleaned up for
+  you. **Five features on one codebase at once, and nothing to juggle.** (It was: its terminals,
+  its own branch, its markdown file; type `claude`, `codex` or `pi` as you always do; quit,
+  reboot, come back Monday.)
 - **Visual:** a task's space, drawn as the app is since its pane handles (`decisions.md` §6, the
   oyez repo's `mockups/oyez-pane-names`): at the left, `tamo claude` thinking, its tests run in a
   pane of their own (`oyez run`, `fabu, beside this one`), and `zofi pi` under it, `needs you`
@@ -240,10 +246,10 @@ Off the page since 28 December 2026, for a shorter page: the close is the releas
 
 ## 8. Around the page
 
-- **Title tag:** oyez, a native Mac workspace for running coding agents (`positioning.md` §3, in
-  one line)
-- **Meta description:** Run Claude Code, Codex and pi side by side. Every task gets its own
-  space, and one dot tells you which agent is waiting on you.
+- **Title tag:** oyez, a Mac terminal for running coding agents in parallel (`positioning.md` §3,
+  in one line, since 28 December 2026)
+- **Meta description:** Run Claude Code, Codex and pi in parallel. Every task gets its own copy
+  of your code, set up and ready, and one dot tells you which agent is waiting on you.
 - **What's coming** (`/roadmap`, David, 15 December 2026): "What’s coming." with an asterisk,
   "What we'll build next. No dates and no order.", then the fine print, ad-style: "\*Subject to
   change without notice. Features may ship smaller, later or better than described. Agents sold

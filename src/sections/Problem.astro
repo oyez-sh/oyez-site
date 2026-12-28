@@ -1,9 +1,10 @@
 ---
 // 2. The problem and its answer (`docs/positioning.md` §7), in one section (a shorter page:
-// `oyez-site/a-shorter-clearer-landing-page`, 28 December 2026): anxiety in words, the nine tabs
-// and the agent begging since lunch, then relief in the picture, the agents on a board, each with
-// its light, the one waiting on you blue. The terminal drawn as the "before" is cut: the words say
-// it, and the page shows the product only.
+// `oyez-site/a-shorter-clearer-landing-page`, 28 December 2026): anxiety in words, the juggling
+// building up (the oyez repo's positioning.md §1 and §9: a copy of the code for each agent, a tab
+// for each task, the one waiting since lunch), then relief in the picture, the agents on a board,
+// each with its light, the one waiting on you blue. The terminal drawn as the "before" is cut: the
+// words say it, and the page shows the product only.
 import Section from "../components/Section.astro";
 import Drawn from "../components/Drawn.astro";
 import Dot from "../components/Dot.astro";
@@ -54,12 +55,12 @@ const columns: { name: string; cards: Card[] }[] = [
 <Section id="how">
   <div class="two">
     <div class="txt">
-      <h2 class="h draft" data-draft="the hero asks the question; this answers it">
-        Every agent. One glance.
-      </h2>
-      <p class="lede draft" data-draft="the problem in a line, no statement">
-        Nine tabs, four of them called zsh, and the one that needs you has been begging for
-        permission since lunch. <code class="said">:this-is-fine:</code>
+      <h2 class="h">Which tab was it?</h2>
+      <p class="lede draft" data-draft="the juggling, building up">
+        The second agent needs its own copy of the code: a worktree, its dependencies, its{" "}
+        <code>.env</code> again. The third makes nine tabs, four of them called zsh. And the one
+        that needs you has been begging for permission since lunch.{" "}
+        <code class="said">:this-is-fine:</code>
       </p>
       <p class="lede">
         In oyez every task is a card, and every agent on it has a light: lime while it works, blue

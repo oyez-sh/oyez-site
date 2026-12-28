@@ -14,15 +14,16 @@ import { fine } from "../site";
 <section class="hero" id="download">
   <Top />
   <div class="wrap">
-    <h1 class="draft" data-draft="the question every reader has asked">
-      Which tab
+    <h1 class="draft" data-draft="the juggling, said where it hurts">
+      Your agents work in parallel.
       <br />
-      was it?
+      Your terminal can’t.
     </h1>
     <div class="row">
-      <p class="sub draft" data-draft="what it is, then what it does for you">
-        oyez is a Mac terminal for running coding agents. No more agents lost in tabs: every task
-        gets its own space, and <b>one dot tells you which agent is waiting on you.</b>
+      <p class="sub draft" data-draft="what it is, then how it does the juggling">
+        oyez is a Mac terminal for running coding agents in parallel. Every task gets its own copy
+        of each repo it touches, set up and ready, and{" "}
+        <b>one dot tells you which agent is waiting on you.</b>
       </p>
       <div class="get">
         <Install />
@@ -43,10 +44,12 @@ import { fine } from "../site";
     padding-bottom: clamp(16px, 2vw, 32px);
   }
 
+  /* An act's step under the close's: two sentences, each its own line or two (David, 28 December
+   * 2026: the hero's headline grew from four words to two sentences). */
   h1 {
     margin: clamp(24px, 4vw, 56px) 0 0;
     color: var(--bone);
-    font: 900 var(--size-display-xl) / var(--leading-display-xl) var(--font-display);
+    font: 900 var(--size-display-l) / var(--leading-display-l) var(--font-display);
     font-feature-settings: var(--features-display);
     letter-spacing: var(--tracking-display);
     text-transform: uppercase;
