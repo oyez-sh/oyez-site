@@ -23,9 +23,8 @@ import { fine } from "../site";
     </h1>
     <div class="row">
       <p class="sub">
-        oyez is a native Mac workspace for running coding agents in parallel. Every task gets its
-        own terminals, branch and markdown file, and{" "}
-        <b>one dot, everywhere, tells you which agent is working and which is waiting on you.</b>
+        oyez is a native Mac workspace for running coding agents side by side. Every task gets its
+        own terminals and branch, and <b>one dot tells you which agent is waiting on you.</b>
       </p>
       <div class="get">
         <Install />
@@ -69,6 +68,7 @@ import { fine } from "../site";
     margin: 0;
     color: var(--bone-body);
     font: clamp(15px, 1.25vw, 18px) / var(--leading-text) var(--font);
+    text-wrap: pretty;
   }
 
   .sub b {

@@ -1,18 +1,12 @@
 ---
-// 2. The problem (`docs/positioning.md` §7): the story's first two acts, each its title in display
-// capitals and its words on the left, the product beside them on the right (oyez repo,
-// positioning.md §9; David's note, 11 December 2026). Anxiety: the page's only "before", a terminal
-// with nine tabs that say nothing of what they are for, none saying which one waits, showing an
-// agent that finished a while ago. Then relief, which had its own section until David merged them
-// (11 December 2026: "working in a terminal with tabs is a pain; we built a board with lights"):
-// the same three agents on a board, drawn at the same size, each with its light, the one waiting on
-// you blue.
+// 2. The problem and its answer (`docs/positioning.md` §7), in one section (a shorter page:
+// `oyez-site/a-shorter-clearer-landing-page`, 28 December 2026): anxiety in words, the nine tabs
+// and the agent begging since lunch, then relief in the picture, the agents on a board, each with
+// its light, the one waiting on you blue. The terminal drawn as the "before" is cut: the words say
+// it, and the page shows the product only.
 import Section from "../components/Section.astro";
 import Drawn from "../components/Drawn.astro";
 import Dot from "../components/Dot.astro";
-
-const tabs = ["zsh", "claude", "zsh", "claude", "node", "zsh", "claude", "cargo", "zsh"];
-const current = 3;
 
 type Light = "idle" | "working" | "waiting";
 interface Card {
@@ -23,7 +17,7 @@ interface Card {
   doing?: string;
 }
 
-// The terminal's three agents, now each a card: one working, one waiting on you, one finished and
+// Three agents, each a card: one working, one waiting on you, one finished and
 // in review; and two tasks not started.
 const columns: { name: string; cards: Card[] }[] = [
   {
@@ -62,59 +56,19 @@ const columns: { name: string; cards: Card[] }[] = [
     <div class="txt">
       <h2 class="h">Which tab was it?</h2>
       <p class="lede">
-        You run three agents at once. Your terminal shows nine tabs, four of them called zsh.
-        Nothing tells you which one needs you, so they sit there, waiting, burning your afternoon.{" "}
-        <code class="said">:this-is-fine:</code>
+        Three agents, nine tabs, four of them called zsh. One has been begging for permission since
+        lunch. <code class="said">:this-is-fine:</code>
       </p>
       <p class="statement">Terminals have no idea what they are for.</p>
-    </div>
-    <div class="stage">
-      <Drawn class="problem-shot">
-        <div class="win">
-          <div class="tbar">
-            <span class="lights" aria-hidden="true">
-              <i class="tl"></i>
-              <i class="tl"></i>
-              <i class="tl"></i>
-            </span>
-            <span class="secondary">Terminal</span>
-          </div>
-          <div class="tabs" aria-hidden="true">
-            {tabs.map((tab, i) => (
-              <span class:list={{ on: i === current }}>{tab}</span>
-            ))}
-          </div>
-          <pre class="term"><span class="m">$</span> claude "Export a board as markdown"
-
-<span class="m">edit</span>   src/export/markdown.rs  <span class="m">+122 −0</span>
-<span class="m">edit</span>   src/export/mod.rs       <span class="m">+4 −1</span>
-<span class="m">run</span>    cargo test export        <span class="m">ok · 9 passed</span>
-
-Done. Two files changed, nine tests pass.
-
-<span class="m">&gt;</span> <span class="d">_</span></pre>
-        </div>
-      </Drawn>
-      <p class="aside">
-        You have nine tabs open. One of them has been begging for permission since lunch.
-      </p>
-    </div>
-  </div>
-</Section>
-
-<Section>
-  <div class="two">
-    <div class="txt">
-      <h2 class="h">Every agent. One glance.</h2>
       <p class="lede">
-        Every task is a card, and every agent on it has a light: lime while it works, blue when it
-        needs you, on the board and in the sidebar. <b>You see where you are needed at a glance.</b>
+        In oyez every task is a card, and every agent on it has a light: lime while it works, blue
+        when it needs you. <b>You see where you are needed at a glance.</b>
       </p>
     </div>
     <div class="stage">
       <Drawn
         class="board-shot"
-        label="The same agents on a board: one working, its light lime; one waiting on you, its light blue; one finished, in review."
+        label="Three agents on a board: one working, its light lime; one waiting on you, its light blue; one finished, in review."
       >
         <div class="win">
           <div class="tbar">
@@ -166,9 +120,10 @@ Done. Two files changed, nine tests pass.
   /* The Slack reaction, typed: mono, in the lede's own grey, not bone (David's note). */
   code.said {
     color: inherit;
+    white-space: nowrap;
   }
 
-  /* The board, drawn at the terminal's size: 760 by 356. */
+  /* The board, drawn at 760 by 356. */
   .stage :global(.board-shot) {
     --w: 760px;
     --h: 356px;
@@ -231,40 +186,5 @@ Done. Two files changed, nine tests pass.
 
   .cols + .sbar {
     padding: 8px 24px;
-  }
-
-  /* The drawing's own measures: a terminal window at 760 by 356, as the mockup draws it. */
-  .stage :global(.problem-shot) {
-    --w: 760px;
-    --h: 356px;
-    --min: 0.46;
-  }
-
-  .tabs {
-    display: flex;
-    height: 38px;
-    border-bottom: var(--hairline-width) solid var(--hairline);
-    background: var(--strip);
-    color: var(--text-secondary);
-    font-size: 12px;
-  }
-
-  .tabs span {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    border-right: var(--hairline-width) solid var(--hairline);
-    white-space: nowrap;
-  }
-
-  .tabs span.on {
-    background: var(--ground);
-    color: var(--text);
-  }
-
-  .term {
-    height: 276px;
   }
 </style>

@@ -1,9 +1,9 @@
 ---
 // 4. The space, Pillar 2 (`docs/positioning.md` §7): relief, still. A task's space drawn at the
 // app's 1280 px and scaled to fit (`Drawn`): an agent working and one waiting on you at the left,
-// the task file and a source file at the right, the status bar under them. Then four notes on what
-// the space keeps for you, as the brand sets columns (oyez repo, creative-work, B2-Manifesto):
-// under a bone rule, each a title in display capitals and a paragraph in mono.
+// the task file and a source file at the right, the status bar under them. Its four notes (long
+// commands, worktrees, nothing lost, ⌘-click) are cut for a shorter page (28 December 2026): the
+// docs say them.
 import Section from "../components/Section.astro";
 import Drawn from "../components/Drawn.astro";
 import Dot from "../components/Dot.astro";
@@ -12,10 +12,9 @@ import Dot from "../components/Dot.astro";
 <Section>
   <h2 class="h">Every task gets its own desk.</h2>
   <p class="lede">
-    Open a task and its space opens: terminals in its own worktree, its markdown file beside them,
-    the worktree set up as your repo needs. Type <code>claude</code>, <code>codex</code> or{" "}
-    <code>pi</code> as you always do.{" "}
-    <b>Quit it, reboot, come back Monday: everything is where you left it, agents included.</b>
+    Open a task and its space opens: its terminals, its own branch, its markdown file. Type{" "}
+    <code>claude</code>, <code>codex</code> or <code>pi</code> as you always do.{" "}
+    <b>Quit, reboot, come back Monday: everything is where you left it, agents included.</b>
   </p>
   <div class="stage">
     <Drawn
@@ -131,25 +130,6 @@ is kept.
         </div>
       </div>
     </Drawn>
-    <div class="notes">
-      <div>
-        <b>Long commands get their own pane.</b>A command that runs past 10 seconds pops out with a
-        timer, and reads <code>quiet 1m</code> when it stops printing. Slow keeps printing. Stuck
-        goes quiet.
-      </div>
-      <div>
-        <b>Every task gets its own branch.</b>Technically, its own <em>worktree</em>: a copy of each
-        repo it touches, ready before your shell starts.
-      </div>
-      <div>
-        <b>Nothing is lost.</b>Layout, folders, each agent's session and what each shell showed come
-        back. <code>⇧⌘F</code> searches what any task's terminals printed, closed ones included.
-      </div>
-      <div>
-        <b>⌘-click everything.</b>A file path, a URL, a task's id: whatever a pane prints takes you
-        there in one click.
-      </div>
-    </div>
   </div>
 </Section>
 
@@ -181,69 +161,5 @@ is kept.
 
   .sbar {
     padding: 8px 16px;
-  }
-
-  .notes {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: clamp(40px, 5vw, 72px);
-    border-top: var(--rule) solid var(--bone);
-  }
-
-  .notes div {
-    padding: 24px clamp(16px, 2vw, 30px) 0;
-    border-right: var(--rule) solid var(--bone);
-    color: var(--bone-body);
-    font: var(--size-text) / var(--leading-text) var(--font);
-  }
-
-  .notes div:first-child {
-    padding-left: 0;
-  }
-
-  .notes div:last-child {
-    border-right: 0;
-  }
-
-  .notes b {
-    display: block;
-    margin-bottom: var(--stack);
-    color: var(--bone);
-    font: 900 var(--size-display-s) / var(--leading-display-s) var(--font-display);
-    font-feature-settings: var(--features-display);
-    letter-spacing: var(--tracking-display);
-    text-transform: uppercase;
-  }
-
-  .notes code {
-    font-size: 0.93em;
-  }
-
-  @media (max-width: 1100px) {
-    .notes {
-      grid-template-columns: 1fr 1fr;
-      border-top: 0;
-    }
-
-    .notes div,
-    .notes div:first-child {
-      padding: 24px 0 32px;
-      border-top: var(--rule) solid var(--bone);
-      border-right: 0;
-    }
-
-    .notes div:nth-child(odd) {
-      margin-right: clamp(16px, 2vw, 30px);
-    }
-  }
-
-  @media (max-width: 640px) {
-    .notes {
-      grid-template-columns: 1fr;
-    }
-
-    .notes div:nth-child(odd) {
-      margin-right: 0;
-    }
   }
 </style>

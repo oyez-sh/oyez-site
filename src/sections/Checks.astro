@@ -4,7 +4,8 @@
 // board's checks after a move to done, the first failing and the rest not run, its output one ⌘L
 // from the agent; then the same checks passing a round later. The task moves at once and its
 // checks run after it; one that fails takes it back (decisions.md §9). The checks lead, not the
-// diff (§9 of the doc, call 8 of L0): the diff is in the words.
+// diff (§9 of the doc, call 8 of L0); the diff and ⌘L are cut from the words for a shorter page
+// (28 December 2026).
 import Section from "../components/Section.astro";
 import Dot from "../components/Dot.astro";
 ---
@@ -14,14 +15,10 @@ import Dot from "../components/Dot.astro";
     <div class="txt">
       <h2 class="h">Push without the flinch.</h2>
       <p class="lede">
-        Your agent moves its task to review on its own and writes what it did in the task file. When
-        it is right, move it on: <b>the task moves at once, and your board's checks run after it</b>
-        : tests, push, the pull request. One that fails takes the task back, and shows you why.
-      </p>
-      <p class="lede">
-        The diff shows what changed since you last looked, so each round reads on its own. Select
-        lines, press <code>⌘L</code>, and your note goes to the agent. No ritual to learn: your
-        board says what moving on means.
+        Your agent moves its task to review on its own, with what it did written in the task file.
+        When it is right, move it on:{" "}
+        <b>the task moves at once, and your board's checks run after it</b>: tests, push, the pull
+        request. One that fails takes the task back, and shows you why.
       </p>
     </div>
     <div class="stage">
