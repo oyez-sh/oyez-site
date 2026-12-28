@@ -67,12 +67,14 @@ The numbers below keep the sections' old places.
   No laptop frame, no gradient. The board drawn live it replaced (`HeroBoard`: three agents
   breathe lime, one turns blue, ⇧⌘U, a task slides into review on its own) stays for reuse.
 
-**Proposed** (28 December 2026, drawn on the page as a draft after David's note: "can we be a
-little clearer on our value prop? What do we solve, how different are we"): **Tasks. Not tabs.**,
-and the sub: Terminal tabs don't know what they're for, so an agent sits waiting in one you
-forgot. oyez is a Mac terminal built around tasks: each gets its own terminals and branch, and
-**one dot tells you which agent is waiting on you.** Kept, it changes the oyez repo's
-`positioning.md` first (§7 "Lines we use" names the headline, §3 the category).
+**Proposed** (28 December 2026, drawn on the page as a draft after David's notes: "what do we
+solve, how different are we"; "we need to expose the problem"): **Five agents. Nine tabs. One
+needs you.**, and the sub: Your agents are split across tabs that are hard to keep an eye on.
+oyez gives every task its own space on your Mac, and **one dot tells you which agent is waiting on
+you.** The problem's body (2) then goes on from it: Four of them are called zsh. The one that
+needs you has been begging for permission since lunch. Kept, it changes the oyez repo's
+`positioning.md` first (§7 "Lines we use" names the headline). Drawn before it and dropped:
+"Tasks. Not tabs." (the solution, which the loop under it already shows).
 
 Headline alternatives, in order of preference: "Run five agents. Miss none." / "See every agent.
 Answer the one that needs you."
