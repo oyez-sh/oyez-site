@@ -75,9 +75,9 @@ over each row, each a title in display capitals, one line, and its docs page:
   loop still starts in the first screen. Read with the sub's first sentence, which says what oyez
   is. "Never leave an agent waiting." is the mantra, the close's line (13).
 - **Sub:** oyez is a Mac terminal for running coding agents in parallel. Every task gets its own
-  copy of each repo it touches, set up and ready, and **a status light on every task tells you
-  which agent is waiting on you.** (the last clause in the primary tone; a status light, never a
-  dot, in what a person reads: David, 28 December 2026, "a dot isn't clear")
+  copy of each repo it touches, set up and ready, and **an agent dot on every task tells you which
+  one is waiting on you.** (the last clause in the primary tone; the agent dot, David, 28 December
+  2026: more concise than the "status light" it was for a day, and it echoes the dot of `OYEZ.`)
 - **Button (the one solid blue):** Download for Mac, in the nav, beside a text link (How it works)
   and across from the box, as the brand draws a hero. Beside the sub, `brew install --cask oyez-sh/tap/oyez`
   with a copy button; under it, quiet: `MACOS · FREE FOR INDIVIDUALS`, then Claude Code, Codex, pi
@@ -111,9 +111,9 @@ section). Plain words at the top of the page; keys and how it works come further
   begging for permission since lunch. `:this-is-fine:` (the Slack reaction, in the
   paragraph's grey). The statement, "Terminals have no idea what they are for.", is cut: the hero
   calls oyez a Mac terminal. Then the answer: In oyez every task is a
-  card, and every agent on it has a light: lime while it works, blue when it needs you. **You see
+  card, and every agent on it has a dot: lime while it works, blue when it needs you. **You see
   where you are needed at a glance.**
-- **Visual:** the answer only, beside the words: three agents on a board, each with its light (one
+- **Visual:** the answer only, beside the words: three agents on a board, each with its dot (one
   working, lime; one waiting on you, blue; one finished, in review; its blue card says
   `done · 12m`, a finished turn not yet seen, §7), the status bar under it. No caption (David,
   28 December 2026).
@@ -261,7 +261,7 @@ David reviews (§9 here, item 8).
 - **Title tag:** oyez, a Mac terminal for running coding agents in parallel (`positioning.md` §3,
   in one line, since 28 December 2026)
 - **Meta description:** Run Claude Code, Codex and pi in parallel. Every task gets its own copy
-  of your code, set up and ready, and a status light on every task tells you which agent is
+  of your code, set up and ready, and an agent dot on every task tells you which one is
   waiting on you.
 - **What's coming** (`/roadmap`, David, 15 December 2026): "What’s coming." with an asterisk,
   "What we'll build next. No dates and no order.", then the fine print, ad-style: "\*Subject to
@@ -284,7 +284,7 @@ David reviews (§9 here, item 8).
 - **Show HN title:** Show HN: oyez, a Mac terminal for running coding agents in parallel
 - **The short post** (launch, social): "I kept losing agents in terminal tabs. One would sit for
   twenty minutes waiting for a permission I never saw. So I built oyez: every task gets its own
-  space, and a status light tells you, everywhere, which agent needs you. Native, Rust, plain markdown
+  space, and one dot tells you, everywhere, which agent needs you. Native, Rust, plain markdown
   files in git. Free for individuals."
 - **The 30-second video:** the hero's loop (1), as `docs/video/script.md` says it: the app recorded as
   it runs, five agents on a made-up project, the shortcuts captioned under the window. No

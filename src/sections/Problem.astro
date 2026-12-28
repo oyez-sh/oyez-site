@@ -3,7 +3,7 @@
 // `oyez-site/a-shorter-clearer-landing-page`, 28 December 2026): anxiety in words, the juggling
 // building up (the oyez repo's positioning.md §1 and §9: a copy of the code for each agent, a tab
 // for each task, the one waiting since lunch), then relief in the picture, the agents on a board,
-// each with its light, the one waiting on you blue. The terminal drawn as the "before" is cut: the
+// each with its dot, the one waiting on you blue. The terminal drawn as the "before" is cut: the
 // words say it, and the page shows the product only.
 import Section from "../components/Section.astro";
 import Drawn from "../components/Drawn.astro";
@@ -62,14 +62,14 @@ const columns: { name: string; cards: Card[] }[] = [
         <code class="said">:this-is-fine:</code>
       </p>
       <p class="lede">
-        In oyez every task is a card, and every agent on it has a light: lime while it works, blue
+        In oyez every task is a card, and every agent on it has a dot: lime while it works, blue
         when it needs you. <b>You see where you are needed at a glance.</b>
       </p>
     </div>
     <div class="stage">
       <Drawn
         class="board-shot"
-        label="Three agents on a board: one working, its light lime; one waiting on you, its light blue; one finished, in review."
+        label="Three agents on a board: one working, its dot lime; one waiting on you, its dot blue; one finished, in review."
       >
         <div class="win">
           <div class="tbar">
