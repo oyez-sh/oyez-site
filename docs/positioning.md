@@ -68,13 +68,16 @@ The numbers below keep the sections' old places.
   breathe lime, one turns blue, ⇧⌘U, a task slides into review on its own) stays for reuse.
 
 **Proposed** (28 December 2026, drawn on the page as a draft after David's notes: "what do we
-solve, how different are we"; "we need to expose the problem"): **Five agents. Nine tabs. One
-needs you.**, and the sub: Your agents are split across tabs that are hard to keep an eye on.
-oyez gives every task its own space on your Mac, and **one dot tells you which agent is waiting on
-you.** The problem's body (2) then goes on from it: Four of them are called zsh. The one that
-needs you has been begging for permission since lunch. Kept, it changes the oyez repo's
-`positioning.md` first (§7 "Lines we use" names the headline). Drawn before it and dropped:
-"Tasks. Not tabs." (the solution, which the loop under it already shows).
+solve, how different are we"; "we need to expose the problem"; "it's important to say oyez is a
+Mac terminal"): **Which tab was it?**, the problem's title moved up, and the sub: oyez is a Mac
+terminal for running coding agents. No more agents lost in tabs: every task gets its own space,
+and **one dot tells you which agent is waiting on you.** The problem (2) then answers it, titled
+"Every agent. One glance.", its body in a line (Nine tabs, four of them called zsh, and the one
+that needs you has been begging for permission since lunch.) and without its statement, which a
+"Mac terminal" in the hero contradicts. Kept, it changes the oyez repo's `positioning.md` first:
+§7 "Lines we use" names the headline, and §3 says the category is not "terminal". Drawn before
+it and dropped: "Tasks. Not tabs." (the solution, which the loop shows) and "Five agents. Nine
+tabs. One needs you." (too long).
 
 Headline alternatives, in order of preference: "Run five agents. Miss none." / "See every agent.
 Answer the one that needs you."
@@ -245,7 +248,9 @@ Off the page since 28 December 2026, for a shorter page: the close is the releas
   "What we'll build next. No dates and no order.", then the fine print, ad-style: "\*Subject to
   change without notice. Features may ship smaller, later or better than described. Agents sold
   separately." (true: oyez brings no agent). The list is `src/roadmap.ts`, each line what you will
-  feel, checked against the oyez board; linked from the header, the foot and each release's notes.
+  feel, checked against the oyez board; linked from the header, the foot and each release's notes. A line
+  that shipped stays, its words saying what it does now, with a quiet "Done in 0.3.0 →" to that
+  release's notes (David, 28 December 2026: "something subtle but that shows we're shipping").
 - **Favicon:** the bone `O.`, the app icon drawn for 16 px (`brand/oyez`, B2-Applied).
 - **Show HN title:** Show HN: oyez, a native Mac workspace for running coding agents in parallel
 - **The short post** (launch, social): "I kept losing agents in terminal tabs. One would sit for
