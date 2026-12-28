@@ -91,7 +91,7 @@ test("answers within the timeout when the database hangs", async () => {
   hang = true;
   const start = performance.now();
   const response = await check(`?v=${listed.version}`);
-  assert.ok(performance.now() - start < 500);
+  assert.ok(performance.now() - start < 2500);
   assert.deepEqual(Buffer.from(await response.arrayBuffer()), feed);
   assert.equal(received.length, 1);
 });

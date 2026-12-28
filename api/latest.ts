@@ -19,8 +19,11 @@ const release = JSON.parse(new TextDecoder().decode(feed).split("\n", 1)[0] ?? "
 const listed = new Set([release.version, ...(release.earlier ?? []).map((e) => e.version)]);
 
 // How long counting may hold the answer back. The row is written before the reply, as a function
-// may be stopped once it has answered; with the database down, a check is this much slower.
-const COUNT_TIMEOUT_MS = 300;
+// may be stopped once it has answered. A cold connection from Washington to the database in
+// Ireland takes about 350 ms, so this is far past it; with the database down, a check is at most
+// this much slower, and nobody waits on it (it runs in the background, once a day, and the app
+// gives it 20 s).
+const COUNT_TIMEOUT_MS = 2000;
 
 export async function GET(request: Request): Promise<Response> {
   const version = new URL(request.url).searchParams.get("v");
