@@ -1,20 +1,25 @@
 // What is coming, by hand, for /roadmap: each line a name and what you will feel, its `code` as
-// code. No dates, no order, no statuses. A line that ships comes off (the release notes say it
-// then); nothing internal or security-related goes on. The `roadmap` task (landing-page board)
+// code. No dates, no order. A line that ships stays, with the release it shipped in, so the page
+// shows we ship (David, 28 December 2026: "something subtle"); its words then say what it does
+// now. Nothing internal or security-related goes on. The `roadmap` task (landing-page board)
 // replaces this file with one read from the oyez board's up-next column, the page kept as it is.
-// Checked against the oyez board's tasks, 15 December 2026.
+// Checked against the oyez board's tasks, 15 December 2026; what shipped, against the oyez repo's
+// tags, 28 December 2026.
 
 export interface Coming {
   /** Its name, in Oyez Display capitals: a few words. */
   name: string;
   /** What you will feel, a sentence or two, in mono. */
   line: string;
+  /** The release it shipped in (`0.3.0`), whose notes the page links to; none while it is coming. */
+  shipped?: string;
 }
 
 export const coming: Coming[] = [
   {
     name: "Panes you can name",
-    line: "Every terminal pane gets a short name you can say, like `tamo`, so you and your agents mean the same one. ⌘L copies it.",
+    line: "Every terminal pane has a short name you can say, like `tamo`, so you and your agents mean the same one. ⌘L copies it.",
+    shipped: "0.3.0",
   },
   {
     name: "Panes across tasks",
@@ -23,10 +28,12 @@ export const coming: Coming[] = [
   {
     name: "Hooks you can watch",
     line: "When a task moves, its hooks run in a pane of the task: each step named, its output under it. Click the task to see where it is.",
+    shipped: "0.3.0",
   },
   {
     name: "Search, agents included",
-    line: "⇧⌘F already finds your tasks and what your terminals show. Next, everything you and your agents said, in any task, closed sessions included. Claude Code and pi first.",
+    line: "⇧⌘F finds what your terminals showed, what you and your agents said included, even lines an agent has since drawn over, in any task, closed ones too.",
+    shipped: "0.3.0",
   },
   {
     name: "Your own order",
@@ -39,6 +46,7 @@ export const coming: Coming[] = [
   {
     name: "Boards in order",
     line: "Drag a board in the sidebar to where you want it. Its ⌘ key follows.",
+    shipped: "0.3.0",
   },
   {
     name: "Drop files on a pane",

@@ -12,7 +12,16 @@ import { inlineHtml } from "../docs/inline";
 import { href, ordered } from "../docs/pages";
 
 // The newest release's notes: releases are ordered newest first.
-const latest = (await ordered()).find((doc) => doc.data.section === "releases");
+const releases = (await ordered()).filter((doc) => doc.data.section === "releases");
+const latest = releases[0];
+
+// A shipped line links to its release's notes; one naming a release with no notes fails the build,
+// so the page never links nowhere.
+const notes = (version: string): string => {
+  const doc = releases.find((each) => each.id === `releases/${version}`);
+  if (!doc) throw new Error(`roadmap: no notes for release ${version}`);
+  return href(doc);
+};
 ---
 
 <Layout
@@ -45,6 +54,11 @@ const latest = (await ordered()).find((doc) => doc.data.section === "releases");
               <li>
                 <h2>{each.name}</h2>
                 <p set:html={inlineHtml(each.line)} />
+                {each.shipped && (
+                  <a class="done" href={notes(each.shipped)}>
+                    Done in {each.shipped} →
+                  </a>
+                )}
               </li>
             ))}
           </ul>
@@ -149,6 +163,19 @@ const latest = (await ordered()).find((doc) => doc.data.section === "releases");
     color: var(--bone-body);
   }
 
+  /* A line that shipped: quiet, under its words, the release it came in. */
+  .done {
+    grid-column: 2;
+    justify-self: start;
+    color: var(--bone-quiet);
+    font-size: var(--size-label);
+    text-decoration: none;
+  }
+
+  .done:hover {
+    color: var(--bone);
+  }
+
   .list :global(code) {
     color: var(--bone);
   }
@@ -167,6 +194,10 @@ const latest = (await ordered()).find((doc) => doc.data.section === "releases");
   @media (max-width: 640px) {
     .list li {
       grid-template-columns: 1fr;
+    }
+
+    .done {
+      grid-column: 1;
     }
   }
 </style>
