@@ -16,7 +16,7 @@
 
   One script, the tester's sliders (David, 28 December 2026: "could we do a slider instead?"): CSS cannot read a
   range input's value, so a few lines set one custom property a slider. The rest is CSS: the words are
-  contenteditable, the features are checkboxes read with :has(), the loupe and the filled outlines are :hover.
+  contenteditable, the loupe and the filled outlines are :hover.
 -->
 <style>
 @font-face{font-family:"JetBrains Mono";src:url("../../src/assets/fonts/JetBrainsMono-Regular.woff2") format("woff2");font-weight:400}
@@ -86,15 +86,14 @@ code{font-family:var(--font);color:var(--bone)}
 .plate .guide{stroke:var(--frame);stroke-width:.35;stroke-dasharray:1.5 1.5;fill:none}
 .plate .ref{stroke:var(--bone-quiet);stroke-width:.4;stroke-dasharray:2 1.2;fill:none}
 .plate .dim{stroke:var(--bone-quiet);stroke-width:.35;fill:none}
-.plate .dim.in{stroke:var(--bone)}
-.plate:hover .dim.in,.plate:hover .ref{stroke:var(--night)}
+.plate:hover .ref{stroke:var(--night)}
 .plate .num{fill:var(--bone);font:5px var(--font)}
 .plate .lab{fill:var(--bone-quiet);font:3.6px var(--font)}
-.plate .pt{fill:var(--bone)}
+.plate .pt,.plate .tip{fill:var(--bone)}
 .plate:hover .pt{fill:var(--night)}
 
-/* The tester, as foundries draw one: the words contenteditable, then size, tracking and leading on sliders, and the
-   features as words to switch. The sliders are drawn as the page draws a rule: a hairline, and a bone mark on it. */
+/* The tester, as foundries draw one: the words contenteditable, size, tracking and leading on sliders. The sliders
+   are drawn as the page draws a rule: a hairline, and a bone mark on it. The line keeps the site's case forms on. */
 .tester{margin-top:clamp(32px,4vw,56px)}
 .controls{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;padding:14px 0;border-top:1px solid var(--frame);border-bottom:1px solid var(--frame);font-size:var(--size-label)}
 .slide{display:flex;gap:12px;align-items:center;color:var(--bone-quiet)}
@@ -104,18 +103,8 @@ code{font-family:var(--font);color:var(--bone)}
 .slide input::-moz-range-thumb{width:12px;height:22px;border:0;border-radius:0;background:linear-gradient(var(--bone),var(--bone)) center/2px 100% no-repeat}
 .slide input::-moz-range-track{background:transparent}
 .slide input:focus-visible{outline:1px solid var(--bone);outline-offset:3px}
-.controls fieldset{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:0;padding:0;border:0}
-.controls legend{float:left;margin-right:16px;padding:0;color:var(--bone-quiet)}
-.controls label{position:relative;color:var(--bone-body);cursor:pointer}
-.controls fieldset input{position:absolute;opacity:0;width:1px;height:1px}
-.controls label:has(:checked){color:var(--bone);text-decoration:underline;text-underline-offset:5px}
-.controls label:has(:focus-visible){outline:1px solid var(--bone);outline-offset:3px}
 .try{margin:clamp(24px,3vw,40px) 0 0;min-height:1em;outline:none;caret-color:var(--bone);overflow-wrap:anywhere;font-size:calc(var(--try-size,108) * 1px);letter-spacing:calc(var(--try-track,-4.5) * .01em);line-height:var(--try-lead,.92)}
 .try:focus{text-decoration:underline 1px var(--frame);text-underline-offset:.12em}
-.tester:not(:has(#f-case:checked)) .try{font-feature-settings:normal}
-.tester:has(#f-zero:checked) .try{font-variant-numeric:slashed-zero}
-.tester:has(#f-tnum:checked) .try{font-variant-numeric:tabular-nums}
-.tester:has(#f-zero:checked):has(#f-tnum:checked) .try{font-variant-numeric:tabular-nums slashed-zero}
 
 /* Every character, a cell each, its loupe on hover. */
 .charset{margin-top:clamp(32px,4vw,56px)}
@@ -251,14 +240,13 @@ footer{padding:0 0 48px;color:var(--bone-body);font:var(--size-label)/1.7 var(--
 
         <path class="dim" d="M247.27 -10H272.99M247.27 -13V-7M272.99 -13V-7"/>
         <text class="num" x="254.6" y="-15">26</text>
-        <path class="dim in" d="M290.36 35.9V62.5M287.36 35.9H293.36M287.36 62.5H293.36"/>
-        <text class="num" x="284.4" y="31">26</text>
+        <path class="dim" d="M290.36 28.9V32.9M290.36 65.5V69.5"/><polygon class="tip" points="290.36,35.9 289.21,32.9 291.51,32.9"/><polygon class="tip" points="290.36,62.5 289.21,65.5 291.51,65.5"/>
+        <text class="num" x="293.4" y="31">26</text>
 
-        <path class="dim in" d="M367.61 50H393.62M367.61 47V53M393.62 47V53"/>
-        <text class="num" x="374.6" y="45">26</text>
+        <path class="dim" d="M360.61 50H364.61M396.62 50H400.62"/><polygon class="tip" points="367.61,50 364.61,48.85 364.61,51.15"/><polygon class="tip" points="393.62,50 396.62,48.85 396.62,51.15"/>
+        <text class="num" x="346" y="51.7">26</text>
         <text class="lab" x="390" y="-20">O: a true ring</text>
       </svg>
-      <p class="cap">The outlines as built. Hover to fill them.</p>
     </div>
   </section>
 
@@ -308,12 +296,11 @@ footer{padding:0 0 48px;color:var(--bone-body);font:var(--size-label)/1.7 var(--
         <text class="lab" x="320" y="-20">,: the full stop,</text>
         <text class="lab" x="320" y="-15">with a tail</text>
 
-        <path class="dim in" d="M412.78 0V15.99M409.78 0H415.78M409.78 15.99H415.78"/>
-        <text class="num" x="409.8" y="-3">16</text>
+        <path class="dim" d="M412.78 -6V-3M412.78 18.99V21.99"/><polygon class="tip" points="412.78,0 411.63,-3 413.93,-3"/><polygon class="tip" points="412.78,15.99 411.63,18.99 413.93,18.99"/>
+        <text class="num" x="415.5" y="-4">16</text>
         <text class="lab" x="440" y="-20">⌘: lighter, so its</text>
         <text class="lab" x="440" y="-15">loops stay open</text>
       </svg>
-      <p class="cap">The outlines as built; dashed, how they are drawn. Hover to fill them.</p>
     </div>
   </section>
 
@@ -355,12 +342,12 @@ footer{padding:0 0 48px;color:var(--bone-body);font:var(--size-label)/1.7 var(--
         <text class="num" x="145" y="63">12</text>
         <text class="lab" x="57" y="-16">c: the ring, opened</text>
 
-        <path class="dim in" d="M164.3 61.3H187.7M164.3 58.3V64.3M187.7 58.3V64.3"/>
-        <text class="num" x="191" y="63">23</text>
+        <path class="dim" d="M158.3 61.3H161.3M190.7 61.3H193.7"/><polygon class="tip" points="164.3,61.3 161.3,60.15 161.3,62.45"/><polygon class="tip" points="187.7,61.3 190.7,60.15 190.7,62.45"/>
+        <text class="num" x="190.5" y="57">23</text>
         <text class="lab" x="164" y="-16">o: a true ring</text>
 
-        <path class="dim in" d="M305.34 25.21V44.48M302.34 25.21H308.34M302.34 44.48H308.34"/>
-        <text class="num" x="304.5" y="55">19</text>
+        <path class="dim" d="M305.34 18.21V22.21M305.34 47.48V51.48"/><polygon class="tip" points="305.34,25.21 304.19,22.21 306.49,22.21"/><polygon class="tip" points="305.34,44.48 304.19,47.48 306.49,47.48"/>
+        <text class="num" x="308.5" y="52">19</text>
         <path class="dim" d="M275.77 108H299.17M275.77 105V111M299.17 105V111"/>
         <text class="num" x="281.5" y="118">23</text>
         <text class="lab" x="276" y="-16">n: stems 23, arch 19</text>
@@ -368,7 +355,6 @@ footer{padding:0 0 48px;color:var(--bone-body);font:var(--size-label)/1.7 var(--
         <path class="dim" d="M358 22.53V100M355 22.53H361M355 100H361"/>
         <text class="num" x="346" y="63">77.5</text>
       </svg>
-      <p class="cap">The outlines as built, at the capitals’ scale. Hover to fill them.</p>
     </div>
   </section>
 
@@ -382,12 +368,6 @@ footer{padding:0 0 48px;color:var(--bone-body);font:var(--size-label)/1.7 var(--
           <label class="slide">size<input type="range" min="16" max="320" value="108" data-prop="--try-size" data-suffix=" px"><output>108 px</output></label>
           <label class="slide">tracking<input type="range" min="-10" max="10" step="0.5" value="-4.5" data-prop="--try-track" data-suffix="%"><output>-4.5%</output></label>
           <label class="slide">leading<input type="range" min="0.8" max="1.4" step="0.01" value="0.92" data-prop="--try-lead" data-suffix=""><output>0.92</output></label>
-          <fieldset>
-            <legend>features</legend>
-            <label><input type="checkbox" id="f-case" checked>case</label>
-            <label><input type="checkbox" id="f-zero">zero</label>
-            <label><input type="checkbox" id="f-tnum">tnum</label>
-          </fieldset>
         </div>
         <p class="d try" contenteditable="plaintext-only" spellcheck="false">AGENTS GOT FAST. YOUR ATTENTION DIDN’T.</p>
       </div>
@@ -420,7 +400,7 @@ footer{padding:0 0 48px;color:var(--bone-body);font:var(--size-label)/1.7 var(--
   <!-- The close: the bone band, the download, the licence. -->
   <section class="bright" id="download">
     <div class="wrap">
-      <h2 class="d">The letters are yours.</h2>
+      <h2 class="d">It’s free.</h2>
       <div class="grid">
         <div>
           <a class="file" href="/font/download">Download Oyez Display <span>zip</span></a>
