@@ -12,6 +12,11 @@
       "source": "/download",
       "destination": "https://github.com/xd4v/oyez/releases/latest/download/oyez.dmg",
       "permanent": false
+    },
+    {
+      "source": "/font/download",
+      "destination": "https://github.com/xd4v/oyez/releases/download/font-1.0/OyezDisplay.zip",
+      "permanent": false
     }
   ],
   "headers": [

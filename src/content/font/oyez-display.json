@@ -1,0 +1,32 @@
+{
+  "read": "2026-12-28",
+  "commit": "e472c57",
+  "characters": 358,
+  "glyphs": 423,
+  "groups": [
+    {
+      "name": "Capitals",
+      "characters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    },
+    {
+      "name": "Lowercase",
+      "characters": "abcdefghijklmnopqrstuvwxyz"
+    },
+    {
+      "name": "Figures",
+      "characters": "0123456789"
+    },
+    {
+      "name": "Accents and more letters",
+      "characters": "ªµºÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħĨĩĪīĬĭĮįİıĲĳĴĵĶķĸĹĺĻļĽľĿŀŁłŃńŅņŇňŉŊŋŌōŎŏŐőŒœŔŕŖŗŘřŚśŜŝŞşŠšŢţŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽžȘșȚțȷẀẁẂẃẄẅẞỲỳ"
+    },
+    {
+      "name": "Punctuation and symbols",
+      "characters": "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~¡¢£¤¥¦§¨©«¬®¯°±²³´¶·¸¹»¼½¾¿×÷ˆˇˉ˘˙˚˛˜˝–\u2014‘’‚“”„•…‹›€™←→−⌘"
+    }
+  ],
+  "bytes": {
+    "otf": 80864,
+    "woff2": 30828
+  }
+}

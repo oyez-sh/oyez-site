@@ -271,11 +271,20 @@ David reviews (§9 here, item 8).
   What shipped is listed first, newest release first (David, 28 December 2026). A line
   that shipped stays, its words saying what it does now, with a quiet "Done in 0.3.0 →" to that
   release's notes (David, 28 December 2026: "something subtle but that shows we're shipping").
+- **The font** (`/font`, David, 28 December 2026): Oyez Display's specimen, as
+  `docs/mockups/font-specimen.html` draws it. "Oyez Display", in its own case; what the face is
+  ("One weight, free, under the SIL Open Font License."), then Archivo named once, how it was made.
+  Then the craft, drawn from the outlines as built: "Every stroke is 26.", "Round dots, level
+  cuts.", "Lowercase."; a tester ("Try it.", size, tracking and leading); "Every character."; and the
+  bone band, "It’s free.", with the download (`/font/download`, a zip of the otf, the woff2 and
+  `OFL.txt` on the oyez repo's `font-1.0` release) and the licence in plain words. Linked from the
+  foot only. Every claim is the oyez repo's `brand/oyez/font/README.md` or measured from the build
+  (`scripts/font.mjs`).
 - **Favicon:** the bone `O.`, the app icon drawn for 16 px (`brand/oyez`, B2-Applied).
-- **Show HN title:** Show HN: oyez, a native Mac workspace for running coding agents in parallel
+- **Show HN title:** Show HN: oyez, a Mac terminal for running coding agents in parallel
 - **The short post** (launch, social): "I kept losing agents in terminal tabs. One would sit for
   twenty minutes waiting for a permission I never saw. So I built oyez: every task gets its own
-  space, and one dot tells you, everywhere, which agent needs you. Native, Rust, plain markdown
+  space, and a status light tells you, everywhere, which agent needs you. Native, Rust, plain markdown
   files in git. Free for individuals."
 - **The 30-second video:** the hero's loop (1), as `docs/video/script.md` says it: the app recorded as
   it runs, five agents on a made-up project, the shortcuts captioned under the window. No
@@ -298,7 +307,8 @@ David reviews (§9 here, item 8).
    (`releases/latest/download/oyez.dmg`), and `brew install --cask oyez-sh/tap/oyez` until
    Homebrew's main list takes the cask. The page links to it through `oyez.sh/download`, a
    redirect Vercel counts (David, 16 December 2026).
-4. Each performance number, measured on the release build on a stated Mac.
+4. ~~Each performance number~~: made (David, 26 December 2026: "take the benchmark off the site;
+   just say it's fast"). The page says native and fast, with no number and no Mac to confirm.
 5. Whether to name competitors anywhere, and each claim about them checked.
 6. Agent logos (trademark use) or names in type only. Recommendation: type only.
 7. Open source or not, for the FAQ.

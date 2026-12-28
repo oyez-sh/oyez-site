@@ -1,0 +1,963 @@
+---
+// Oyez Display's specimen, at /font, as docs/mockups/font-specimen.html draws it (the direction David
+// kept, 28 December 2026): the landing page's header and foot; the name and the alphabet; the face's
+// craft drawn, plate by plate (the capitals, the rounds and dots, the lowercase), each from the
+// outlines as built; a tester; every character; and the close's bone band with the download. Every
+// claim is the oyez repo's brand/oyez/font/README.md or measured from the build. Archivo is named
+// once, where the page says how the face was made (David: "only mention Archivo once").
+//
+// What the face holds is src/content/font/oyez-display.json, the build's snapshot (node
+// scripts/font.mjs). The plates' measures are the build's too, in units of a cap of 100 (a font
+// size of 1000 / 688 × 100), each letter placed by its own advance; read again if the face changes.
+import Layout from "../layouts/Layout.astro";
+import Top from "../components/Top.astro";
+import Footer from "../components/Footer.astro";
+import face from "../content/font/oyez-display.json";
+
+const kb = (bytes: number) => `${Math.round(bytes / 1024)} KB`;
+const code = (character: string) =>
+  `U+${(character.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, "0")}`;
+---
+
+<Layout
+  title="Oyez Display · oyez"
+  description="Oyez Display, the typeface oyez sets its titles in: monoline, one weight, capitals and lowercase. Free under the SIL Open Font License, as OTF and WOFF2."
+  path="/font"
+>
+  <Top />
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1 class="d">Oyez Display</h1>
+        <div class="about">
+          <p>
+            A display typeface in capitals and lowercase, monoline: every stem and every bar is the
+            same weight, the O is a true ring, and every dot is round. One weight, free, under the
+            SIL Open Font License.
+          </p>
+          <div>
+            <p>
+              Made from Archivo, by Omnibus-Type, with one script and no hand edits: to change a
+              letter, change a rule and run it again.
+            </p>
+            <p class="get">
+              <a href="#download">Download the font ↓</a>
+              <span>OTF · WOFF2 · OFL</span>
+            </p>
+          </div>
+        </div>
+        <div class="abc d" role="img" aria-label="The alphabet, the lowercase and the figures">
+          <p>ABCDEFGHIJKLM</p>
+          <p>NOPQRSTUVWXYZ</p>
+          <p class="lc">abcdefghijklm</p>
+          <p class="lc">nopqrstuvwxyz</p>
+          <p class="fig">0123456789.,:;!?</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="s">
+      <div class="wrap">
+        <div class="rule"></div>
+        <h2 class="d h">Every stroke is 26.</h2>
+        <p class="lede">
+          Oyez Display is monoline: on a cap of 100, every stem and every bar is 26, the horizontals
+          as heavy as the verticals. To get there every glyph is thickened up and down, then scaled
+          back to the cap, so rounds and counters stay smooth and a diagonal keeps its corners on
+          the baseline and the cap. Where a stroke would close a gap the face keeps open (a 6’s
+          terminal over its bowl, the bars of ¥ and €), the edges facing it give way, so at least 5
+          units of white stay.
+        </p>
+        {/*
+Units of a cap of 100 (font size 1000 / 688 × 100), each letter placed by its own advance, measured from the
+        build: E's ink 0 to 80, C's 114 to 213, H's 247 to 334, O's 368 to 468.
+*/}
+        <svg
+          class="plate"
+          viewBox="-44 -30 556 146"
+          role="img"
+          aria-label="E, C, H and O, outlined, with their measures: every stem and bar 26 on a cap of 100, C's slit 16"
+        >
+          <line class="guide" x1="-30" y1="0" x2="470" y2="0" />
+          <line class="guide" x1="-30" y1="26" x2="470" y2="26" />
+          <line class="guide" x1="-30" y1="74" x2="470" y2="74" />
+          <line class="guide" x1="-30" y1="100" x2="470" y2="100" />
+          <text class="lab" x="476" y="1.3">
+            cap
+          </text>
+          <text class="lab" x="476" y="101.3">
+            baseline
+          </text>
+
+          <text class="glyph" x="-10.17" y="100">
+            E
+          </text>
+          <text class="glyph" x="109.64" y="100">
+            C
+          </text>
+          <text class="glyph" x="237.24" y="100">
+            H
+          </text>
+          <text class="glyph" x="363.1" y="100">
+            O
+          </text>
+
+          <path class="dim" d="M-24 0V100M-27 0H-21M-27 100H-21" />
+          <text class="num" x="-38" y="51.7">
+            100
+          </text>
+
+          <path
+            class="dim"
+            d="M90 0V26.02M87 0H93M87 26.02H93M90 37.06V62.94M87 37.06H93M87 62.94H93M90 73.98V100M87 73.98H93M87 100H93"
+          />
+          <text class="num" x="95" y="14.7">
+            26
+          </text>
+          <text class="num" x="95" y="51.7">
+            26
+          </text>
+          <text class="num" x="95" y="88.7">
+            26
+          </text>
+          <text class="lab" x="0" y="-20">
+            E: three bars, two gaps of 11
+          </text>
+
+          <path class="dim" d="M222 42.01V57.99M219 42.01H225M219 57.99H225" />
+          <path class="guide" d="M200 42.01H218M200 57.99H218" />
+          <text class="num" x="227" y="51.7">
+            16
+          </text>
+          <text class="lab" x="128" y="-20">
+            C: the O, opened by a level slit
+          </text>
+
+          <path class="dim" d="M247.27 -10H272.99M247.27 -13V-7M272.99 -13V-7" />
+          <text class="num" x="254.6" y="-15">
+            26
+          </text>
+          <path class="dim" d="M290.36 28.9V32.9M290.36 65.5V69.5" />
+          <polygon class="tip" points="290.36,35.9 289.21,32.9 291.51,32.9" />
+          <polygon class="tip" points="290.36,62.5 289.21,65.5 291.51,65.5" />
+          <text class="num" x="293.4" y="31">
+            26
+          </text>
+
+          <path class="dim" d="M360.61 50H364.61M396.62 50H400.62" />
+          <polygon class="tip" points="367.61,50 364.61,48.85 364.61,51.15" />
+          <polygon class="tip" points="393.62,50 396.62,48.85 396.62,51.15" />
+          <text class="num" x="346" y="51.7">
+            26
+          </text>
+          <text class="lab" x="390" y="-20">
+            O: a true ring
+          </text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="s">
+      <div class="wrap">
+        <div class="rule"></div>
+        <h2 class="d h">Round dots, level cuts.</h2>
+        <p class="lede">
+          The round letters follow the O. <b>Q</b>’s tail runs on a line from the ring’s centre and
+          starts at the counter’s edge, so nothing of it shows inside; it is cut level on the
+          baseline, and only the comma goes below. <b>G</b>’s bowl is an oval whose curves’ handles
+          are 0.64 of its half size: a circle’s are 0.55, so it sits close to the O. Every dot is a
+          circle,
+          <b>30</b> across: the full stop, the colon, ! ? ¡ ¿, the ellipsis, the accents’ dots. The
+          <b>comma</b> is the full stop with a tail, two tangents down to a level cut, and the
+          quotes and the semicolon are made from it. <b>⌘</b> is drawn lighter, 16, so its loops
+          stay open.
+        </p>
+        {/*
+Q's ink 0 to 100, its ring's centre at 50 50 and its tail's foot at 84 on the baseline (build.py, Q_FOOT); G's
+        134 to 229, its bowl's outer oval centred at 181.5 50, 47.5 by 50; the full stop 263 to 293; the comma 327 to
+        357, its head the full stop's circle, its tail 26 under the baseline; ⌘ 391 to 491, its loops' tops 16.
+*/}
+        <svg
+          class="plate"
+          viewBox="-16 -30 540 172"
+          role="img"
+          aria-label="Q, G, the full stop, the comma and the command sign, outlined, with their construction"
+        >
+          <line class="guide" x1="-10" y1="0" x2="500" y2="0" />
+          <line class="guide" x1="-10" y1="100" x2="500" y2="100" />
+
+          <text class="glyph" x="-4.51" y="100">
+            Q
+          </text>
+          <text class="glyph" x="128.04" y="100">
+            G
+          </text>
+          <text class="glyph" x="253.46" y="100">
+            .
+          </text>
+          <text class="glyph" x="317.26" y="100">
+            ,
+          </text>
+          <text class="glyph" x="386.28" y="100">
+            ⌘
+          </text>
+
+          <path class="ref" d="M50 50L84 100" />
+          <circle class="pt" cx="50" cy="50" r="1.2" />
+          <path class="dim" d="M70 108H98M70 105V111M98 105V111" />
+          <text class="lab" x="70" y="117">
+            a level cut
+          </text>
+          <text class="lab" x="0" y="-20">
+            Q: a tail from the centre
+          </text>
+
+          <ellipse class="ref" cx="181.46" cy="50" rx="47.46" ry="50" />
+          <text class="lab" x="134" y="-20">
+            G: a bowl at 0.64
+          </text>
+          <text class="lab" x="134" y="-15">
+            dashed, a circle’s 0.55
+          </text>
+
+          <path class="dim" d="M262.91 108H292.85M262.91 105V111M292.85 105V111" />
+          <text class="num" x="272.9" y="118">
+            30
+          </text>
+          <text class="lab" x="262" y="-20">
+            .: a circle
+          </text>
+
+          <circle class="ref" cx="341.82" cy="85.03" r="14.97" />
+          <path class="dim" d="M366 100V126.02M363 100H369M363 126.02H369" />
+          <text class="num" x="371" y="115">
+            26
+          </text>
+          <text class="lab" x="320" y="-20">
+            ,: the full stop,
+          </text>
+          <text class="lab" x="320" y="-15">
+            with a tail
+          </text>
+
+          <path class="dim" d="M412.78 -6V-3M412.78 18.99V21.99" />
+          <polygon class="tip" points="412.78,0 411.63,-3 413.93,-3" />
+          <polygon class="tip" points="412.78,15.99 411.63,18.99 413.93,18.99" />
+          <text class="num" x="415.5" y="-4">
+            16
+          </text>
+          <text class="lab" x="440" y="-20">
+            ⌘: lighter, so its
+          </text>
+          <text class="lab" x="440" y="-15">
+            loops stay open
+          </text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="s">
+      <div class="wrap">
+        <div class="rule"></div>
+        <h2 class="d h">Lowercase.</h2>
+        <p class="lede">
+          The lowercase is made monoline half the way: its counters are small, and thickening only
+          up and down pinches them first, so its stems are <b>23</b> and its arches 19. <b>o</b> is
+          a true ring on the baseline and the x-height, its stroke the stem’s, and <b>c</b> is that
+          ring opened by a level slit. The dots of i and j are as wide as the stem and keep their
+          gap to it, as the accents keep theirs. Its pairs are kerned for -2%, where the capitals’
+          are for -4.5%.
+        </p>
+        {/*
+i's ink 0 to 23 (its dot 23 tall, 10 over the x-height), c's 57 to 130 (its slit 12), o's 164 to 242, n's 276
+        to 345 (its arch 19 where it is thinnest); the x-height 77.5 on a cap of 100.
+*/}
+        <svg
+          class="plate"
+          viewBox="-44 -26 448 146"
+          role="img"
+          aria-label="i, c, o and n, outlined, with their measures: stems 23, the arch 19, the x-height 77.5 on a cap of 100"
+        >
+          <line class="guide" x1="-30" y1="0" x2="370" y2="0" />
+          <line class="guide" x1="-30" y1="22.53" x2="370" y2="22.53" />
+          <line class="guide" x1="-30" y1="100" x2="370" y2="100" />
+          <text class="lab" x="374" y="1.3">
+            cap
+          </text>
+          <text class="lab" x="374" y="23.8">
+            x-height
+          </text>
+          <text class="lab" x="374" y="101.3">
+            baseline
+          </text>
+
+          <text class="glyph" x="-7.99" y="100">
+            i
+          </text>
+          <text class="glyph" x="53.63" y="100">
+            c
+          </text>
+          <text class="glyph" x="160.52" y="100">
+            o
+          </text>
+          <text class="glyph" x="267.34" y="100">
+            n
+          </text>
+
+          <path
+            class="dim"
+            d="M-8 -11.18V12.2M-11 -11.18H-5M-11 12.2H-5M-8 12.2V22.53M-11 22.53H-5"
+          />
+          <text class="num" x="-21" y="2.3">
+            23
+          </text>
+          <text class="num" x="-21" y="19.5">
+            10
+          </text>
+          <path class="dim" d="M0 108H23.41M0 105V111M23.41 105V111" />
+          <text class="num" x="5.7" y="118">
+            23
+          </text>
+
+          <path class="dim" d="M140 55.09V67.44M137 55.09H143M137 67.44H143" />
+          <path class="guide" d="M120 55.09H136M120 67.44H136" />
+          <text class="num" x="145" y="63">
+            12
+          </text>
+          <text class="lab" x="57" y="-16">
+            c: the ring, opened
+          </text>
+
+          <path class="dim" d="M158.3 61.3H161.3M190.7 61.3H193.7" />
+          <polygon class="tip" points="164.3,61.3 161.3,60.15 161.3,62.45" />
+          <polygon class="tip" points="187.7,61.3 190.7,60.15 190.7,62.45" />
+          <text class="num" x="190.5" y="57">
+            23
+          </text>
+          <text class="lab" x="164" y="-16">
+            o: a true ring
+          </text>
+
+          <path class="dim" d="M305.34 18.21V22.21M305.34 47.48V51.48" />
+          <polygon class="tip" points="305.34,25.21 304.19,22.21 306.49,22.21" />
+          <polygon class="tip" points="305.34,44.48 304.19,47.48 306.49,47.48" />
+          <text class="num" x="308.5" y="52">
+            19
+          </text>
+          <path class="dim" d="M275.77 108H299.17M275.77 105V111M299.17 105V111" />
+          <text class="num" x="281.5" y="118">
+            23
+          </text>
+          <text class="lab" x="276" y="-16">
+            n: stems 23, arch 19
+          </text>
+
+          <path class="dim" d="M358 22.53V100M355 22.53H361M355 100H361" />
+          <text class="num" x="346" y="63">
+            77.5
+          </text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="s">
+      <div class="wrap">
+        <div class="rule"></div>
+        <h2 class="d h">Try it.</h2>
+        <div class="tester">
+          <div class="controls">
+            <label class="slide">
+              size
+              <input
+                type="range"
+                min="16"
+                max="320"
+                value="108"
+                data-prop="--try-size"
+                data-suffix=" px"
+              />
+              <output>108 px</output>
+            </label>
+            <label class="slide">
+              tracking
+              <input
+                type="range"
+                min="-10"
+                max="10"
+                step="0.5"
+                value="-4.5"
+                data-prop="--try-track"
+                data-suffix="%"
+              />
+              <output>-4.5%</output>
+            </label>
+            <label class="slide">
+              leading
+              <input
+                type="range"
+                min="0.8"
+                max="1.4"
+                step="0.01"
+                value="0.92"
+                data-prop="--try-lead"
+                data-suffix=""
+              />
+              <output>0.92</output>
+            </label>
+          </div>
+          <p class="d try" contenteditable="plaintext-only" spellcheck="false">
+            AGENTS GOT FAST. YOUR ATTENTION DIDN’T.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="s">
+      <div class="wrap">
+        <div class="rule"></div>
+        <div class="two">
+          <div class="say">
+            <h2 class="d h">Every character.</h2>
+            <p class="lede">
+              Capitals and lowercase in Latin-1, Latin Extended-A and the rest of Google Fonts’
+              Latin Core, but its combining accents. Figures, punctuation, € £ $ © ® ™, arrows and
+              ⌘:
+              {face.characters} characters.
+            </p>
+            <p class="cap">Hover one to see it closer.</p>
+          </div>
+          <div class="charset">
+            {face.groups.map((group) => (
+              <div class="group">
+                <h3>
+                  {group.name} <span>{[...group.characters].length}</span>
+                </h3>
+                <div class="cells">
+                  {[...group.characters].map((character) => (
+                    <span data-g={character} data-u={code(character)}>
+                      {character}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bright" id="download">
+      <div class="wrap">
+        <h2 class="d">It’s free.</h2>
+        <div class="grid">
+          <div>
+            <a class="file" href="/font/download">
+              Download Oyez Display <span>zip</span>
+            </a>
+            <ul class="files">
+              <li>
+                <code>OyezDisplay.otf</code>
+                <span>{kb(face.bytes.otf)}, for your Mac</span>
+              </li>
+              <li>
+                <code>OyezDisplay.woff2</code>
+                <span>{kb(face.bytes.woff2)}, for the web</span>
+              </li>
+              <li>
+                <code>OFL.txt</code>
+                <span>the licence</span>
+              </li>
+            </ul>
+          </div>
+          <div class="licence">
+            <p>
+              Oyez Display is under the SIL Open Font License 1.1. Use it, embed it, serve it as a
+              web font. The one thing you may not do is sell the font on its own.
+            </p>
+            <p>
+              The name and the mark are ours, as trademarks. The letters are not kept secret: anyone
+              may reuse the font file under the OFL.
+            </p>
+            <p class="q">
+              Copyright 2020 The Archivo Project Authors. Oyez Display: copyright 2026 The oyez
+              Authors.{" "}
+              <a href="https://github.com/xd4v/oyez/blob/main/brand/oyez/font/OFL.txt">
+                Read the licence
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  // The tester's sliders (David, 28 December 2026: "could we do a slider instead?"): CSS cannot read
+  // a range input's value, so each sets the one custom property the line reads (its size, tracking or
+  // leading) and says its value beside it. Without it the line is still there, editable, at 108 px.
+  const line = document.querySelector<HTMLElement>(".try");
+  for (const slider of document.querySelectorAll<HTMLInputElement>(".slide input")) {
+    slider.addEventListener("input", () => {
+      line?.style.setProperty(slider.dataset.prop ?? "", slider.value);
+      const out = slider.nextElementSibling;
+      if (out) out.textContent = slider.value + (slider.dataset.suffix ?? "");
+    });
+  }
+</script>
+
+<style>
+  /* The display face, as the site sets a title: -4.5%, its case forms. */
+  .d {
+    margin: 0;
+    color: var(--bone);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-feature-settings: var(--features-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  /* A section, as Section.astro opens one: a bone rule, the title, its words. */
+  .s {
+    padding: var(--section-top) 0 0;
+  }
+
+  .rule {
+    border-top: var(--rule) solid var(--bone);
+  }
+
+  .h {
+    max-width: 18ch;
+    margin: clamp(28px, 3.4vw, 48px) 0 0;
+    font-size: var(--size-display-m);
+    line-height: var(--leading-display-m);
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .lede {
+    max-width: var(--measure);
+    margin: clamp(20px, 2.4vw, 32px) 0 0;
+    color: var(--bone-body);
+    font: var(--size-lede) / var(--leading-text) var(--font);
+  }
+
+  .lede b {
+    color: var(--bone);
+    font-weight: var(--weight-regular);
+  }
+
+  .cap {
+    margin: 32px 0 0;
+    color: var(--bone-quiet);
+    font: var(--size-meta) / 1.5 var(--font);
+  }
+
+  .two {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--col-gap);
+  }
+
+  .say {
+    position: sticky;
+    top: 32px;
+    align-self: start;
+  }
+
+  /*
+   * The hero: the name in its own case (OYEZ only ever with its full stop), at the lowercase's -2%,
+   * across the width: 5.91 em is "Oyez Display" at -2%, measured from the build.
+   */
+  .hero {
+    padding: clamp(32px, 5vw, 72px) 0 0;
+  }
+
+  h1 {
+    font-size: min(calc((100vw - 2 * var(--gutter)) / 6.05), 240px);
+    font-feature-settings: normal;
+    letter-spacing: -0.02em;
+    line-height: 0.9;
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--col-gap);
+    margin-top: clamp(28px, 3.4vw, 48px);
+  }
+
+  .about p {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--bone-lede);
+    font-size: var(--size-lede);
+  }
+
+  .about p + p {
+    color: var(--bone-body);
+  }
+
+  .get {
+    display: flex;
+    gap: 20px;
+    align-items: baseline;
+    margin-top: 20px;
+    font-size: var(--size-label);
+  }
+
+  .about .get a {
+    color: var(--bone);
+    text-decoration-color: var(--bone-quiet);
+    text-underline-offset: 4px;
+  }
+
+  .about .get span {
+    color: var(--bone-quiet);
+  }
+
+  /* The alphabet across the width: 8.8 em is its longer row at -4.5% (NOPQRSTUVWXYZ, measured). */
+  .abc {
+    margin-top: clamp(48px, 6vw, 96px);
+    padding-top: clamp(12px, 1.4vw, 20px);
+    border-top: var(--rule) solid var(--bone);
+    font-size: min(calc((100vw - 2 * var(--gutter)) / 8.9), 161px);
+    line-height: 0.92;
+  }
+
+  .abc p {
+    margin: 0;
+  }
+
+  .abc .lc {
+    font-feature-settings: normal;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .abc .fig {
+    color: var(--bone-quiet);
+  }
+
+  /* A plate: the outlines as built, at a cap of 100, and their measures. Hover fills them. */
+  .plate {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: clamp(32px, 4vw, 56px);
+  }
+
+  .glyph {
+    fill: none;
+    stroke: var(--bone);
+    stroke-width: 0.45;
+    font-family: var(--font-display);
+    font-size: 145.349px;
+    font-weight: 900;
+    letter-spacing: 0;
+  }
+
+  .plate:hover .glyph {
+    fill: var(--bone);
+    stroke: none;
+  }
+
+  .guide {
+    fill: none;
+    stroke: var(--frame);
+    stroke-dasharray: 1.5 1.5;
+    stroke-width: 0.35;
+  }
+
+  /* How a shape is drawn: a dashed bone line over it. */
+  .ref {
+    fill: none;
+    stroke: var(--bone-quiet);
+    stroke-dasharray: 2 1.2;
+    stroke-width: 0.4;
+  }
+
+  .plate:hover .ref {
+    stroke: var(--night);
+  }
+
+  .dim {
+    fill: none;
+    stroke: var(--bone-quiet);
+    stroke-width: 0.35;
+  }
+
+  /* A measure's arrowheads, their tips on the edges they measure, and a point. */
+  .tip,
+  .pt {
+    fill: var(--bone);
+  }
+
+  .plate:hover .pt {
+    fill: var(--night);
+  }
+
+  .num {
+    fill: var(--bone);
+    font: 5px var(--font);
+  }
+
+  .lab {
+    fill: var(--bone-quiet);
+    font: 3.6px var(--font);
+  }
+
+  /*
+   * The tester, as foundries draw one: the words contenteditable, then size, tracking and leading on
+   * sliders, drawn as the page draws a rule (a hairline, and a bone mark on it). The line keeps the
+   * site's case forms.
+   */
+  .tester {
+    margin-top: clamp(32px, 4vw, 56px);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+    align-items: center;
+    padding: 14px 0;
+    border-top: var(--hairline-width) solid var(--frame);
+    border-bottom: var(--hairline-width) solid var(--frame);
+    font-size: var(--size-label);
+  }
+
+  .slide {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: var(--bone-quiet);
+  }
+
+  .slide output {
+    min-width: 7ch;
+    color: var(--bone);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .slide input {
+    width: clamp(120px, 13vw, 200px);
+    height: 22px;
+    margin: 0;
+    background: linear-gradient(var(--bone-quiet), var(--bone-quiet)) center / 100% 1px no-repeat;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .slide input::-webkit-slider-thumb {
+    width: 12px;
+    height: 22px;
+    border: 0;
+    border-radius: 0;
+    background: linear-gradient(var(--bone), var(--bone)) center / 2px 100% no-repeat;
+    appearance: none;
+  }
+
+  .slide input::-moz-range-thumb {
+    width: 12px;
+    height: 22px;
+    border: 0;
+    border-radius: 0;
+    background: linear-gradient(var(--bone), var(--bone)) center / 2px 100% no-repeat;
+  }
+
+  .slide input::-moz-range-track {
+    background: transparent;
+  }
+
+  .slide input:focus-visible {
+    outline: var(--hairline-width) solid var(--bone);
+    outline-offset: 3px;
+  }
+
+  .try {
+    min-height: 1em;
+    margin: clamp(24px, 3vw, 40px) 0 0;
+    font-size: calc(var(--try-size, 108) * 1px);
+    letter-spacing: calc(var(--try-track, -4.5) * 0.01em);
+    line-height: var(--try-lead, 0.92);
+    overflow-wrap: anywhere;
+    caret-color: var(--bone);
+    outline: none;
+  }
+
+  .try:focus {
+    text-decoration: underline var(--hairline-width) var(--frame);
+    text-underline-offset: 0.12em;
+  }
+
+  /* Every character, a cell each; hovered, it is shown closer, with its code point. */
+  .charset {
+    margin-top: clamp(28px, 3.4vw, 48px);
+  }
+
+  .group + .group {
+    margin-top: 36px;
+  }
+
+  .group h3 {
+    margin: 0 0 10px;
+    color: var(--bone);
+    font: var(--size-label) var(--font);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .group h3 span {
+    color: var(--bone-quiet);
+  }
+
+  .cells {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    border-top: var(--hairline-width) solid var(--frame);
+    border-left: var(--hairline-width) solid var(--frame);
+  }
+
+  .cells span {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1.08;
+    border-right: var(--hairline-width) solid var(--frame);
+    border-bottom: var(--hairline-width) solid var(--frame);
+    color: var(--bone);
+    font: 900 36px / 1 var(--font-display);
+    font-feature-settings: var(--features-display);
+    cursor: default;
+  }
+
+  .cells span:hover {
+    z-index: 3;
+  }
+
+  .cells span:hover::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 216px;
+    padding-bottom: 16px;
+    border: var(--hairline-width) solid var(--bone);
+    background: var(--night);
+    content: attr(data-g);
+    font-size: 140px;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+
+  .cells span:hover::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: var(--bone-quiet);
+    content: attr(data-u);
+    font: 11px / 1 var(--font);
+    pointer-events: none;
+    transform: translate(-50%, 82px);
+  }
+
+  /* The close: the page's one bone band, and the download, drawn in hairlines, never blue. */
+  .bright {
+    margin: var(--section-top) 0;
+    padding: var(--section-top) 0;
+    background: var(--bone);
+    color: var(--night);
+  }
+
+  .bright h2 {
+    color: var(--night);
+    font-size: clamp(40px, 8.2vw, 128px);
+    line-height: var(--leading-display-xl);
+    text-transform: uppercase;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--col-gap);
+    margin-top: clamp(40px, 5vw, 72px);
+  }
+
+  .file {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    padding: 0 22px;
+    border: var(--rule) solid var(--night);
+    color: var(--night);
+    font: var(--weight-semibold) var(--size-lede) var(--font);
+    text-decoration: none;
+  }
+
+  .file:hover {
+    outline: var(--rule) solid var(--night);
+  }
+
+  .file span {
+    color: var(--on-bone-quiet);
+    font-size: var(--size-label);
+    font-weight: var(--weight-regular);
+  }
+
+  .files {
+    margin: 32px 0 0;
+    padding: 0;
+    color: var(--on-bone-quiet);
+    font-size: var(--size-label);
+    list-style: none;
+  }
+
+  .files li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: var(--hairline-width) solid var(--on-bone-quiet);
+  }
+
+  .files code {
+    color: var(--night);
+    font-family: var(--font);
+  }
+
+  .licence p {
+    max-width: var(--measure);
+    margin: 0 0 14px;
+    color: var(--night);
+    font-size: var(--size-text);
+  }
+
+  .licence .q {
+    color: var(--on-bone-quiet);
+    font-size: var(--size-label);
+  }
+
+  .licence a {
+    color: inherit;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 960px) {
+    .two,
+    .grid,
+    .about {
+      grid-template-columns: 1fr;
+    }
+
+    .say {
+      position: static;
+    }
+  }
+</style>
