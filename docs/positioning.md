@@ -51,7 +51,7 @@ the price (10), side by side; then the close (13), the mantra. 3, 11 and 12 are 
 numbers below keep the sections' old places.
 
 **A few more tricks** (David, 28 December 2026: "oyez is also: hooks, diffs, cmd clicks, fast,
-and it'd open to other pages with more info"; a draft): the heading **A few more tricks.** (David,
+and it'd open to other pages with more info"): the heading **A few more tricks.** (David,
 28 December 2026; it was "What else it does.", flat; the name is never in display capitals, so
 not "oyez is also"), then two columns of cells, a hairline
 over each row, each a title in display capitals, one line, and its docs page:
@@ -104,7 +104,7 @@ section). Plain words at the top of the page; keys and how it works come further
 
 - **Heading:** Which tab was it?
 - **Body** (David, 12 December 2026, cheekier; 28 December 2026, the juggling in numbers, the
-  copies one clause, as the picture answers the tabs and the waiting; a draft): Three agents,
+  copies one clause, as the picture answers the tabs and the waiting): Three agents,
   three copies of the code, nine tabs, four of them called zsh. The one that needs you has been
   begging for permission since lunch. `:this-is-fine:` (the Slack reaction, in the
   paragraph's grey). The statement, "Terminals have no idea what they are for.", is cut: the hero
