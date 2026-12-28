@@ -46,13 +46,14 @@ its answer, the space); the rest of oyez is one grid, each cell opening its docs
 docs say better (the space's notes, the FAQ) is left to them.
 
 **The order:** 1 (the hero), 2 (the problem and its answer, one section), 4 (the space); then
-**what else it does**, a grid of six cells (5, 14, 15, 7, 6, 8); then what it doesn't do (9) and
+**a few more tricks**, a grid of six cells (5, 14, 15, 7, 6, 8); then what it doesn't do (9) and
 the price (10), side by side; then the close (13), the mantra. 3, 11 and 12 are off the page. The
 numbers below keep the sections' old places.
 
-**What else it does** (David, 28 December 2026: "oyez is also: hooks, diffs, cmd clicks, fast,
-and it'd open to other pages with more info"; a draft): the heading **What else it does.** (the
-name is never in display capitals, so not "oyez is also"), then two columns of cells, a hairline
+**A few more tricks** (David, 28 December 2026: "oyez is also: hooks, diffs, cmd clicks, fast,
+and it'd open to other pages with more info"; a draft): the heading **A few more tricks.** (David,
+28 December 2026; it was "What else it does.", flat; the name is never in display capitals, so
+not "oyez is also"), then two columns of cells, a hairline
 over each row, each a title in display capitals, one line, and its docs page:
 
 | Cell                                                                                                                                                       | Docs page           |
@@ -143,7 +144,7 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 
 ### 5. The checks (Pillar 3)
 
-A cell of what else it does since 28 December 2026 (David: it was the one section a newcomer
+A cell of a few more tricks since 28 December 2026 (David: it was the one section a newcomer
 could not tie to the headline). What the section said, for when it comes back:
 
 - **Heading:** Push without the flinch.
@@ -158,18 +159,18 @@ could not tie to the headline). What the section said, for when it comes back:
 
 ### 6. Plain files (Foundation A)
 
-A cell of what else it does since 28 December 2026: Your board is a folder. Its one-line
+A cell of a few more tricks since 28 December 2026: Your board is a folder. Its one-line
 `git diff` (`-status: review` `+status: done`, committed by oyez, 17:52) is cut with the quarter.
 
 ### 7. Your agents (Foundation B)
 
-A cell of what else it does since 28 December 2026: Bring your own agent. The names as word art
+A cell of a few more tricks since 28 December 2026: Bring your own agent. The names as word art
 (`CLAUDE CODE/CODEX/PI/ANY CLI AGENT`) are cut with the quarter; names in type only, no logos
 (L0 call 6).
 
 ### 8. Speed (Foundation C)
 
-A cell of what else it does since 28 December 2026, without numbers (David, 26 December 2026:
+A cell of a few more tricks since 28 December 2026, without numbers (David, 26 December 2026:
 "take the benchmark off the site; just say it's fast"): Native, and fast.
 
 ### 9. What oyez is not
@@ -231,7 +232,7 @@ Off the page since 28 December 2026, for a shorter page: the close is the releas
 
 ### 14. The diff, and 15. ⌘-click
 
-Cells of what else it does (28 December 2026), each a line and its docs page; no section of their
+Cells of a few more tricks (28 December 2026), each a line and its docs page; no section of their
 own. The diff's line is true of the app (`decisions.md` §9); it leads nothing until it is where
 David reviews (§9 here, item 8).
 
