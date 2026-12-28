@@ -56,14 +56,14 @@ and it'd open to other pages with more info"; a draft): the heading **A few more
 not "oyez is also"), then two columns of cells, a hairline
 over each row, each a title in display capitals, one line, and its docs page:
 
-| Cell                                                                                                                                                       | Docs page           |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| **Checks on every move.** Move a task on and your board's checks run after it: tests, push, the pull request. One that fails takes it back. (5)            | Hooks →             |
-| **A diff of each round.** Only what changed since you last looked. Select lines, press ⌘L, and your note goes to the agent. (14)                           | Review →            |
-| **⌘-click everything.** A path, a URL, a task's id, a pane's name: whatever a terminal prints takes you there. (15)                                        | Spaces and panes →  |
-| **Bring your own agent.** Claude Code, Codex and pi connect in one click; any other CLI agent with one line. Switch tomorrow; the board does not care. (7) | Connecting agents → |
-| **Your board is a folder.** Every task is a markdown file in your git repository. Read it on GitHub, edit it in vim. No database to lock you in. (6)       | Boards →            |
-| **Native, and fast.** Rust, drawn on the GPU with GPUI, the framework behind Zed. Not a website in a trench coat. (8)                                      | none yet            |
+| Cell                                                                                                                                                                                                                                                                     | Docs page           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
+| **Hooks on every column.** Land a task in a column and its hooks run, one line of YAML each: your tests, a push, the pull request, a deploy, a ping to your chat. One that fails takes the task back. (5; David, 28 December 2026: "not really checks, it's any script") | Hooks →             |
+| **A diff of each round.** Only what changed since you last looked. Select lines, press ⌘L, and your note goes to the agent. (14)                                                                                                                                         | Review →            |
+| **⌘-click everything.** A path, a URL, a task's id, a pane's name: whatever a terminal prints takes you there. (15)                                                                                                                                                      | Spaces and panes →  |
+| **Bring your own agent.** Claude Code, Codex and pi connect in one click; any other CLI agent with one line. Switch tomorrow; the board does not care. (7)                                                                                                               | Connecting agents → |
+| **Your board is a folder.** Every task is a markdown file in your git repository. Read it on GitHub, edit it in vim. No database to lock you in. (6)                                                                                                                     | Boards →            |
+| **Native, and fast.** Rust, drawn on the GPU with GPUI, the framework behind Zed. Not a website in a trench coat. (8)                                                                                                                                                    | none yet            |
 
 ### 1. Hero
 
