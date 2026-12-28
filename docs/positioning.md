@@ -240,6 +240,15 @@ it, `oyez.sh – Oh, Yeah.`
   change without notice. Features may ship smaller, later or better than described. Agents sold
   separately." (true: oyez brings no agent). The list is `src/roadmap.ts`, each line what you will
   feel, checked against the oyez board; linked from the header, the foot and each release's notes.
+- **The font** (`/font`, David, 28 December 2026): Oyez Display's specimen, as
+  `docs/mockups/font-specimen.html` draws it. "Oyez Display", in its own case; what the face is
+  ("One weight, free, under the SIL Open Font License."), then Archivo named once, how it was made.
+  Then the craft, drawn from the outlines as built: "Every stroke is 26.", "Round dots, level
+  cuts.", "Lowercase."; a tester ("Try it.", size, tracking and leading); "Every character."; and the
+  bone band, "It’s free.", with the download (`/font/download`, a zip of the otf, the woff2 and
+  `OFL.txt` on the oyez repo's `font-1.0` release) and the licence in plain words. Linked from the
+  foot only. Every claim is the oyez repo's `brand/oyez/font/README.md` or measured from the build
+  (`scripts/font.mjs`).
 - **Favicon:** the bone `O.`, the app icon drawn for 16 px (`brand/oyez`, B2-Applied).
 - **Show HN title:** Show HN: oyez, a native Mac workspace for running coding agents in parallel
 - **The short post** (launch, social): "I kept losing agents in terminal tabs. One would sit for
