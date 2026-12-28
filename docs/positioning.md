@@ -237,6 +237,11 @@ Off the page since 28 December 2026, for a shorter page: the close is the releas
 
 ### 13. Close
 
+**Proposed** (David, 28 December 2026, a draft on the page): the mantra as the close, **Never
+leave an agent waiting.**, so the line oyez signs with is on the page, where people first meet
+it. Kept, "Your agents work. You decide." leaves the page (still the banner's second line), and
+the oyez repo's `positioning.md` §7 names the mantra the close too.
+
 - **Line:** Your agents work. You decide. (David, 11 December 2026; "You sign off" was the
   first brief's Sign off button), in night on a bone band across the whole width, the page's one
   bright moment (David, 12 December 2026).
