@@ -71,15 +71,18 @@ The numbers below keep the sections' old places.
 changed first, `oyez/positioning-the-juggling`: running agents in parallel leaves the juggling to
 you, a copy of the code for each agent, a terminal for each task, noticing which one waits):
 
-- **Headline:** **Your agents work in parallel. Your terminal can’t.** At the act's size
-  (display-l), so the loop still starts in the first screen.
+- **Headline:** **Your agents work in parallel. The juggling is still yours.** (David, 28
+  December 2026), two sentences, at the act's size (display-l), so the loop still starts in the
+  first screen. Read with the sub's first sentence, which says what oyez is. "Never leave an agent
+  waiting." stays the mantra, in the app (`--help`, About), not on the page.
 - **Sub:** oyez is a Mac terminal for running coding agents in parallel. Every task gets its own
   copy of each repo it touches, set up and ready, and **a status light on every task tells you
   which agent is waiting on you.** (David, 28 December 2026: "a dot isn't clear": a status light,
   never a dot, in what a person reads.)
 - Drawn before it and dropped: "Tasks. Not tabs." (the solution, which the loop shows), "Five
   agents. Nine tabs. One needs you." (too long), "Which tab was it?" (the tabs alone, without the
-  copies; back as the problem's title).
+  copies; back as the problem's title), "Your agents work in parallel. Your terminal can’t."
+  (sharper, but it names the tool, not the pain).
 
 Headline alternatives, in order of preference: "Run five agents. Miss none." / "See every agent.
 Answer the one that needs you."

@@ -15,9 +15,8 @@ import { fine } from "../site";
   <Top />
   <div class="wrap">
     <h1 class="draft" data-draft="the juggling, said where it hurts">
-      Your agents work in parallel.
-      <br />
-      Your terminal can’t.
+      <span>Your agents work in parallel.</span>
+      <span>The juggling is still yours.</span>
     </h1>
     <div class="row">
       <p class="sub draft" data-draft="what it is, then how it does the juggling">
@@ -53,6 +52,12 @@ import { fine } from "../site";
     font-feature-settings: var(--features-display);
     letter-spacing: var(--tracking-display);
     text-transform: uppercase;
+  }
+
+  /* Each sentence its own lines, balanced, so neither ends on a word alone. */
+  h1 span {
+    display: block;
+    text-wrap: balance;
   }
 
   .row {
