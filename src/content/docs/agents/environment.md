@@ -24,7 +24,7 @@ And `oyez` on its `PATH`: the one inside the app.
 
 ## What does a hook get?
 
-A column's hook runs in your login shell (so your `PATH`), once per repo of the task, in its copy. It gets the task's `TASK_ID`, `TASK_FILE`, `TASK_DIR`, `TASK_BRANCH`, `BOARD` and `OYEZ_VAULT`, the app's `OYEZ_SOCKET` and `oyez` on its `PATH` (so `oyez send` works from a hook), and:
+A column's hook runs in zsh with your login shell's environment (so your `PATH`), once per repo of the task, in its copy. It gets the task's `TASK_ID`, `TASK_FILE`, `TASK_DIR`, `TASK_BRANCH`, `BOARD` and `OYEZ_VAULT`, the app's `OYEZ_SOCKET` and `oyez` on its `PATH` (so `oyez send` works from a hook), and:
 
 | Variable | What it is                                                    |
 | -------- | ------------------------------------------------------------- |
@@ -34,7 +34,7 @@ A task with no repo runs its hooks once, in its folder, with no `REPO`.
 
 ## What does a setup command get?
 
-A `repos.yml` setup command runs in the repo's fresh copy, in your login shell, with:
+A `repos.yml` setup command runs in the repo's fresh copy, as a hook runs (zsh, your login shell's environment, stopping at its first failed line), with:
 
 | Variable        | What it is                                                          |
 | --------------- | ------------------------------------------------------------------- |
