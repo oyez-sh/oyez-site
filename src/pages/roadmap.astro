@@ -15,6 +15,12 @@ import { href, ordered } from "../docs/pages";
 const releases = (await ordered()).filter((doc) => doc.data.section === "releases");
 const latest = releases[0];
 
+// What shipped on top, newest release first, then what is coming, each in the list's own order
+// (David, 28 December 2026).
+const shippedFirst = [...coming].sort((a, b) =>
+  (b.shipped ?? "").localeCompare(a.shipped ?? "", "en", { numeric: true }),
+);
+
 // A shipped line links to its release's notes; one naming a release with no notes fails the build,
 // so the page never links nowhere.
 const notes = (version: string): string => {
@@ -50,7 +56,7 @@ const notes = (version: string): string => {
             )}
           </div>
           <ul class="list">
-            {coming.map((each) => (
+            {shippedFirst.map((each) => (
               <li>
                 <h2>{each.name}</h2>
                 <p set:html={inlineHtml(each.line)} />

@@ -74,8 +74,9 @@ you, a copy of the code for each agent, a terminal for each task, noticing which
 - **Headline:** **Your agents work in parallel. Your terminal can’t.** At the act's size
   (display-l), so the loop still starts in the first screen.
 - **Sub:** oyez is a Mac terminal for running coding agents in parallel. Every task gets its own
-  copy of each repo it touches, set up and ready, and **one dot tells you which agent is waiting
-  on you.**
+  copy of each repo it touches, set up and ready, and **a status light on every task tells you
+  which agent is waiting on you.** (David, 28 December 2026: "a dot isn't clear": a status light,
+  never a dot, in what a person reads.)
 - Drawn before it and dropped: "Tasks. Not tabs." (the solution, which the loop shows), "Five
   agents. Nine tabs. One needs you." (too long), "Which tab was it?" (the tabs alone, without the
   copies; back as the problem's title).
@@ -249,12 +250,14 @@ Off the page since 28 December 2026, for a shorter page: the close is the releas
 - **Title tag:** oyez, a Mac terminal for running coding agents in parallel (`positioning.md` §3,
   in one line, since 28 December 2026)
 - **Meta description:** Run Claude Code, Codex and pi in parallel. Every task gets its own copy
-  of your code, set up and ready, and one dot tells you which agent is waiting on you.
+  of your code, set up and ready, and a status light on every task tells you which agent is
+  waiting on you.
 - **What's coming** (`/roadmap`, David, 15 December 2026): "What’s coming." with an asterisk,
   "What we'll build next. No dates and no order.", then the fine print, ad-style: "\*Subject to
   change without notice. Features may ship smaller, later or better than described. Agents sold
   separately." (true: oyez brings no agent). The list is `src/roadmap.ts`, each line what you will
-  feel, checked against the oyez board; linked from the header, the foot and each release's notes. A line
+  feel, checked against the oyez board; linked from the header, the foot and each release's notes.
+  What shipped is listed first, newest release first (David, 28 December 2026). A line
   that shipped stays, its words saying what it does now, with a quiet "Done in 0.3.0 →" to that
   release's notes (David, 28 December 2026: "something subtle but that shows we're shipping").
 - **Favicon:** the bone `O.`, the app icon drawn for 16 px (`brand/oyez`, B2-Applied).
