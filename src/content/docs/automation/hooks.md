@@ -31,7 +31,8 @@ When a task lands in its column, whoever moved it (you, an agent, `oyez`, an edi
 
 - In order, hook by hook. The first that fails stops the rest.
 - Once per repo of the task, in its copy (made first if it is not there yet), with `REPO` set; once in the task's folder when it has no repo.
-- In your login shell, so with your `PATH`, and with the task's environment (see [Environment](/docs/agents/environment)).
+- In zsh, macOS's own, whatever your shell: a board's hooks mean the same on every Mac. With your login shell's environment, so your `PATH`, and the task's (see [Environment](/docs/agents/environment)).
+- Each stops at its first failed line, and fails (below).
 - Each stopped, and failed, after 10 minutes: a hook is a command that finishes. A server belongs in a pane.
 - Only the last 40 lines of its output are kept.
 
@@ -39,17 +40,32 @@ A task moved to another board runs no column's hooks: filing a task is not movin
 
 ## Can a hook be several lines?
 
-Yes: a YAML literal block, `|`, run by the shell as one script, so its variables, `cd` and `exit` carry from line to line. A failure is the script's to say (`|| exit 1`).
+Yes: a YAML literal block, `|`, run by the shell as one script, so its variables, `cd` and `exit` carry from line to line.
 
 ```yaml
 done:
   - name: land on main
     cmd: |
       main="$(git worktree list | head -1 | cut -d' ' -f1)"
-      git -C "$main" merge --ff-only -q "$TASK_BRANCH" || exit 1
+      git -C "$main" merge --ff-only -q "$TASK_BRANCH"
+      git -C "$main" push
 ```
 
 `>` (folded) is refused, never misread.
+
+## What if a line fails?
+
+The hook stops there and fails, one line or a block, as GitHub Actions runs `run: |`: the push above never runs if the merge is refused. A pipeline fails when any of its commands does. oyez says the line, in the checks, the status bar and an agent's answer:
+
+```text
+land on main failed at line 2: git -C "$main" merge --ff-only -q "$TASK_BRANCH"
+```
+
+A hook of one line needs no number: `push failed: git push`.
+
+To go on past a failure, say so where you want it: `git fetch || true`. A command you test (`if`, `while`, the left of `&&` or `||`) stops nothing. Keep `||` for what only you know: undoing (`|| git merge --abort`) and what to do next. A hook that ends itself with `exit 1` says why in its own output.
+
+Hooks are zsh, whatever your login shell (fish too). One that needs another shell says so: `bash -c '…'`, or a script in the repo with its own first line (`./scripts/land.sh`).
 
 ## Will a hook run without asking me?
 

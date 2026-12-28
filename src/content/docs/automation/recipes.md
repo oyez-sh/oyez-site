@@ -48,8 +48,10 @@ hooks:
           main="$(git worktree list | head -1 | cut -d' ' -f1)"
           for i in 1 2 3; do
             git -C "$main" merge --ff-only -q "$TASK_BRANCH" && exit 0
-            git merge --no-edit main && cargo test || exit 1
+            git merge --no-edit main || { git merge --abort; exit 1; }
+            cargo test
           done
+          echo "main kept moving: sign off again" >&2
           exit 1
       - name: push
         cmd: git -C "$(git worktree list | head -1 | cut -d' ' -f1)" push
@@ -83,7 +85,7 @@ hooks:
             -d "{\"text\": \"$TASK_ID is done\"}"
 ```
 
-The hook runs in your login shell, so `SLACK_WEBHOOK` comes from your shell's own setup, never from the board's file.
+A hook gets your login shell's environment, so `SLACK_WEBHOOK` comes from your shell's own setup, never from the board's file.
 
 ## How do I lay out review the same way each time?
 

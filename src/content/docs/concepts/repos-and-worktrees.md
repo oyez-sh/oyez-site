@@ -54,7 +54,7 @@ Then it names, at most five, the small files your checkout has that git ignores 
 - `oyez setup` runs it all again.
 - **Edit repos.yml** in ⇧⌘P opens the file in oyez's own editor.
 
-Setup commands run in the copy through your login shell, with `MAIN_CHECKOUT` (this Mac's clone) and `REPO` (the repo's name). oyez never links or copies a file you have not named.
+Setup commands run in the copy as hooks run (zsh with your login shell's environment, stopping at their first failed line), with `MAIN_CHECKOUT` (this Mac's clone) and `REPO` (the repo's name). oyez never links or copies a file you have not named.
 
 ## What happens to a copy once its task is done?
 
