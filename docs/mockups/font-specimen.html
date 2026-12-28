@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Oyez Display · oyez · mockup, the specimen</title>
 <!--
-  oyez.sh/font, a specimen of Oyez Display (oyez-site/font-page), at the landing page's volume: its header, then the
-  face's story as its README tells it, a section each (a bone rule, the title, its words), and the close's bone band
-  with the download. Every claim is the oyez repo's brand/oyez/font/README.md; the numbers marked draft are measured
-  from the build and differ from it.
+  oyez.sh/font, a specimen of Oyez Display (oyez-site/font-page), at the landing page's volume: its header, the name
+  and the alphabet, then the face's craft drawn (the capitals, the rounds and dots, the lowercase), a tester, every
+  character, and the close's bone band with the download. Every claim is the oyez repo's brand/oyez/font/README.md
+  or measured from the build; Archivo is named once, where the page says how the face was made (David, 28 December
+  2026). The numbers marked draft are measured from the build and differ from the README.
 
   The font is src/assets/fonts/OyezDisplay.woff2, the oyez repo's build copied byte for byte (same SHA-1). Open it
   from /mockups/ under pnpm dev.
 
-  No script. What moves is done in CSS: the words are contenteditable, the tester's sizes, case and features are
-  radio buttons and checkboxes read with :has(), the glyph loupe and the filled outlines are :hover. The page would
-  need a script only for a size slider; its sizes are the site's own steps instead.
+  One script, the tester's size slider (David, 28 December 2026: "could we do a slider instead?"): CSS cannot read a
+  range input's value, so six lines set one custom property. The rest is CSS: the words are contenteditable, the
+  case and features are radios and checkboxes read with :has(), the loupe and the filled outlines are :hover.
 -->
 <style>
 @font-face{font-family:"JetBrains Mono";src:url("../../src/assets/fonts/JetBrainsMono-Regular.woff2") format("woff2");font-weight:400}
@@ -28,9 +29,8 @@
   --font-display:"Oyez Display","Arial Black",sans-serif;--font:"JetBrains Mono",ui-monospace,monospace;
   --tracking-display:-0.045em;--tracking-label:.04em;--features-display:"case";--rule:1.5px;
   --gutter:clamp(20px,2.4vw,40px);--col-gap:24px;--wrap:1520px;--section-top:clamp(96px,12vw,176px);
-  --size-display-xl:clamp(52px,10.8vw,156px);--size-display-l:clamp(44px,7.4vw,108px);
-  --size-display-m:clamp(34px,4.6vw,68px);--size-display-s:clamp(22px,2.1vw,32px);--size-statement:clamp(20px,1.9vw,28px);
-  --leading-display-xl:.86;--leading-display-l:.88;--leading-display-m:.92;--leading-display-s:.9;
+  --size-display-xl:clamp(52px,10.8vw,156px);--size-display-m:clamp(34px,4.6vw,68px);
+  --leading-display-xl:.86;--leading-display-m:.92;
   --size-lede:16px;--size-text:15px;--size-label:13px;--size-meta:12px;--leading-text:1.6;
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
@@ -42,15 +42,14 @@ code{font-family:var(--font);color:var(--bone)}
 
 /* The display face, as the site sets a title: capitals, -4.5%, its case forms. */
 .d{margin:0;color:var(--bone);font-family:var(--font-display);font-weight:900;letter-spacing:var(--tracking-display);font-feature-settings:var(--features-display)}
-.caps{text-transform:uppercase}
 
-/* The landing page's header (Top.astro), with the font's page in its links. */
+/* The landing page's header (Top.astro). */
 .top .wrap{display:flex;align-items:center;gap:clamp(16px,2vw,32px);height:96px}
 .home{margin-right:auto}
 .mark{display:block;width:auto;height:34px}
 .slab{fill:var(--bone)}.letters{fill:var(--night)}.ring{fill:none;stroke:var(--night)}
 .link{color:var(--bone-body);font:var(--size-label) var(--font);text-decoration:none}
-.link:hover,.link[aria-current]{color:var(--bone)}
+.link:hover{color:var(--bone)}
 .download{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;background:var(--you);color:var(--night);font:600 var(--size-label) var(--font);text-decoration:none;white-space:nowrap}
 .download:hover{background:var(--you-hover)}
 
@@ -58,18 +57,19 @@ code{font-family:var(--font);color:var(--bone)}
 .s{padding:var(--section-top) 0 0}
 .rule{border-top:var(--rule) solid var(--bone)}
 .h{max-width:18ch;margin:clamp(28px,3.4vw,48px) 0 0;font-size:var(--size-display-m);line-height:var(--leading-display-m);text-transform:uppercase;text-wrap:balance}
-.lede{max-width:56ch;margin:clamp(20px,2.4vw,32px) 0 0;color:var(--bone-body);font:var(--size-lede)/var(--leading-text) var(--font)}
+.lede{max-width:60ch;margin:clamp(20px,2.4vw,32px) 0 0;color:var(--bone-body);font:var(--size-lede)/var(--leading-text) var(--font)}
 .lede b{color:var(--bone);font-weight:400}
 .two{display:grid;grid-template-columns:5fr 7fr;gap:var(--col-gap)}
 .two>.say{align-self:start;position:sticky;top:32px}
 .cap{margin:12px 0 0;color:var(--bone-quiet);font:var(--size-meta)/1.5 var(--font)}
-.statement{max-width:30ch;margin:20px 0 0;color:var(--bone);font:900 var(--size-statement)/1.12 var(--font-display);letter-spacing:-.02em}
 
-/* The hero: what it is, then the alphabet across the whole width. */
+/* The hero: the name, in its own case and at the lowercase's -2%, across the width; then the alphabet. 5.91 em is
+   "Oyez Display" at -2%, measured from the build. */
 .hero{padding:clamp(32px,5vw,72px) 0 0}
-.hero .top-row{display:grid;grid-template-columns:auto minmax(0,44ch);gap:clamp(24px,4vw,64px);align-items:end}
-.hero h1{font-size:var(--size-display-xl);line-height:var(--leading-display-xl);text-transform:uppercase}
-.hero .lede{margin:0;max-width:44ch;color:var(--bone-lede)}
+.hero h1{font-size:min(calc((100vw - 2 * var(--gutter)) / 6.05),240px);line-height:.9;letter-spacing:-.02em;font-feature-settings:normal}
+.hero .about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--col-gap);margin-top:clamp(28px,3.4vw,48px)}
+.hero .about p{margin:0;max-width:52ch;color:var(--bone-lede);font-size:var(--size-lede)}
+.hero .about p+p{color:var(--bone-body)}
 .hero .get{display:flex;gap:20px;align-items:baseline;margin-top:20px;font-size:var(--size-label)}
 .hero .get a{color:var(--bone);text-underline-offset:4px;text-decoration-color:var(--bone-quiet)}
 .hero .get span{color:var(--bone-quiet)}
@@ -77,83 +77,42 @@ code{font-family:var(--font);color:var(--bone)}
 .abc{margin-top:clamp(48px,6vw,96px);padding-top:clamp(12px,1.4vw,20px);border-top:var(--rule) solid var(--bone);font-size:min(calc((100vw - 2 * var(--gutter)) / 8.9),161px);line-height:.92}
 .abc p{margin:0}
 .abc .fig{color:var(--bone-quiet)}
+.abc .lc{letter-spacing:-.02em;font-feature-settings:normal;line-height:1.1}
 
-/* The wordmark, drawn and typed: the same 100 to the cap, so they lay over each other. */
-.marks{display:grid;grid-template-columns:1fr 1fr;gap:var(--col-gap)}
-.marks figure{margin:0}
-.marks svg{display:block;width:100%;height:auto;color:var(--bone)}
-.both{position:relative;margin-top:clamp(32px,4vw,56px);isolation:isolate;background:var(--night)}
-.both svg{display:block;width:100%;height:auto;color:var(--bone)}
-/* The typed one in bone less night (#ece8df − #0e0f13): its difference with bone is night, so where the two match,
-   the page shows; only where they differ does anything light up. */
-.both svg+svg{position:absolute;inset:0;mix-blend-mode:difference;color:#ded9cc}
-.both:hover svg+svg{opacity:0}
-figcaption{margin-top:12px;color:var(--bone-quiet);font:var(--size-meta)/1.5 var(--font)}
+/* A plate: the outlines as built, at a cap of 100, and their measures. Hover fills them. */
+.plate{display:block;width:100%;height:auto;margin-top:clamp(32px,4vw,56px)}
+.plate .glyph{font-family:var(--font-display);font-weight:900;font-size:145.349px;letter-spacing:0;fill:none;stroke:var(--bone);stroke-width:.45}
+.plate:hover .glyph{fill:var(--bone);stroke:none}
+.plate .guide{stroke:var(--frame);stroke-width:.35;stroke-dasharray:1.5 1.5;fill:none}
+.plate .ref{stroke:var(--bone-quiet);stroke-width:.4;stroke-dasharray:2 1.2;fill:none}
+.plate .dim{stroke:var(--bone-quiet);stroke-width:.35;fill:none}
+.plate .dim.in{stroke:var(--bone)}
+.plate:hover .dim.in,.plate:hover .ref{stroke:var(--night)}
+.plate .num{fill:var(--bone);font:5px var(--font)}
+.plate .lab{fill:var(--bone-quiet);font:3.6px var(--font)}
+.plate .pt{fill:var(--bone)}
+.plate:hover .pt{fill:var(--night)}
 
-/* The construction: the outlines as built, cap 100, and their measures. */
-.build svg{display:block;width:100%;height:auto;margin-top:clamp(32px,4vw,56px)}
-.build .glyph{font-family:var(--font-display);font-size:145.349px;letter-spacing:0;fill:none;stroke:var(--bone);stroke-width:.45}
-.build svg:hover .glyph{fill:var(--bone);stroke:none}
-.build svg:hover .dim.in{stroke:var(--night)}
-.build .guide{stroke:var(--frame);stroke-width:.35;stroke-dasharray:1.5 1.5}
-.build .dim{stroke:var(--bone-quiet);stroke-width:.35;fill:none}
-.build .dim.in{stroke:var(--bone)}
-.build .num{fill:var(--bone);font:5px var(--font)}
-.build .lab{fill:var(--bone-quiet);font:3.6px var(--font)}
-
-/* What follows from the mark: a tile a glyph, Archivo's own one click away (ss01). */
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(32px,4vw,56px);border-top:1px solid var(--frame);border-left:1px solid var(--frame)}
-.tile{padding:20px 20px 24px;border-right:1px solid var(--frame);border-bottom:1px solid var(--frame)}
-.tile .g{display:block;font-size:clamp(96px,12vw,184px);line-height:1;height:1.02em;font-feature-settings:"case"}
-.tile p{margin:12px 0 0;max-width:40ch;font-size:var(--size-label);line-height:1.55}
-.tile b{color:var(--bone);font-weight:400}
-.toggle{display:inline-flex;gap:10px;align-items:center;margin-top:28px;color:var(--bone);font-size:var(--size-label);cursor:pointer}
-.toggle input{accent-color:var(--bone);margin:0}
-.follows:has(#ss01:checked) .tile .g{font-feature-settings:"case","ss01"}
-.follows:has(#ss01:checked) .tile .alt{color:var(--bone-quiet)}
-
-/* The lowercase. */
-.lc{margin-top:clamp(32px,4vw,56px);font-size:min(calc((100vw - 2 * var(--gutter)) / 8.9),161px);line-height:1.1;letter-spacing:-.02em;font-feature-settings:normal}
-.lc p{margin:0}
-
-/* The tester: the words contenteditable, the rest radios and checkboxes read with :has(). */
+/* The tester: the words contenteditable, the size a slider, the rest radios and checkboxes read with :has(). */
 .tester{margin-top:clamp(32px,4vw,56px)}
-.controls{display:flex;flex-wrap:wrap;gap:12px 40px;padding:14px 0;border-top:1px solid var(--frame);border-bottom:1px solid var(--frame);font-size:var(--size-label)}
+.controls{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;padding:14px 0;border-top:1px solid var(--frame);border-bottom:1px solid var(--frame);font-size:var(--size-label)}
 .controls fieldset{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:0;padding:0;border:0}
 .controls legend{float:left;margin-right:16px;padding:0;color:var(--bone-quiet)}
 .controls label{position:relative;color:var(--bone-body);cursor:pointer}
-.controls input{position:absolute;opacity:0;width:1px;height:1px}
+.controls fieldset input{position:absolute;opacity:0;width:1px;height:1px}
 .controls label:has(:checked){color:var(--bone);text-decoration:underline;text-underline-offset:5px}
 .controls label:has(:focus-visible){outline:1px solid var(--bone);outline-offset:3px}
-.try{margin:clamp(24px,3vw,40px) 0 0;min-height:1em;outline:none;caret-color:var(--bone);overflow-wrap:anywhere;font-size:min(108px,7.4vw);line-height:.92;text-transform:uppercase}
+.size{display:flex;gap:14px;align-items:center}
+.size span{color:var(--bone-quiet)}
+.size input{width:clamp(160px,22vw,320px);margin:0;accent-color:var(--bone)}
+.size output{min-width:6ch;color:var(--bone);font-variant-numeric:tabular-nums}
+.try{margin:clamp(24px,3vw,40px) 0 0;min-height:1em;outline:none;caret-color:var(--bone);overflow-wrap:anywhere;font-size:var(--try-size,108px);line-height:.92;text-transform:uppercase}
 .try:focus{text-decoration:underline 1px var(--frame);text-underline-offset:.12em}
-.tester:has(#z28:checked) .try{font-size:28px;line-height:1.12}
-.tester:has(#z32:checked) .try{font-size:32px;line-height:1}
-.tester:has(#z68:checked) .try{font-size:min(68px,4.6vw)}
-.tester:has(#z156:checked) .try{font-size:min(156px,10.8vw);line-height:.86}
-.tester:has(#z240:checked) .try{font-size:min(240px,15vw);line-height:.86}
-.tester:has(#sentence:checked) .try{text-transform:none;letter-spacing:-.02em;font-feature-settings:normal}
-.tester:has(#f-ss01:checked) .try{font-feature-settings:"case","ss01"}
-.tester:has(#sentence:checked):has(#f-ss01:checked) .try{font-feature-settings:"ss01"}
+.tester:has(#sentence:checked) .try{text-transform:none;letter-spacing:-.02em;line-height:1.02;font-feature-settings:normal}
 .tester:has(#f-zero:checked) .try{font-variant-numeric:slashed-zero}
 .tester:has(#f-tnum:checked) .try{font-variant-numeric:tabular-nums}
 .tester:has(#f-zero:checked):has(#f-tnum:checked) .try{font-variant-numeric:tabular-nums slashed-zero}
 .tester:has(#f-frac:checked) .try{font-variant-numeric:diagonal-fractions}
-.hint{margin:16px 0 0;color:var(--bone-quiet);font-size:var(--size-meta)}
-
-/* Its one weight, at each job the site gives it. */
-.jobs{margin:clamp(32px,4vw,56px) 0 0;padding:0;list-style:none}
-.jobs li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:8px var(--col-gap);padding:22px 0 26px;border-top:1px solid var(--frame);align-items:baseline}
-.jobs .what{font-size:var(--size-label);line-height:1.5}
-.jobs .what b{display:block;color:var(--bone);font-weight:400}
-.jobs .what span{color:var(--bone-quiet)}
-.jobs [contenteditable]{outline:none;caret-color:var(--bone)}
-.j-xl{font-size:var(--size-display-xl);line-height:var(--leading-display-xl)}
-.j-l{font-size:var(--size-display-l);line-height:var(--leading-display-l)}
-.j-m{font-size:var(--size-display-m);line-height:var(--leading-display-m)}
-.j-s{font-size:var(--size-display-s);line-height:var(--leading-display-s)}
-.j-st{font-size:var(--size-statement);line-height:1.12;letter-spacing:-.02em;font-feature-settings:normal}
-.j-n{font-size:var(--size-display-m);line-height:var(--leading-display-m)}
 
 /* Every character, a cell each, its loupe on hover. */
 .charset{margin-top:clamp(32px,4vw,56px)}
@@ -165,14 +124,6 @@ figcaption{margin-top:12px;color:var(--bone-quiet);font:var(--size-meta)/1.5 var
 .cells span:hover{z-index:3}
 .cells span:hover::before{content:attr(data-g);position:absolute;left:50%;top:50%;width:200px;height:216px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;padding-bottom:16px;background:var(--night);border:1px solid var(--bone);font-size:140px;pointer-events:none}
 .cells span:hover::after{content:attr(data-u);position:absolute;left:50%;top:50%;transform:translate(-50%,82px);color:var(--bone-quiet);font:11px/1 var(--font);pointer-events:none}
-
-/* How it is made: six steps, a number each. */
-.steps{margin:clamp(32px,4vw,56px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px var(--col-gap)}
-.steps li{padding-top:14px;border-top:1px solid var(--frame)}
-.steps .n{display:block;font-size:var(--size-display-m);line-height:1}
-.steps h3{margin:18px 0 8px;color:var(--bone);font:var(--size-label) var(--font);letter-spacing:var(--tracking-label);text-transform:uppercase}
-.steps p{margin:0;max-width:44ch;font-size:var(--size-label);line-height:1.6}
-.credit{margin:48px 0 0;max-width:62ch;color:var(--bone-lede);font-size:var(--size-lede)}
 
 /* The close: the page's one bone band, and the download. */
 .bright{margin:var(--section-top) 0;padding:var(--section-top) 0;background:var(--bone);color:var(--night)}
@@ -204,17 +155,11 @@ footer{padding:0 0 48px;color:var(--bone-body);font:var(--size-label)/1.7 var(--
 .draft::after{content:"draft · " attr(data-draft);position:absolute;left:0;top:100%;margin-top:8px;color:#ff4d6d;font:11px/1.3 var(--font);white-space:nowrap;z-index:2}
 .bright .draft::after{color:#c4213f}
 
-@media (max-width:1200px){
-  .hero .top-row{grid-template-columns:1fr}
-}
 @media (max-width:960px){
-  .two,.bright .grid{grid-template-columns:1fr}
+  .two,.bright .grid,.hero .about{grid-template-columns:1fr}
   .two>.say{position:static}
-  .tiles,.steps{grid-template-columns:1fr 1fr}
-  .jobs li{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .tiles,.steps,.marks{grid-template-columns:1fr}
   .cols{grid-template-columns:1fr 1fr}
 }
 @media (max-width:480px){
@@ -231,86 +176,50 @@ footer{padding:0 0 48px;color:var(--bone-body);font:var(--size-label)/1.7 var(--
     <a class="home" href="#" aria-label="oyez, home"><svg class="mark" viewBox="-34 -36 522 172" aria-hidden="true"><rect x="-34" y="-36" width="522" height="172" class="slab"/><g class="letters"><circle class="ring" cx="66" cy="50" r="37" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg></a>
     <a class="link" href="#">How it works</a>
     <a class="link" href="#">What’s coming</a>
-    <a class="link draft" data-draft="in the nav, or the foot only?" href="#" aria-current="page">The font</a>
     <a class="download" href="#">Download for Mac</a>
   </div>
 </header>
 
 <main>
 
-  <!-- What it is, in a line, then the alphabet huge. -->
+  <!-- The name, what it is, then the alphabet huge. -->
   <section class="hero">
     <div class="wrap">
-      <div class="top-row">
-        <h1 class="d">Archivo, made monoline.</h1>
+      <h1 class="d">Oyez Display</h1>
+      <div class="about">
+        <p>A display typeface in capitals and lowercase, monoline: every stem and every bar is the same weight, the O is a
+        true ring, and every dot is round. One weight, free, under the SIL Open Font License.</p>
         <div>
-          <p class="lede">Oyez Display is the face oyez says things out loud in: Archivo, every stem and every bar 26 on a
-          cap of 100, with the wordmark’s own O, Y, E, Z and round full stop. One weight. Free, under the SIL Open Font
-          License.</p>
+          <p>Made from Archivo, by Omnibus-Type, with one script and no hand edits: to change a letter, change a rule
+          and run it again.</p>
           <p class="get"><a href="#download">Download the font ↓</a><span>OTF · WOFF2 · OFL</span></p>
         </div>
       </div>
-      <div class="abc d" aria-label="The alphabet and the figures, in Oyez Display">
+      <div class="abc d" aria-label="The alphabet, the lowercase and the figures, in Oyez Display">
         <p>ABCDEFGHIJKLM</p>
         <p>NOPQRSTUVWXYZ</p>
+        <p class="lc">abcdefghijklm</p>
+        <p class="lc">nopqrstuvwxyz</p>
         <p class="fig">0123456789.,:;!?</p>
       </div>
     </div>
   </section>
 
-  <!-- The wordmark: drawn, typed, then both at once. -->
+  <!-- The capitals: 26 on a cap of 100, measured on the outlines as built. -->
   <section class="s">
     <div class="wrap">
       <div class="rule"></div>
-      <div class="two">
-        <div class="say">
-          <h2 class="d h">Type it. It’s the logo.</h2>
-          <p class="lede">Type <code>OYEZ.</code> in Oyez Display at the brand’s tracking, -4.5%, and you have the
-          wordmark, within a tenth of a unit on a cap of 100. Its O, Y, E, Z and full stop are read from the wordmark’s
-          own drawing, four kerning pairs put them where the mark has them, and the build checks it every time it
-          runs.</p>
-        </div>
-        <div class="draft" data-draft="it types OYEZ., which the site only ever draws: your call">
-          <div class="marks">
-            <figure>
-              <svg viewBox="16 -2 424 104" role="img" aria-label="The wordmark, as drawn"><g fill="currentColor"><circle cx="66" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg>
-              <figcaption>Drawn: <code>oyez-wordmark-night.svg</code></figcaption>
-            </figure>
-            <figure>
-              <svg viewBox="16 -2 424 104" role="img" aria-label="OYEZ., typed in Oyez Display"><text x="11.494" y="100" font-family="Oyez Display" font-weight="900" font-size="145.349" letter-spacing="-6.541" fill="currentColor">OYEZ.</text></svg>
-              <figcaption>Typed: Oyez Display, -4.5%</figcaption>
-            </figure>
-          </div>
-          <figure class="both">
-            <svg viewBox="16 -2 424 104" aria-hidden="true"><g fill="currentColor"><circle cx="66" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg>
-            <svg viewBox="16 -2 424 104" aria-hidden="true"><text x="11.494" y="100" font-family="Oyez Display" font-weight="900" font-size="145.349" letter-spacing="-6.541" fill="currentColor">OYEZ.</text></svg>
-            <figcaption>Both at once, laid one over the other with a difference blend: what shows is where they differ.
-            Nothing to see here. Hover to lift the typed one off.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- The construction: 26 on a cap of 100, measured on the outlines as built. -->
-  <section class="s build">
-    <div class="wrap">
-      <div class="rule"></div>
-      <div class="two">
-        <div class="say">
-          <h2 class="d h">Every stroke is 26.</h2>
-          <p class="lede">Archivo at weight 810 and width 92, where its stems are 26 on a cap of 100, as the
-          wordmark’s are. Archivo’s bars are thinner there, 20, so every glyph is thickened up and down, then scaled
-          back to the cap: the stems stay 26 and the bars become 26. Rounds and counters stay smooth; a diagonal keeps
-          its corners on the baseline and the cap.</p>
-        </div>
-        <div></div>
-      </div>
+      <h2 class="d h">Every stroke is 26.</h2>
+      <p class="lede">Oyez Display is monoline: on a cap of 100, every stem and every bar is 26, the horizontals as heavy
+      as the verticals. To get there every glyph is thickened up and down, then scaled back to the cap, so rounds and
+      counters stay smooth and a diagonal keeps its corners on the baseline and the cap. Where a stroke would close a
+      gap the face keeps open (a 6’s terminal over its bowl, the bars of ¥ and €), the edges facing it give way, so at
+      least 5 units of white stay.</p>
       <!--
-        The outlines in units of a cap of 100 (font size 1000 / 688 × 100), each letter placed by its own advance,
-        measured from the build: E's ink 0 to 80, C's 114 to 213, H's 247 to 334, O's 368 to 468.
+        Units of a cap of 100 (font size 1000 / 688 × 100), each letter placed by its own advance, measured from the
+        build: E's ink 0 to 80, C's 114 to 213, H's 247 to 334, O's 368 to 468.
       -->
-      <svg viewBox="-44 -30 556 146" role="img" aria-label="E, C, H and O, outlined, with their measures: every stem and bar 26 on a cap of 100, C's slit 16">
+      <svg class="plate" viewBox="-44 -30 556 146" role="img" aria-label="E, C, H and O, outlined, with their measures: every stem and bar 26 on a cap of 100, C's slit 16">
         <line class="guide" x1="-30" y1="0" x2="470" y2="0"/>
         <line class="guide" x1="-30" y1="26" x2="470" y2="26"/>
         <line class="guide" x1="-30" y1="74" x2="470" y2="74"/>
@@ -323,52 +232,85 @@ footer{padding:0 0 48px;color:var(--bone-body);font:var(--size-label)/1.7 var(--
         <text class="glyph" x="237.24" y="100">H</text>
         <text class="glyph" x="363.1" y="100">O</text>
 
-        <!-- The cap: 100. -->
         <path class="dim" d="M-24 0V100M-27 0H-21M-27 100H-21"/>
         <text class="num" x="-38" y="51.7">100</text>
 
-        <!-- E: three bars of 26. -->
         <path class="dim" d="M90 0V26.02M87 0H93M87 26.02H93M90 37.06V62.94M87 37.06H93M87 62.94H93M90 73.98V100M87 73.98H93M87 100H93"/>
         <text class="num" x="95" y="14.7">26</text>
         <text class="num" x="95" y="51.7">26</text>
         <text class="num" x="95" y="88.7">26</text>
+        <text class="lab" x="0" y="-20">E: three bars, two gaps of 11</text>
 
-        <!-- C: the O's ring, opened by a level slit of 16. -->
         <path class="dim" d="M222 42.01V57.99M219 42.01H225M219 57.99H225"/>
         <path class="guide" d="M200 42.01H218M200 57.99H218"/>
         <text class="num" x="227" y="51.7">16</text>
-        <text class="lab" x="128" y="-20">C: the O, opened</text>
+        <text class="lab" x="128" y="-20">C: the O, opened by a level slit</text>
 
-        <!-- H: a stem of 26, a bar of 26. -->
         <path class="dim" d="M247.27 -10H272.99M247.27 -13V-7M272.99 -13V-7"/>
         <text class="num" x="254.6" y="-15">26</text>
         <path class="dim in" d="M290.36 35.9V62.5M287.36 35.9H293.36M287.36 62.5H293.36"/>
         <text class="num" x="284.4" y="31">26</text>
 
-        <!-- O: a ring of 26. -->
         <path class="dim in" d="M367.61 50H393.62M367.61 47V53M393.62 47V53"/>
         <text class="num" x="374.6" y="45">26</text>
-        <text class="lab" x="390" y="-20">O: the wordmark’s own</text>
+        <text class="lab" x="390" y="-20">O: a true ring</text>
       </svg>
-      <p class="cap">The outlines as built, at a cap of 100. Hover to fill them.</p>
+      <p class="cap">The outlines as built. Hover to fill them.</p>
     </div>
   </section>
 
-  <!-- What follows from the mark: the letters that had to agree with it. -->
-  <section class="s follows">
+  <!-- The rounds and the dots: Q, G, the full stop, the comma, ⌘. -->
+  <section class="s">
     <div class="wrap">
       <div class="rule"></div>
-      <h2 class="d h">What follows from them.</h2>
-      <p class="lede">Four letters came from the mark. The ones that look like them had to agree.</p>
-      <label class="toggle"><input type="checkbox" id="ss01"> Archivo’s own C G Q F, made monoline (ss01), to compare</label>
-      <div class="tiles">
-        <div class="tile"><span class="d g alt">C</span><p><b>C</b> is the O’s ring, opened by a level slit as tall as F’s gap: 16.</p></div>
-        <div class="tile"><span class="d g alt">G</span><p><b>G</b> is Archivo’s bar, straight side, spur and slit, around a bowl a little rounder than Archivo’s, to recall the O.</p></div>
-        <div class="tile"><span class="d g alt">Q</span><p><b>Q</b> is the O with a tail on a line from its centre, cut level on the baseline: in this face, only the comma goes below it.</p></div>
-        <div class="tile"><span class="d g alt">F</span><p><b>F</b> is the E without its bottom bar, its middle bar a little lower: 32 against 37.</p></div>
-        <div class="tile"><span class="d g">.,:;!?</span><p><b>Every dot is round</b>, sized as the mark’s full stop: the colon, ! ? ¡ ¿, the ellipsis, the accents’ dots. The comma is the full stop with a tail, and the quotes and the semicolon are made from it.</p></div>
-        <div class="tile"><span class="d g">⌘</span><p><b>⌘</b>: Archivo has none (“⌘-click everything”), so it is drawn here, a square whose sides curl into four loops, lighter than the letters so its counters stay open.</p></div>
-      </div>
+      <h2 class="d h">Round dots, level cuts.</h2>
+      <p class="lede">The round letters follow the O. <b>Q</b>’s tail runs on a line from the ring’s centre and starts at
+      the counter’s edge, so nothing of it shows inside; it is cut level on the baseline, and only the comma goes below.
+      <b>G</b>’s bowl is an oval whose curves’ handles are 0.64 of its half size: a circle’s are 0.55, so it sits close
+      to the O. Every dot is a circle, <b>30</b> across: the full stop, the colon, ! ? ¡ ¿, the ellipsis, the accents’
+      dots. The <b>comma</b> is the full stop with a tail, two tangents down to a level cut, and the quotes and the
+      semicolon are made from it. <b>⌘</b> is drawn lighter, 16, so its loops stay open.</p>
+      <!--
+        Q's ink 0 to 100, its ring's centre at 50 50 and its tail's foot at 84 on the baseline (build.py, Q_FOOT); G's
+        134 to 229, its bowl's outer oval centred at 181.5 50, 47.5 by 50; the full stop 263 to 293; the comma 327 to
+        357, its head the full stop's circle, its tail 26 under the baseline; ⌘ 391 to 491, its loops' tops 16.
+      -->
+      <svg class="plate" viewBox="-16 -30 540 172" role="img" aria-label="Q, G, the full stop, the comma and the command sign, outlined, with their construction">
+        <line class="guide" x1="-10" y1="0" x2="500" y2="0"/>
+        <line class="guide" x1="-10" y1="100" x2="500" y2="100"/>
+
+        <text class="glyph" x="-4.51" y="100">Q</text>
+        <text class="glyph" x="128.04" y="100">G</text>
+        <text class="glyph" x="253.46" y="100">.</text>
+        <text class="glyph" x="317.26" y="100">,</text>
+        <text class="glyph" x="386.28" y="100">⌘</text>
+
+        <path class="ref" d="M50 50L84 100"/>
+        <circle class="pt" cx="50" cy="50" r="1.2"/>
+        <path class="dim" d="M70 108H98M70 105V111M98 105V111"/>
+        <text class="lab" x="70" y="117">a level cut</text>
+        <text class="lab" x="0" y="-20">Q: a tail from the centre</text>
+
+        <ellipse class="ref" cx="181.46" cy="50" rx="47.46" ry="50"/>
+        <text class="lab" x="134" y="-20">G: a bowl at 0.64</text>
+        <text class="lab" x="134" y="-15">dashed, a circle’s 0.55</text>
+
+        <path class="dim" d="M262.91 108H292.85M262.91 105V111M292.85 105V111"/>
+        <text class="num" x="272.9" y="118">30</text>
+        <text class="lab" x="262" y="-20">.: a circle</text>
+
+        <circle class="ref" cx="341.82" cy="85.03" r="14.97"/>
+        <path class="dim" d="M366 100V126.02M363 100H369M363 126.02H369"/>
+        <text class="num" x="371" y="115">26</text>
+        <text class="lab" x="320" y="-20">,: the full stop,</text>
+        <text class="lab" x="320" y="-15">with a tail</text>
+
+        <path class="dim in" d="M412.78 0V15.99M409.78 0H415.78M409.78 15.99H415.78"/>
+        <text class="num" x="409.8" y="-3">16</text>
+        <text class="lab" x="440" y="-20">⌘: lighter, so its</text>
+        <text class="lab" x="440" y="-15">loops stay open</text>
+      </svg>
+      <p class="cap">The outlines as built; dashed, how they are drawn. Hover to fill them.</p>
     </div>
   </section>
 
@@ -376,20 +318,54 @@ footer{padding:0 0 48px;color:var(--bone-body);font:var(--size-label)/1.7 var(--
   <section class="s">
     <div class="wrap">
       <div class="rule"></div>
-      <div class="two">
-        <div class="say">
-          <h2 class="d h">Sentence case, sparingly.</h2>
-          <p class="lede">The lowercase is Archivo’s, made monoline half the way: its counters are small, and thickening
-          only up and down pinches them first. <b>o</b> is a true ring, as the O is; <b>c</b> is that ring opened by C’s
-          slit. It is for a statement in sentence case, at -2%.</p>
-          <p class="statement">Nothing lives in our database, because there isn’t one.</p>
-        </div>
-        <div></div>
-      </div>
-      <div class="lc d">
-        <p>abcdefghijklm</p>
-        <p>nopqrstuvwxyz</p>
-      </div>
+      <h2 class="d h">Lowercase.</h2>
+      <p class="lede">The lowercase is made monoline half the way: its counters are small, and thickening only up and
+      down pinches them first, so its stems are <b>23</b> and its
+      arches 19. <b>o</b> is a true ring on the baseline and the x-height, its stroke the stem’s, and <b>c</b> is that
+      ring opened by a level slit. The dots of i and j are as wide as the stem and keep their gap to it, as the accents
+      keep theirs. Its pairs are kerned for -2%, where the capitals’ are for -4.5%.</p>
+      <!--
+        i's ink 0 to 23 (its dot 23 tall, 10 over the x-height), c's 57 to 130 (its slit 12), o's 164 to 242, n's 276
+        to 345 (its arch 19 where it is thinnest); the x-height 77.5 on a cap of 100.
+      -->
+      <svg class="plate" viewBox="-44 -26 448 146" role="img" aria-label="i, c, o and n, outlined, with their measures: stems 23, the arch 19, the x-height 77.5 on a cap of 100">
+        <line class="guide" x1="-30" y1="0" x2="370" y2="0"/>
+        <line class="guide" x1="-30" y1="22.53" x2="370" y2="22.53"/>
+        <line class="guide" x1="-30" y1="100" x2="370" y2="100"/>
+        <text class="lab" x="374" y="1.3">cap</text>
+        <text class="lab" x="374" y="23.8">x-height</text>
+        <text class="lab" x="374" y="101.3">baseline</text>
+
+        <text class="glyph" x="-7.99" y="100">i</text>
+        <text class="glyph" x="53.63" y="100">c</text>
+        <text class="glyph" x="160.52" y="100">o</text>
+        <text class="glyph" x="267.34" y="100">n</text>
+
+        <path class="dim" d="M-8 -11.18V12.2M-11 -11.18H-5M-11 12.2H-5M-8 12.2V22.53M-11 22.53H-5"/>
+        <text class="num" x="-21" y="2.3">23</text>
+        <text class="num" x="-21" y="19.5">10</text>
+        <path class="dim" d="M0 108H23.41M0 105V111M23.41 105V111"/>
+        <text class="num" x="5.7" y="118">23</text>
+
+        <path class="dim" d="M140 55.09V67.44M137 55.09H143M137 67.44H143"/>
+        <path class="guide" d="M120 55.09H136M120 67.44H136"/>
+        <text class="num" x="145" y="63">12</text>
+        <text class="lab" x="57" y="-16">c: the ring, opened</text>
+
+        <path class="dim in" d="M164.3 61.3H187.7M164.3 58.3V64.3M187.7 58.3V64.3"/>
+        <text class="num" x="191" y="63">23</text>
+        <text class="lab" x="164" y="-16">o: a true ring</text>
+
+        <path class="dim in" d="M305.34 25.21V44.48M302.34 25.21H308.34M302.34 44.48H308.34"/>
+        <text class="num" x="304.5" y="55">19</text>
+        <path class="dim" d="M275.77 108H299.17M275.77 105V111M299.17 105V111"/>
+        <text class="num" x="281.5" y="118">23</text>
+        <text class="lab" x="276" y="-16">n: stems 23, arch 19</text>
+
+        <path class="dim" d="M358 22.53V100M355 22.53H361M355 100H361"/>
+        <text class="num" x="346" y="63">77.5</text>
+      </svg>
+      <p class="cap">The outlines as built, at the capitals’ scale. Hover to fill them.</p>
     </div>
   </section>
 
@@ -398,19 +374,9 @@ footer{padding:0 0 48px;color:var(--bone-body);font:var(--size-label)/1.7 var(--
     <div class="wrap">
       <div class="rule"></div>
       <h2 class="d h">Try it.</h2>
-      <p class="lede">The words are yours: click them and type. There is one weight, so what you choose is the size,
-      the case and a few features.</p>
       <div class="tester">
         <div class="controls">
-          <fieldset>
-            <legend>size</legend>
-            <label><input type="radio" name="size" id="z28">28</label>
-            <label><input type="radio" name="size" id="z32">32</label>
-            <label><input type="radio" name="size" id="z68">68</label>
-            <label><input type="radio" name="size" id="z108" checked>108</label>
-            <label><input type="radio" name="size" id="z156">156</label>
-            <label><input type="radio" name="size" id="z240">240</label>
-          </fieldset>
+          <label class="size"><span>size</span><input type="range" id="size" min="16" max="320" value="108"><output for="size" id="size-out">108</output></label>
           <fieldset>
             <legend>case</legend>
             <label><input type="radio" name="case" id="capitals" checked>capitals, -4.5%</label>
@@ -418,34 +384,13 @@ footer{padding:0 0 48px;color:var(--bone-body);font:var(--size-label)/1.7 var(--
           </fieldset>
           <fieldset>
             <legend>features</legend>
-            <label><input type="checkbox" id="f-ss01">ss01 Archivo’s C G Q F</label>
             <label><input type="checkbox" id="f-zero">zero</label>
             <label><input type="checkbox" id="f-tnum">tnum</label>
             <label><input type="checkbox" id="f-frac">frac 1/2</label>
           </fieldset>
         </div>
         <p class="d try" contenteditable="plaintext-only" spellcheck="false">Agents got fast. Your attention didn’t.</p>
-        <p class="hint">Click the line and type yours. Capitals sets it as the site does, case forms on.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- One weight, at each job the site gives it, in the site's own titles. -->
-  <section class="s">
-    <div class="wrap">
-      <div class="rule"></div>
-      <h2 class="d h">Styles: one.</h2>
-      <p class="lede">Most families come in nine weights. This one comes in one, and the site gives it jobs instead:
-      the same file at the size and the case each job asks for. These are the site’s own titles; they take your
-      words too.</p>
-      <ul class="jobs">
-        <li><p class="what"><b>The headline</b><span>156 · capitals · -4.5% · the hero</span></p><p class="d caps j-xl" contenteditable="plaintext-only" spellcheck="false">Never leave an agent waiting.</p></li>
-        <li><p class="what"><b>A page</b><span>108 · capitals · /roadmap</span></p><p class="d caps j-l" contenteditable="plaintext-only" spellcheck="false">What’s coming.</p></li>
-        <li><p class="what"><b>A section</b><span>68 · capitals · one size for every section</span></p><p class="d caps j-m" contenteditable="plaintext-only" spellcheck="false">Which tab was it?</p></li>
-        <li><p class="what"><b>A column</b><span>32 · capitals · a quarter of the width</span></p><p class="d caps j-s" contenteditable="plaintext-only" spellcheck="false">Long commands get their own pane.</p></li>
-        <li><p class="what"><b>A statement</b><span>28 · sentence case · -2% · two a page at most</span></p><p class="d j-st" contenteditable="plaintext-only" spellcheck="false">Terminals have no idea what they are for.</p></li>
-        <li><p class="what"><b>A number</b><span>68 · figures · capitals</span></p><p class="d caps j-n" contenteditable="plaintext-only" spellcheck="false">26 on 100.</p></li>
-      </ul>
     </div>
   </section>
 
@@ -472,27 +417,6 @@ footer{padding:0 0 48px;color:var(--bone-body);font:var(--size-label)/1.7 var(--
     </div>
   </section>
 
-  <!-- How it is made. -->
-  <section class="s">
-    <div class="wrap">
-      <div class="rule"></div>
-      <h2 class="d h">No hand edits.</h2>
-      <p class="lede">One script goes from Archivo’s variable font to <code>OyezDisplay.otf</code> and
-      <code>OyezDisplay.woff2</code>. To change a letter, change a rule and run it again.</p>
-      <ol class="steps">
-        <li><span class="d n">1</span><h3>Where Archivo meets the mark</h3><p>Weight 810, width 92: there its stems are 26 on a cap of 100, and its E, Y and Z within two units of the mark’s widths. Archivo 900 is 32 to the stem and 10% wider.</p></li>
-        <li><span class="d n">2</span><h3>Monoline</h3><p>Every glyph thickened up and down, then scaled back to the cap height. Where that would close white Archivo leaves open, the edges facing it grow less, so it keeps at least 5 units.</p></li>
-        <li><span class="d n">3</span><h3>The wordmark’s letters</h3><p>O, Y, E, Z and the full stop, read from <code>oyez-wordmark-night.svg</code> itself.</p></li>
-        <li><span class="d n">4</span><h3>What follows from them</h3><p>C, G, Q and F, Ø and Œ from the O and the E, the drawn ⌘, then the lowercase, half the way, with its ring o.</p></li>
-        <li><span class="d n">5</span><h3>Round dots everywhere</h3><p>Every square dot becomes a circle, sized as the full stop. The comma is the full stop with a tail; the quotes, the semicolon and the comma accents below are made from it.</p></li>
-        <li><span class="d n">6</span><h3>Archivo’s spacing</h3><p>Each side keeps the white Archivo’s holds. Four pairs land OYEZ. on the mark, and a last pass kerns apart what -4.5% would close up, TT’s bars and AA’s feet.</p></li>
-      </ol>
-      <p class="credit">Then it is proofed against Archivo 900 the way a type designer proofs: every title on this site,
-      the spacing strings, every pair of capitals, the squint test, a waterfall, then fontspector. Archivo did the hard
-      part: it is Omnibus-Type’s, under the same licence.</p>
-    </div>
-  </section>
-
   <!-- The close: the bone band, the download, the licence. -->
   <section class="bright" id="download">
     <div class="wrap">
@@ -507,8 +431,8 @@ footer{padding:0 0 48px;color:var(--bone-body);font:var(--size-label)/1.7 var(--
           </ul>
         </div>
         <div class="licence">
-          <p>Oyez Display is under the SIL Open Font License 1.1, as Archivo is. Use it, embed it, serve it as a web
-          font. The one thing you may not do is sell the font on its own.</p>
+          <p>Oyez Display is under the SIL Open Font License 1.1. Use it, embed it, serve it as a web font. The one
+          thing you may not do is sell the font on its own.</p>
           <p>The name and the mark are ours, as trademarks. The letters are not kept secret: anyone may reuse the font
           file under the OFL.</p>
           <p class="q">Copyright 2020 The Archivo Project Authors. Oyez Display: copyright 2026 The oyez Authors.
@@ -531,6 +455,17 @@ footer{padding:0 0 48px;color:var(--bone-body);font:var(--size-label)/1.7 var(--
     </div>
   </div>
 </footer>
+
+<script>
+  // The tester's size: CSS cannot read a range input's value, so this sets the one custom property the line reads.
+  const size = document.getElementById("size");
+  const out = document.getElementById("size-out");
+  const line = document.querySelector(".try");
+  size.addEventListener("input", () => {
+    line.style.setProperty("--try-size", `${size.value}px`);
+    out.textContent = size.value;
+  });
+</script>
 
 </body>
 </html>
