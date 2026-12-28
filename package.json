@@ -11,7 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "format": "prettier --write .",
-    "check": "astro check && prettier --check . && astro build"
+    "check": "astro check && prettier --check . && node --test test/latest.test.ts && astro build"
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",

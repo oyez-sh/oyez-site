@@ -7,6 +7,17 @@
   },
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/latest",
+      "destination": "/api/latest"
+    }
+  ],
+  "functions": {
+    "api/latest.ts": {
+      "includeFiles": "public/releases/latest.txt"
+    }
+  },
   "redirects": [
     {
       "source": "/download",

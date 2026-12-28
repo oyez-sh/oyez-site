@@ -2,7 +2,8 @@
 import { defineConfig, envField, fontProviders } from "astro/config";
 import { feedback } from "./scripts/feedback.mjs";
 
-// Static output, no adapter: the landing page and the docs are files; nothing needs a server.
+// Static output, no adapter: the landing page and the docs are files. The one thing that runs on a
+// server is the update check, /latest, a plain Vercel Function beside the build (api/latest.ts).
 export default defineConfig({
   // The site's address, in this one place: canonical URLs, the sitemap, llms.txt and the Open Graph
   // cards read it. oyez.sh, bought 12 December 2026 (L0 call 1, L9); www.oyez.sh and
