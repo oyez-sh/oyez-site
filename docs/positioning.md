@@ -226,8 +226,9 @@ what you shipped' right before the mantra"; the drawing as it was), between the 
 close:
 
 - **Heading:** Look at what you shipped.
-- **Body:** Every task you finished, a day at a time: when it landed, what it changed, who did
-  it. **Not a report for anyone else. Yours.**
+- **Body** (David, 28 December 2026: "simplify, too cheesy; pride is not cringe"): Your board's
+  done column, a day at a time: when each task landed, what it changed, who did it. (It was:
+  Every task you finished, a day at a time ... Not a report for anyone else. Yours.)
 - **Visual:** the done timeline (`oyez-done-timeline`), a real week of it: `today · sun 6 dec`,
   the quiet dots down the day's rail, `+210 −34`, the avatars. Nothing on it moves or glows: the
   title is loud, and the work, finished, stays quiet under it.
