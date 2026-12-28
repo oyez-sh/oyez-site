@@ -32,22 +32,24 @@ hero), blue only where you can act (the download button, the page's only solid b
 drawing of the app, where the app draws it), coral only for failure. The page itself teaches the
 language of the dot before anyone installs.
 
-**The arc: anxiety, relief, confidence.** The page is one story, told in three feelings, then
-the close. Anxiety: nine tabs, an agent stuck since lunch (the problem). Relief: one dot tells you
-where you are needed (the problem's answer, the space). Confidence: you are sure of the work
-before the PR exists (the checks). Pride, a week of finished work laid out by day, is cut from the
-page with what you shipped (12); the close is the release. Every section belongs to one of the
-feelings; a section that belongs to none is cut.
+**The arc: anxiety, relief, confidence, pride.** The page is one story, told in four feelings,
+then the close. Anxiety: the juggling, an agent stuck since lunch (the problem). Relief: a status
+light tells you where you are needed, and every task has its own copy of the code (the problem's
+answer, the space). Confidence: a few more tricks, the hooks on every column first. Pride: a week
+of finished work, laid out by day (what you shipped, 12: cut for a shorter page, then back, David,
+28 December 2026), just before the mantra. Every section belongs to one of the feelings; a
+section that belongs to none is cut.
 
 **Shorter** (`oyez-site/a-shorter-clearer-landing-page`, 28 December 2026: "shorter and clear,
-with a clear value prop"): five sections, about half the page's length. The hero says the
+with a clear value prop"): six sections, about half the page's length. The hero says the
 juggling, what oyez is and how it does the juggling; the story is two sections (the problem and
 its answer, the space); the rest of oyez is one grid, each cell opening its docs page; what the
 docs say better (the space's notes, the FAQ) is left to them.
 
 **The order:** 1 (the hero), 2 (the problem and its answer, one section), 4 (the space); then
 **a few more tricks**, a grid of six cells (5, 14, 15, 7, 6, 8); then what it doesn't do (9) and
-the price (10), side by side; then the close (13), the mantra. 3, 11 and 12 are off the page. The
+the price (10), side by side; then what you shipped (12); then the close (13), the mantra. 3 and
+11 are off the page. The
 numbers below keep the sections' old places.
 
 **A few more tricks** (David, 28 December 2026: "oyez is also: hooks, diffs, cmd clicks, fast,
@@ -219,7 +221,9 @@ it, `oyez.sh – Oh, Yeah.`
 
 ### 12. What you shipped (pride)
 
-Off the page since 28 December 2026, for a shorter page: the close is the release. What it said:
+Cut for a shorter page, then back the same day (David, 28 December 2026: "bring back 'look at
+what you shipped' right before the mantra"; the drawing as it was), between the price and the
+close:
 
 - **Heading:** Look at what you shipped.
 - **Body:** Every task you finished, a day at a time: when it landed, what it changed, who did
