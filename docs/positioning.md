@@ -157,12 +157,11 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 
 ### 8. Speed (Foundation C)
 
-- **Heading:** Native, and measured.
+- **Heading:** Fast, because it's native.
 - **Body:** Rust, drawn on the GPU with GPUI, the framework behind Zed. Terminals on
   `alacritty_terminal`. Not a website in a trench coat.
-- **Visual:** three numbers as a spec sheet beside the words, a row each: `1 ms` a frame, scrolling a board of 1,000 tasks · `3 ms`
-  a keystroke, searching 10,000 task files · `2 ms` to open an 8 MB file. Under them: Measured on
-  the release build, on [Mac model]. **confirm** each (L0 call 8).
+- **No numbers** (David, 26 December 2026: "take the benchmark off the site; just say it's
+  fast"). The heading says it; the words say why.
 
 ### 9. What oyez is not
 
@@ -267,7 +266,8 @@ it, `oyez.sh – Oh, Yeah.`
    (`releases/latest/download/oyez.dmg`), and `brew install --cask oyez-sh/tap/oyez` until
    Homebrew's main list takes the cask. The page links to it through `oyez.sh/download`, a
    redirect Vercel counts (David, 16 December 2026).
-4. Each performance number, measured on the release build on a stated Mac.
+4. ~~Each performance number~~: made (David, 26 December 2026). The page says it is fast and
+   shows no benchmark, so there is no number, and no Mac, to confirm.
 5. Whether to name competitors anywhere, and each claim about them checked.
 6. Agent logos (trademark use) or names in type only. Recommendation: type only.
 7. Open source or not, for the FAQ.

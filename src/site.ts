@@ -45,16 +45,6 @@ export const cli: { name: string; pending: string | undefined } = {
   pending: undefined,
 };
 
-/**
- * The speed section's three numbers and the Mac they were measured on. L0 call 8 (David's): each
- * measured on the release build, on a stated Mac, or left out; until then the page marks them
- * pending, and `on` is the mockup's placeholder.
- */
-export const measured: { on: string; pending: string | undefined } = {
-  on: "[Mac model]",
-  pending: "L0 call 8",
-};
-
 /** The pricing section's words (decisions.md §15 is a direction, not a promise): L0 call 3's. */
 export const pricing: { pending: string | undefined } = {
   pending: "L0 call 3",
