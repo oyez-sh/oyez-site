@@ -212,7 +212,7 @@ cloud-agent questions are cut; how Connect handles an agent's config belongs to 
   them; a column's hook opens them. oyez is where you are sure of the work before the PR
   exists.
 - **Where is my data?** In markdown files on your disk, synced through your own git remote. No
-  tracking, no telemetry: oyez sends nothing anywhere else.
+  tracking: the one thing oyez sends is its version, once a day, with the update check.
 - **Linux? Windows?** Mac first. Linux later.
 - **Is it open source?** Not on the page until L0 call 4 answers it.
 

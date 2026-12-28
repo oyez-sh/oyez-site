@@ -28,7 +28,7 @@ No. No model, no tokens, no bill from us. It works with the agents you already p
 
 ## Where is my data?
 
-In plain files on your disk: each task a markdown file in your vault, versioned with git and synced through your own git remote. No account, no database, no tracking, no telemetry. Even a crash report stays on your Mac.
+In plain files on your disk: each task a markdown file in your vault, versioned with git and synced through your own git remote. No account, no tracking. The one thing oyez sends is its version number, once a day, with the update check. Even a crash report stays on your Mac.
 
 ## Can I edit tasks outside oyez?
 

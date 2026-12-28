@@ -61,7 +61,8 @@ orchestration", not "AI IDE").
 ## Capabilities and Constraints
 
 - Free for individuals, every feature, no account, no card. Nothing is said about paid plans.
-- No AI of its own, no cloud runs, no tracking or telemetry; no plugins, git panel or browser.
+- No AI of its own, no cloud runs, no tracking (the update check sends the version, once a day,
+  and nothing else); no plugins, git panel or browser.
 - Native: Rust, GPUI, `alacritty_terminal`. Performance numbers are said only once measured on the
   release build on a stated Mac (pending).
 - The domain is `oyez.sh` (bought 12 December 2026).

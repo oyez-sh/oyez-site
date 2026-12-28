@@ -45,4 +45,4 @@ Then the window shows your board. Next: [Your first task](/docs/first-task).
 
 ## Does oyez send anything anywhere?
 
-No. No account, no tracking, no telemetry. Your work leaves your Mac only through your own git remote. If oyez crashes, the report stays in its folder on your Mac, and the next launch tells you where.
+One thing: the version you run, once a day, when oyez checks for updates. No account, no tracking. The check carries no ID, so two checks can't be tied to one Mac, and we keep only its time and the version number, never your IP address. It tells us how many copies are in use each day and on which versions, so we know when an old version is gone and what a change can drop. Turn it off in Settings › General: **Check for updates automatically**. Your work leaves your Mac only through your own git remote. If oyez crashes, the report stays in its folder on your Mac, and the next launch tells you where.
