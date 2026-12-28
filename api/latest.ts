@@ -38,31 +38,105 @@ export async function GET(request: Request): Promise<Response> {
 }
 
 // One row in Turso (`received_at` is the database's own), through its HTTP API: one POST, so no
-// client library. Any failure is silent: counting never breaks updates.
+// client library. Counting never breaks updates: the check is answered whatever happens here. A
+// row not written is logged (the version and the database's reason, nothing of the request), so a
+// lost one shows in Vercel's logs: "no row" when the database surely has none, "row not confirmed"
+// when it may have written it all the same.
 async function count(version: string): Promise<void> {
   const url = process.env["TURSO_DATABASE_URL"];
   const token = process.env["TURSO_AUTH_TOKEN"];
-  if (!url || !token) return;
+  if (!url || !token) {
+    console.error(`no row for ${version}: no database configured`);
+    return;
+  }
+  const endpoint = new URL("/v2/pipeline", url.replace(/^libsql:/, "https:"));
+  const body = JSON.stringify({
+    requests: [
+      {
+        type: "execute",
+        stmt: {
+          sql: "INSERT INTO pings (version) VALUES (?)",
+          args: [{ type: "text", value: version }],
+        },
+      },
+      { type: "close" },
+    ],
+  });
+  // Tried again only when the connection was never made, so nothing reached the database: after
+  // any other failure (no answer in time, an answer cut short, a server error) the row may be
+  // written, and a second try could count the check twice. Both tries share the one deadline.
+  const deadline = AbortSignal.timeout(COUNT_TIMEOUT_MS);
+  let failure = await insert(endpoint, token, body, deadline);
+  if (failure?.unsent) failure = await insert(endpoint, token, body, deadline);
+  if (!failure) return;
+  const lost = failure.unsent || failure.refused;
+  console.error(`${lost ? "no row for" : "row not confirmed for"} ${version}: ${failure.reason}`);
+}
+
+// Why a row was not written, when it was not: `unsent` when the connection was never made,
+// `refused` when the database answered that it did not write it. Neither: it may have.
+type Failure = { reason: string; unsent: boolean; refused: boolean };
+
+// The errors of a connection never made (the system's and fetch's own): nothing was sent.
+const UNSENT = new Set([
+  "ECONNREFUSED",
+  "ENOTFOUND",
+  "EAI_AGAIN",
+  "ENETUNREACH",
+  "EHOSTUNREACH",
+  "UND_ERR_CONNECT_TIMEOUT",
+]);
+
+async function insert(
+  endpoint: URL,
+  token: string,
+  body: string,
+  deadline: AbortSignal,
+): Promise<Failure | undefined> {
+  const failed = (reason: string, how: Partial<Failure> = {}): Failure => ({
+    reason,
+    unsent: false,
+    refused: false,
+    ...how,
+  });
+  let response: Response;
   try {
-    const response = await fetch(new URL("/v2/pipeline", url.replace(/^libsql:/, "https:")), {
+    response = await fetch(endpoint, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        requests: [
-          {
-            type: "execute",
-            stmt: {
-              sql: "INSERT INTO pings (version) VALUES (?)",
-              args: [{ type: "text", value: version }],
-            },
-          },
-          { type: "close" },
-        ],
-      }),
-      signal: AbortSignal.timeout(COUNT_TIMEOUT_MS),
+      body,
+      signal: deadline,
     });
-    await response.body?.cancel();
-  } catch {
-    // Unreachable, slow or refused: the check is answered all the same.
+  } catch (error) {
+    if (deadline.aborted) return failed(`no answer within ${COUNT_TIMEOUT_MS} ms`);
+    const cause = (error as { cause?: { code?: unknown } }).cause;
+    const code = typeof cause?.code === "string" ? cause.code : "";
+    return failed(`${error} (${code || cause})`, { unsent: UNSENT.has(code) });
   }
+  let answer: string;
+  try {
+    answer = await response.text();
+  } catch {
+    answer = "(answer cut short)";
+  }
+  // A 4xx is the request refused before it ran (a bad token, a malformed request); a 5xx may come
+  // after the row was written.
+  if (!response.ok) {
+    const refused = response.status < 500;
+    return failed(`HTTP ${response.status} ${answer.slice(0, 200)}`, { refused });
+  }
+  // Turso answers 200 with each statement's own result: a refused insert is an error in it.
+  let results: TursoResult[] | undefined;
+  try {
+    results = (JSON.parse(answer) as { results?: TursoResult[] }).results;
+  } catch {
+    // Read below as no result.
+  }
+  const [result] = results ?? [];
+  if (result?.type === "ok") return undefined;
+  if (result?.type === "error")
+    return failed(result.error?.message ?? "refused", { refused: true });
+  return failed(`no result in ${answer.slice(0, 200)}`);
 }
+
+type TursoResult = { type: string; error?: { message?: string } };
