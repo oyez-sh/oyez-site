@@ -3,8 +3,8 @@
 // shows we ship (David, 28 December 2026: "something subtle"); its words then say what it does
 // now. Nothing internal or security-related goes on. The `roadmap` task (landing-page board)
 // replaces this file with one read from the oyez board's up-next column, the page kept as it is.
-// Checked against the oyez board's tasks, 15 December 2026; what shipped, against the oyez repo's
-// tags, 28 December 2026.
+// Checked against the oyez board's tasks, and what shipped against the oyez repo's tags, 29
+// December 2026.
 
 export interface Coming {
   /** Its name, in Oyez Display capitals: a few words. */
@@ -67,5 +67,31 @@ export const coming: Coming[] = [
   {
     name: "What’s new, in a line",
     line: "After an update, one small banner says what it brought. Click it for the notes, or close it.",
+  },
+  {
+    name: "Sideways scrolling",
+    line: "Boards wider than the window scroll sideways: trackpad, ⇧ + wheel, arrow keys, or drag a card to the edge.",
+    shipped: "0.4.0",
+  },
+  {
+    name: "Hooks stop on failure",
+    line: "A hook stops at the first line that fails and shows which one.",
+    shipped: "0.4.0",
+  },
+  {
+    name: "One dot per agent",
+    line: "Cards show a dot for each agent on the task, up to 4. Blue is waiting on you, lime is working.",
+  },
+  {
+    name: "Light theme",
+    line: "Light, dark, or follow macOS. Plus larger text sizes.",
+  },
+  {
+    name: "Images in tasks",
+    line: "Paste an image into a task file. It is saved next to the file and shown in the preview.",
+  },
+  {
+    name: "Hook examples",
+    line: "Ready-made hooks to copy into a column: open a PR, run tests, send a notification.",
   },
 ];
