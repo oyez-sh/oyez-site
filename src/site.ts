@@ -51,14 +51,14 @@ export const pricing: { pending: string | undefined } = {
 };
 
 /**
- * The footer's links elsewhere. None exists yet (the repo is L0 call 4's, the changelog L9's, the
- * handle L0 call 1's): each leads nowhere until its `href` is set.
+ * The footer's links elsewhere: the app's repo, public under MIT since 0.4.0, and its releases on
+ * GitHub, each version's notes and download. No social handle until there is one (David, 29
+ * December 2026).
  */
 export const elsewhere: { label: string; href: string | undefined; pending: string | undefined }[] =
   [
-    { label: "GitHub", href: undefined, pending: "L0 call 4" },
-    { label: "Changelog", href: undefined, pending: "L9" },
-    { label: "@oyez", href: undefined, pending: "L0 call 1" },
+    { label: "GitHub", href: "https://github.com/oyez-sh/oyez", pending: undefined },
+    { label: "Releases", href: "https://github.com/oyez-sh/oyez/releases", pending: undefined },
   ];
 
 /**
