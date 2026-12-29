@@ -1,5 +1,5 @@
 // The update check (api/latest.ts) against a stand-in for Turso's HTTP API on this Mac: what it
-// answers, and when it counts. `node --test test/`, in `pnpm check`.
+// answers, and when it counts. `node --test`, in `pnpm check`.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createServer, type IncomingMessage } from "node:http";
