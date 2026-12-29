@@ -72,25 +72,21 @@ beforeEach(() => {
   turso = "write";
 });
 
-test("makes one row an asset, on the UTC day of the run", () => {
+test("makes one row an asset, read at the time of the run, in UTC", () => {
   assert.deepEqual(rows(releases, now), [
     {
-      day: "2026-12-29",
       tag: "v0.4.0",
       asset: "oyez.dmg",
       count: 5,
       recordedAt: "2026-12-29T09:51:07.000Z",
     },
     {
-      day: "2026-12-29",
       tag: "font-1.0",
       asset: "OyezDisplay.zip",
       count: 4,
       recordedAt: "2026-12-29T09:51:07.000Z",
     },
   ]);
-  // Past midnight in Paris, still the day before in UTC.
-  assert.equal(rows(releases, new Date("2026-12-29T23:30:00Z"))[0]?.day, "2026-12-29");
 });
 
 test("writes the rows in one statement that replaces the day's", () => {
@@ -100,10 +96,9 @@ test("writes the rows in one statement that replaces the day's", () => {
         type: "execute",
         stmt: {
           sql:
-            "INSERT INTO downloads (day, tag, asset, count, recorded_at) VALUES (?, ?, ?, ?, ?) " +
-            "ON CONFLICT (day, tag, asset) DO UPDATE SET count = excluded.count, recorded_at = excluded.recorded_at",
+            "INSERT INTO downloads (tag, asset, count, recorded_at) VALUES (?, ?, ?, ?) " +
+            "ON CONFLICT (date(recorded_at), tag, asset) DO UPDATE SET count = excluded.count, recorded_at = excluded.recorded_at",
           args: [
-            { type: "text", value: "2026-12-29" },
             { type: "text", value: "v0.4.0" },
             { type: "text", value: "oyez.dmg" },
             { type: "integer", value: "5" },

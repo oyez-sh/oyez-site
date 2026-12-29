@@ -5,8 +5,8 @@ name: downloads
 # its total minus the day before's.
 #
 # Cron is UTC: 09:45 is 10:45 in Paris in winter, 11:45 in summer. Off the hour, when GitHub's
-# queue is busiest; a scheduled run can still start up to an hour late, and the row keeps the day
-# and time it actually ran. Run it by hand (Actions, downloads, Run workflow) any time: a second
+# queue is busiest; a scheduled run can still start up to an hour late, and the row keeps the time
+# it actually ran. Run it by hand (Actions, downloads, Run workflow) any time: a second
 # run the same day replaces that day's rows.
 #
 # GitHub turns a public repo's schedules off after 60 days without a commit: push one before
