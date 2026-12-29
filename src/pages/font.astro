@@ -474,14 +474,10 @@ i's ink 0 to 23 (its dot 23 tall, 10 over the x-height), c's 57 to 130 (its slit
               Oyez Display is under the SIL Open Font License 1.1. Use it, embed it, serve it as a
               web font. The one thing you may not do is sell the font on its own.
             </p>
-            <p>
-              The name and the mark are ours, as trademarks. The letters are not kept secret: anyone
-              may reuse the font file under the OFL.
-            </p>
             <p class="q">
-              Copyright 2020 The Archivo Project Authors. Oyez Display: copyright 2026 The oyez
-              Authors.{" "}
-              <a href="https://github.com/xd4v/oyez/blob/main/brand/oyez/font/OFL.txt">
+              <span>Oyez Display © 2026 The oyez Authors.</span>
+              <span>Based on Archivo © 2020 The Archivo Project Authors.</span>
+              <a href="https://github.com/oyez-sh/oyez/blob/main/brand/oyez/font/OFL.txt">
                 Read the licence
               </a>
             </p>
@@ -939,9 +935,17 @@ i's ink 0 to 23 (its dot 23 tall, 10 over the x-height), c's 57 to 130 (its slit
     font-size: var(--size-text);
   }
 
+  /* One copyright a line, then the link under them, never run together. */
   .licence .q {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     color: var(--on-bone-quiet);
     font-size: var(--size-label);
+  }
+
+  .licence .q a {
+    margin-top: 10px;
   }
 
   .licence a {
