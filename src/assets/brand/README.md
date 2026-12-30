@@ -21,9 +21,13 @@ is in `../fonts/`.
 - `oyez-app-icon-64.svg`, `-32`, `-16`, and their `-dark-`: each drawn on its own pixel grid, the
   32 and 16 the flag alone, its letters gone. Use the one drawn for the size shown; never scale the
   1024 down to 16.
-- Used by `favicon-is-the-flag` (the 16 is the favicon: it is copied to `public/favicon.svg`,
-  which needs a fixed address) and `hero-shows-the-icon-in-a-dock` (the 64, at 80 px, at the
+- Used by `favicon-is-the-flag` and `hero-shows-the-icon-in-a-dock` (the 64, at 80 px, at the
   right of the hero's install command).
+- **The favicon** is `public/favicon.ico` (a fixed address), the 16 and the 32 in one file, each
+  rendered at its own size (`rsvg-convert -w 16 -h 16`, `-w 32 -h 32`), so a tab picks the one
+  drawn for its screen. `public/apple-touch-icon.png` is the 1024's body (its viewBox cropped to
+  `100 100 824 824`) on bone, full bleed, at 180 px: iOS rounds it itself. Make them again from
+  here when the icon changes.
 
 ## flag/
 
