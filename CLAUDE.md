@@ -10,7 +10,9 @@ for, the pillars, the voice and its words, the brand, and the lines the product 
 page's own copy, section by section, and follows it. The product's spec is the oyez repo's
 `decisions.md` (what `§` numbers in the docs refer to); its `brand/oyez/` is the brand's design
 system, and its `crates/app/src/theme.rs` is where every colour and size in a drawing of the app
-comes from.
+comes from. The brand files the site uses (the app icon, the waving flag, the art) are copied
+into [`src/assets/brand/`](src/assets/brand/README.md): its README says what each is, which task
+uses it, and that the oyez repo stays their source.
 
 ## The page tells the truth about the app
 
