@@ -23,11 +23,16 @@ is in `../fonts/`.
   1024 down to 16.
 - Used by `favicon-is-the-flag` and `hero-shows-the-icon-in-a-dock` (the 64, at 80 px, at the
   right of the hero's install command).
-- **The favicon** is `public/favicon.ico` (a fixed address), the 16 and the 32 in one file, each
-  rendered at its own size (`rsvg-convert -w 16 -h 16`, `-w 32 -h 32`), so a tab picks the one
-  drawn for its screen. `public/apple-touch-icon.png` is the 1024's body (its viewBox cropped to
-  `100 100 824 824`) on bone, full bleed, at 180 px: iOS rounds it itself. Make them again from
-  here when the icon changes.
+- **The favicon** is the flag alone, without its body: in a tab, the whole icon's flag was too
+  small to read as one (David, 31 December 2026). `public/favicon.svg` is the 32's three flag
+  paths, the body dropped, its viewBox cropped to `3.2 3.6 26 26`, their colours in a `<style>`:
+  night, and the `-dark-` twin's bone under `prefers-color-scheme: dark`, each part haloed in the
+  other colour, as the fold already was, so it reads on any tab (Safari tints its tab bar night).
+  `public/favicon.ico` is that SVG rendered at 16 and 32 (`rsvg-convert`), light, for browsers
+  that take no SVG.
+  `public/apple-touch-icon.png` is the 1024's body (its viewBox cropped to `100 100 824 824`) on
+  bone, full bleed, at 180 px: iOS rounds it itself. Make them again from here when the icon
+  changes.
 
 ## flag/
 

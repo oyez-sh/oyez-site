@@ -66,11 +66,14 @@ const Feedback = import.meta.env.DEV
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={card} />
     {
-      // The app icon's flag (src/assets/brand/app-icon): one file holding the 16 and the 32, each
-      // drawn on its own pixel grid, so a tab shows the one made for its screen; an SVG would scale
-      // one drawing to both. The touch icon is the 1024 master's body, full bleed: iOS rounds it.
+      // The favicon is the app icon's flag alone, without its body (David, 31 December 2026: in a
+      // tab, the icon's flag was too small to read as one): the 32's drawing cropped to the flag,
+      // night on a light tab, bone on a dark one, in an SVG that follows the browser's theme. The
+      // .ico is the same flag at 16 and 32, for a browser that takes no SVG. The touch icon is the
+      // 1024 master's body, full bleed: iOS rounds it.
     }
-    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
     <slot name="head" />
