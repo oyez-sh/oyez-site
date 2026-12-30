@@ -22,7 +22,8 @@ is in `../fonts/`.
   32 and 16 the flag alone, its letters gone. Use the one drawn for the size shown; never scale the
   1024 down to 16.
 - Used by `favicon-is-the-flag` (the 16 is the favicon: it is copied to `public/favicon.svg`,
-  which needs a fixed address) and `hero-shows-the-icon-in-a-dock` (the 1024, at Dock size).
+  which needs a fixed address) and `hero-shows-the-icon-in-a-dock` (the 64, at 80 px, at the
+  right of the hero's install command).
 
 ## flag/
 
@@ -36,7 +37,8 @@ is in `../fonts/`.
 
 - Bone (`oyez-flag-bone`) on the page's night ground. Its colour is the SVG's `color`; never lime
   or a meaning colour.
-- Used by `site-waving-flag`.
+- Used by `hero-shows-the-icon-in-a-dock` (under What you shipped's timeline, at 80 px) and
+  `site-waving-flag`.
 
 ## Rules
 
