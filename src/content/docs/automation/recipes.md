@@ -71,7 +71,7 @@ hooks:
         cmd: oyez send /quality-check
 ```
 
-`/quality-check` is a Claude Code command of your own; any text works with any agent. The hook ends at once, and the agent's dot goes lime while it works.
+`/quality-check` is a Claude Code command of your own; any text works with any agent. The hook ends at once, its one line in the hook's pane (`sent to Claude Code in fix-auth · pane 3`), and the agent's dot goes lime while it works. With no agent in the task's space, the hook fails and says so. See [The command line](/docs/agents/cli).
 
 ## How do I tell my chat?
 

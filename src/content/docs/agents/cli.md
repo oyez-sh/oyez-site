@@ -64,6 +64,10 @@ gh pr create --title "$TASK_ID" --body "$(oyez task section Implementation)"
 
 A section the file lacks is an error naming the file, never empty output.
 
+## How do I know oyez reads my files as meant?
+
+`oyez check` says what of the vault's `board.yml` and `repos.yml` files oyez cannot use as written, each with its file and line: a hook named with no `cmd`, hooks for a column the board lacks, a `repos.yml` key that names no repo, commands not under `setup:`. It exits 1 while there is any, and says `every file reads as written` when there is none; `--json` gives them as a list of `file` and `problem`. Run it after editing either file, by hand or by an agent.
+
 ## What does a move say?
 
 What it sets off. Moving a task to a column with hooks says them, in order, and whether they run now or wait for you to confirm them in oyez; a column without says `no hooks run for review`. It never waits for them. See [Hooks](/docs/automation/hooks).
@@ -72,10 +76,38 @@ What it sets off. Moving a task to a column with hooks says them, in order, and 
 
 These act in the running app, on the pane's task, so they need `TASK_ID` and the app's `OYEZ_SOCKET`, as every pane and every hook has:
 
-- `oyez send <text>` types a message into the task's agent and sends it, as ⌘L does: to the agent that last said something in its space. oyez only types, so any agent takes it, a slash command too (`oyez send /quality-check`). It fails, so a hook goes coral, when the app is not running, the space is not open, or no agent is in it.
+- `oyez send <text>` types a message into the task's agent and sends it, as ⌘L does: to the agent that last said something in its space. oyez only types, so any agent takes it, a slash command too (`oyez send /quality-check`). It says where it went (below).
+- `oyez welcome` shows the banner, asks your GitHub or GitLab username, connects the agents you tick, and starts one on this task, its prompt shown first. The first task's shell runs it; run it again to change your username or connect an agent.
 - `oyez open <file> [--line <n>]` shows a file in a tab beside the pane, the keyboard left where it was.
 - `oyez setup` sets the task's copies of its repos up again, as `repos.yml` says.
 - `oyez link <file>` links a file of your checkout into this copy, and into every task's from now on (`oyez link .env`).
 - `oyez status working | waiting | done` reports an agent's state, from its hooks. See [Connecting agents](/docs/agents/connecting).
 
 `oyez mcp` serves the MCP server on stdin and stdout, for an agent's MCP config to run.
+
+## What does `oyez send` say?
+
+One line, naming the agent by its tab's name, the task and the pane:
+
+```text
+$ oyez send /quality-check
+sent to Claude Code in fix-auth · pane 3
+```
+
+With `--json`:
+
+```text
+$ oyez --json send /quality-check
+{"sent":true,"agent":"Claude Code","task":"fix-auth","pane":3}
+```
+
+The task is `TASK_ID`, so in a pane or a hook it is that task's agent. To send to another task's agent, name it: `TASK_ID=<id> oyez send ...`. In a column's hook, the line goes to the hook's output, and the hook passes as before.
+
+It fails, so a hook goes coral, and says what to do next:
+
+| When                         | It says                                                                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| the task's space is not open | ``the space of `fix-auth` is not open in oyez, so no agent is there: open it with ⌘P (or open_space), start an agent in it, then send it again`` |
+| no agent is in it            | ``no agent works in the space of `fix-auth`: start one in a pane, then ask again``                                                               |
+| outside a task               | `oyez send types into a task's agent: run it in a task's pane or hook in oyez, or name the task, TASK_ID=<id> oyez send ...`                     |
+| the app is not running       | `oyez is not running: open it, then run this again.`                                                                                             |
