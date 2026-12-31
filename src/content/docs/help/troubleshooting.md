@@ -69,6 +69,10 @@ oyez's shell integration is for zsh and bash. Another shell works as a terminal,
 
 oyez posts banners only for what waits on you, only from the vault shown, and none while you look at the task. Check that macOS lets oyez notify, in System Settings › Notifications.
 
+## macOS asks whether oyez can access your Desktop, Photos or Music
+
+A program in a pane asked, not oyez: macOS asks about the app it runs in. Refuse what your work does not need; the agent carries on. See [the FAQ](/docs/help/faq#why-does-macos-ask-whether-oyez-can-access-my-desktop-photos-or-music).
+
 ## The status bar says `oyez hit a bug last time`
 
 oyez panicked, and left a report: **show report** opens it in Finder. It stays on your Mac; nothing is sent. Attach it when you report the bug.
