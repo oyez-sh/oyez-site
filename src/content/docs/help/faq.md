@@ -30,6 +30,14 @@ No. No model, no tokens, no bill from us. It works with the agents you already p
 
 In plain files on your disk: each task a markdown file in your vault, versioned with git and synced through your own git remote. No account, no tracking. The one thing oyez sends is its version number, once a day, with the update check. Even a crash report stays on your Mac.
 
+## Why does macOS ask whether oyez can access my Desktop, Photos or Music?
+
+Because a program in one of its panes asked, and macOS asks about the app a program runs in. When an agent or a command looks in your Music folder or your Photos library (a `find ~`, a search of your home folder), macOS asks about oyez, as it asks about Terminal or Ghostty. oyez itself reads none of these: its own files are your vault and your tasks' folders. The prompt for a folder or a library says so under its question: `A program in an oyez pane wants to read your Desktop.`
+
+The first search of your home folder can bring several at once: Desktop, Documents, Downloads, Photos, Apple Music, data from other apps. Refuse any that does not make sense for what you asked. Nothing in oyez needs one; refusing only stops that program reading there, and the agent carries on. Allow only what the work needs, an agent asked to edit a file on your Desktop for one. `oyez was prevented from modifying apps on your Mac` is the same story: a program in a pane tried to change another app, and macOS stopped it.
+
+macOS asks once and remembers each answer; System Settings › Privacy & Security changes it later. Full Disk Access for oyez, as people give their terminal, is your call, and never needed.
+
 ## Can I edit tasks outside oyez?
 
 Yes. A task is a markdown file: edit it in vim, in an editor, with a script, on GitHub. oyez follows the file, commits the change, and moves the card if its `status:` changed. Everything works as well from the `oyez` command.
