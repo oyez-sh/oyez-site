@@ -3,9 +3,12 @@
 // mantra (cut for a shorter page, then back: David, 28 December 2026), its title in display
 // capitals and the product under it. The done timeline (`oyez-done-timeline`), a week
 // of work a day at a time, each task's quiet dot on the day's rail. Nothing in it moves or glows:
-// the title is loud, the work is finished, and the drawing stays quiet (positioning.md §9).
+// the title is loud, the work is finished, and the drawing stays quiet (positioning.md §9). The
+// brand's flag waves over it, outside the drawing, for the work shipped.
 import Section from "../components/Section.astro";
 import Dot from "../components/Dot.astro";
+import flag from "../assets/brand/flag/oyez-flag-bone.svg?url&no-inline";
+import still from "../assets/brand/flag/oyez-flag-bone-still.svg?url&no-inline";
 
 interface Done {
   at: string;
@@ -124,10 +127,25 @@ const days: { day: string; date?: string; tasks: Done[] }[] = [
         </>
       ))}
     </div>
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset={still} />
+      <img class="flag" src={flag} alt="" width="106" height="80" loading="lazy" />
+    </picture>
   </div>
 </Section>
 
 <style>
+  /* The flag under the timeline, centred, waving (David, 31 December 2026): the brand's own, its
+     motion the SVG's (a 1.6 s loop, no script), the hero's app icon's size; the still for those
+     who turned motion off. Bone on night (src/assets/brand/README.md). Both are files, never
+     inlined: the CSP is self only, no data: URLs. */
+  .flag {
+    display: block;
+    width: auto;
+    height: 80px;
+    margin: clamp(40px, 5vw, 64px) auto 0;
+  }
+
   .timeline {
     overflow: hidden;
     margin-top: clamp(40px, 5vw, 64px);

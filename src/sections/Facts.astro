@@ -144,7 +144,8 @@ const cheek = "We don't want your email either.";
     color: var(--bone);
   }
 
-  /* The two facts kept whole: side by side under a bone rule, a bone rule between them. */
+  /* The two facts kept whole: side by side under a bone rule, no rule between them (David, 31
+     December 2026). */
   .facts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -159,7 +160,6 @@ const cheek = "We don't want your email either.";
   .q:nth-child(even) {
     padding-right: 0;
     padding-left: clamp(20px, 3vw, 48px);
-    border-left: var(--rule) solid var(--bone);
   }
 
   .t {
@@ -205,7 +205,6 @@ const cheek = "We don't want your email either.";
     .q,
     .q:nth-child(even) {
       padding: 32px 0 40px;
-      border-left: 0;
     }
 
     .q + .q {

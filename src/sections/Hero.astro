@@ -8,6 +8,7 @@
 import Top from "../components/Top.astro";
 import Install from "../components/Install.astro";
 import Loop from "../components/Loop.astro";
+import Icon from "../assets/brand/app-icon/oyez-app-icon-64.svg";
 import { fine } from "../site";
 ---
 
@@ -25,11 +26,14 @@ import { fine } from "../site";
         <b>an agent dot on every task tells you which one is waiting on you.</b>
       </p>
       <div class="get">
-        <Install />
-        <p class="fine">
-          macOS · <span data-pending={fine.pending}>{fine.price}</span>
-        </p>
-        <p class="fine agents">{fine.agents}</p>
+        <div class="lines">
+          <Install />
+          <p class="fine">
+            macOS · <span data-pending={fine.pending}>{fine.price}</span>
+          </p>
+          <p class="fine agents">{fine.agents}</p>
+        </div>
+        <Icon class="icon" aria-hidden="true" />
       </div>
     </div>
     <div class="stage">
@@ -82,7 +86,25 @@ import { fine } from "../site";
     font-weight: var(--weight-regular);
   }
 
+  /* What you get: the install command and its lines, then at their right the app icon at Dock size
+     (David, 31 December 2026), the drawing made for 64 px, bone as on a Mac before launch. */
   .get {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* The body sits inside Apple's grid, 100 of its 1024 clear on each side: the gap is drawn from
+     the body, and the body lines up with the page's edge. */
+  .icon {
+    --size: 80px;
+    flex: none;
+    width: var(--size);
+    height: var(--size);
+    margin: calc(var(--size) * -100 / 1024);
+  }
+
+  .lines {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -102,9 +124,24 @@ import { fine } from "../site";
     text-transform: none;
   }
 
+  /* Under the words, on a tablet or a phone: still at the right, the text set right (David, 31
+     December 2026). */
   @media (max-width: 960px) {
     .get {
-      align-items: flex-start;
+      margin-left: auto;
+    }
+
+    .lines {
+      text-align: right;
+    }
+  }
+
+  /* On a phone the command fills the width: the icon goes over it, its body on the page's edge. */
+  @media (max-width: 640px) {
+    .get {
+      flex-direction: column-reverse;
+      align-items: flex-end;
+      gap: 16px;
     }
   }
 

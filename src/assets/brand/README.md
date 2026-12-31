@@ -21,8 +21,18 @@ is in `../fonts/`.
 - `oyez-app-icon-64.svg`, `-32`, `-16`, and their `-dark-`: each drawn on its own pixel grid, the
   32 and 16 the flag alone, its letters gone. Use the one drawn for the size shown; never scale the
   1024 down to 16.
-- Used by `favicon-is-the-flag` (the 16 is the favicon: it is copied to `public/favicon.svg`,
-  which needs a fixed address) and `hero-shows-the-icon-in-a-dock` (the 1024, at Dock size).
+- Used by `favicon-is-the-flag` and `hero-shows-the-icon-in-a-dock` (the 64, at 80 px, at the
+  right of the hero's install command).
+- **The favicon** is the flag alone, without its body: in a tab, the whole icon's flag was too
+  small to read as one (David, 31 December 2026). `public/favicon.svg` is the 32's three flag
+  paths, the body dropped, its viewBox cropped to `3.2 3.6 26 26`, their colours in a `<style>`:
+  night, and the `-dark-` twin's bone under `prefers-color-scheme: dark`, each part haloed in the
+  other colour, as the fold already was, so it reads on any tab (Safari tints its tab bar night).
+  `public/favicon.ico` is that SVG rendered at 16 and 32 (`rsvg-convert`), light, for browsers
+  that take no SVG.
+  `public/apple-touch-icon.png` is the 1024's body (its viewBox cropped to `100 100 824 824`) on
+  bone, full bleed, at 180 px: iOS rounds it itself. Make them again from here when the icon
+  changes.
 
 ## flag/
 
@@ -36,7 +46,8 @@ is in `../fonts/`.
 
 - Bone (`oyez-flag-bone`) on the page's night ground. Its colour is the SVG's `color`; never lime
   or a meaning colour.
-- Used by `site-waving-flag`.
+- Used by `hero-shows-the-icon-in-a-dock` (under What you shipped's timeline, at 80 px) and
+  `site-waving-flag`.
 
 ## Rules
 
