@@ -11,7 +11,7 @@ If you are an agent: this page is written for you. Every page of these docs is a
 
 A native Mac app where a developer runs coding agents (Claude Code, Codex, pi, any CLI agent) in terminal panes, one task at a time per space. Each task is a markdown file on a kanban board, in a folder of plain files versioned with git (a vault). Each task's code is a git worktree of each repo it names, on the branch `task/<id>`. A dot on every surface says whether each agent is working (lime) or waiting on the person (blue).
 
-oyez never starts, prompts or chooses an agent: the person does. It has no model of its own and no account, and the one thing it sends is its version, once a day, with the update check.
+oyez never starts, prompts or chooses an agent of its own accord: the person does (the first task's welcome starts the agent they pick, its prompt shown first; `create_and_start_task` starts one like you, when they ask). Setting oyez up for them is a task of its own: [Set up with an agent](/docs/set-up). It has no model of its own and no account, and the one thing it sends is its version, once a day, with the update check.
 
 ## Where am I?
 

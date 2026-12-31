@@ -38,10 +38,12 @@ ln -s /Applications/oyez.app/Contents/MacOS/oyez /opt/homebrew/bin/oyez
 
 oyez asks where your **vault** lives: the folder of boards your tasks go in, versioned with git.
 
-- **Start fresh**: choose a folder (`~/oyez` unless you choose another) and Create. oyez makes `boards/` with a first board, `tasks`, and runs `git init`. It only does this in a folder that is missing or empty, so it never takes over a code repo.
+- **Start fresh**: choose a folder (`~/oyez` unless you choose another). oyez makes `boards/` with a first board, `tasks`, and runs `git init`. It only does this in a folder that is missing or empty, so it never takes over a code repo.
+  - **Set up with an agent** (⌘↵): the vault's first task is fitting oyez to how you work, and your agent does it. See [Set up with an agent](/docs/set-up).
+  - **Create empty**: the vault alone, and your board.
 - **Or join a team**: paste the git remote of an existing vault, and Clone.
 
-Then the window shows your board. Next: [Your first task](/docs/first-task).
+Next: [Set up with an agent](/docs/set-up), or [Your first task](/docs/first-task).
 
 ## Does oyez send anything anywhere?
 

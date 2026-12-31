@@ -2,14 +2,14 @@
 title: Your first task
 description: "Connect an agent, write a task, open its space, start the agent in a pane, and move the task on when you decide it is done. About five minutes."
 section: start
-order: 3
+order: 4
 ---
 
 This walks one task from a title to done: what you do, and what oyez and the agent do along the way.
 
 ## 1. Connect your agent
 
-Open Settings (⌘,), then Agents. oyez lists the agents it finds on your `PATH` (Claude Code, Codex, pi), one row per profile. Click Connect on yours.
+Set up with an agent connected yours already ([Set up with an agent](/docs/set-up)). Otherwise, open Settings (⌘,), then Agents. oyez lists the agents it finds on your `PATH` (Claude Code, Codex, pi), one row per profile. Click Connect on yours.
 
 Connecting adds oyez's hooks to the agent's config, so its dot follows it, and oyez's MCP server, so it can read and move its tasks. The file is backed up first, and Disconnect takes it all out again. Until an agent is connected, the status bar says `no agents connected · connect`. More: [Connecting agents](/docs/agents/connecting).
 
@@ -39,7 +39,7 @@ Type it in the pane, as you always do:
 claude
 ```
 
-oyez never starts or prompts an agent: you choose which, with which model and which words. To hand it the task file, give it the path, which every pane can ask for:
+oyez never starts or prompts an agent of its own accord: you choose which, with which model and which words. To hand it the task file, give it the path, which every pane can ask for:
 
 ```sh
 claude "$(oyez task path)"
