@@ -16,7 +16,7 @@ Claude Code, Codex and pi connect in one click from Settings › Agents. Any oth
 
 ## Does oyez start or prompt my agents?
 
-No. You type `claude`, `codex` or `pi` in a pane, with the model and the words you choose. oyez never starts an agent, never chooses one, and never types into one of its own accord. The one thing it tells an agent unasked is what happened to its own task since its last turn.
+No. You type `claude`, `codex` or `pi` in a pane, with the model and the words you choose. oyez never chooses an agent, and never starts or types into one of its own accord. It starts one only at your choice: the agent you pick in your first task's welcome, its prompt shown first, or one your agent starts in a task it creates when you ask, a tool call you approve each time. The one thing it tells an agent unasked is what happened to its own task since its last turn.
 
 ## Does oyez run agents in the cloud?
 
@@ -56,7 +56,7 @@ Yes, with the MCP tools `create_task` and `update_task`, or the `oyez` command. 
 
 ## What happens to my agents when I quit oyez?
 
-They stop, with their panes: there is no background process. When you open a task again, each agent comes back by its own resume command, waiting on you, and each shell comes back with what it showed.
+While one works, ⌘Q asks first: **Stop agents and quit**, or **Keep them working**, which closes the window and keeps oyez in the menu bar with its agents. Quitting stops them, with their panes. When you open a task again, each agent comes back by its own resume command, waiting on you, and each shell comes back with what it showed; Settings › Agents › Bring agents back at launch brings them all back as oyez opens.
 
 ## Does oyez run on Linux or Windows?
 

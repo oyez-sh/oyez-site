@@ -36,7 +36,7 @@ Your column's hooks, as they last ran, one line each, at the top of the diff and
   git push · not run
 ```
 
-They run when the task lands in the column, whoever moved it. A failing one takes the task back where it came from, in coral, its output in a tab beside the agent: ⌘L there sends what failed to the agent, ⌘↵ retries. See [Hooks](/docs/automation/hooks).
+They run when the task lands in the column, whoever moved it. They run in a pane of the task, beside the agent, where you watch each step. A failing one takes the task back where it came from, in coral, and that pane shows what failed: ⌘L there sends it to the agent, ⌘↵ retries. See [Hooks](/docs/automation/hooks).
 
 ## Can a column arrange the space for review?
 

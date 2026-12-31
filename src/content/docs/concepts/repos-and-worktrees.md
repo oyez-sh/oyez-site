@@ -53,6 +53,7 @@ Then it names, at most five, the small files your checkout has that git ignores 
 - `oyez link .env` adds `ln -sf "$MAIN_CHECKOUT/.env" .env` to `repos.yml`, trusted, and links it now.
 - `oyez setup` runs it all again.
 - **Edit repos.yml** in ⇧⌘P opens the file in oyez's own editor.
+- `oyez check` says what of it oyez cannot use as written (a key that names no repo, commands not under `setup:`), with its line.
 
 Setup commands run in the copy as hooks run (zsh with your login shell's environment, stopping at their first failed line), with `MAIN_CHECKOUT` (this Mac's clone) and `REPO` (the repo's name). oyez never links or copies a file you have not named.
 

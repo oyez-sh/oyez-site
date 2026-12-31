@@ -5,7 +5,7 @@ section: concepts
 order: 5
 ---
 
-A space is a task at work: real terminals, in the task's own folder, where agents run and you can step in. Close the app, come back, and the layout, the folders, each agent's session and what each shell showed come back with it.
+A space is a task at work: real terminals, in the task's own folder, where agents run and you can step in. Its title bar says the task and its column (`web / Fix auth · review`), following every move. Close the app, come back, and the layout, the folders, each agent's session and what each shell showed come back with it.
 
 ## How are panes and tabs laid out?
 
@@ -15,10 +15,18 @@ Each pane holds tabs, side by side in a strip along its top. ⌘T opens a shell 
 
 - ⌥⌘ and an arrow move the focus: left and right through a pane's tabs, then on to the pane beside.
 - ⌃⇧H, J, K, L move the nearest divider; ⌃⇧⌘= evens out the splits.
-- ⌘R renames a tab. An agent names the panes it opens (`dev server`), so you both say what a pane is for.
+- ⌘R names what a tab is for, beside its handle. An agent names the panes it opens (`dev server`), so you both say what a pane is for.
 - Drag a tab along its strip, onto another pane, or to a side for a pane of its own.
 
 Every tab carries its own dot: an agent in a tab you are not looking at still shows lime or blue on it. See [Keyboard shortcuts](/docs/reference/shortcuts) for the rest.
+
+## What is a pane's handle?
+
+Its name, to say and to type: four made-up letters (`tamo`, `rizu`, `fabu`), never a word, each two letters apart from the others in the space, so a typo never lands on another pane. Its tab shows it first, then in grey what the pane is for: the name you gave it, else what runs in it (`tamo claude`, `rizu nodemon`). It stays with its pane across relaunches.
+
+- Tell your agent "check `rizu`", and it reads that pane by its handle.
+- ⌘L copies the focused pane's address, its task's id then its handle (`fix-auth/tamo`), or a file's path.
+- ⌘-click a handle a terminal shows to go to its pane.
 
 ## How do I start an agent?
 
@@ -32,11 +40,15 @@ A command an agent runs with the MCP tool `run` gets a pane of its own beside th
 
 ## What can I ⌘-click?
 
-Hold ⌘ over a terminal, a file or a markdown preview, and what a click would open is underlined in blue: a URL, a path that exists, a task's id.
+In a terminal, URLs and your tasks (`web/fix-auth`, `task/fix-auth`, an id like `fix-auth`) are blue already. Hold ⌘ over a terminal, a file or a markdown preview, and what a click would open is underlined in blue: a URL, a path that exists, a task's id, a pane's handle. The status bar says where a click goes before you click (an `http` link to another machine shows an open lock).
 
 - A URL opens in your browser, a folder in Finder.
 - A file opens in a tab beside the pane, at the line when it says one (`src/main.rs:42:5`). An image shows; markdown and YAML are in colour.
 - A task's id (`fix-auth`, `web/fix-auth`, `task/fix-auth`) takes you to its space. ⌘[ brings you back.
+
+## Can I drop files on a pane?
+
+Yes: drop files from Finder on a terminal pane and their paths are typed at its prompt, quoted as ⌘V types them. A screenshot dropped on an agent's pane gives it the path. The pane under the pointer takes them, and the keyboard.
 
 ## How does the task file pane work?
 
@@ -47,14 +59,18 @@ Hold ⌘ over a terminal, a file or a markdown preview, and what a click would o
 - The window reopens where you were: the board, or the space.
 - A space's layout, each pane's folder and each tab's name.
 - What each shell showed, its last 10,000 lines, under a quiet `restored · 3h ago`. Only shown: nothing runs again. Kept on this Mac only, never in the vault.
-- Each agent, by its own resume command (`claude --resume <session>`), when its space opens, never all at launch. It comes back waiting on you, blue: its interrupted turn does not go on.
+- Each agent, by its own resume command (`claude --resume <session>`), when its space opens, or all at launch with Settings › Agents › Bring agents back at launch. It comes back waiting on you, blue: its interrupted turn does not go on.
 
-Quitting oyez ends every pane's programs, agents included: there is no background process. A pane closing hangs up what runs in it, as closing a Terminal window does.
+## What happens when I quit?
+
+With nothing working, oyez quits at once. While an agent works or a hook runs, ⌘Q asks first and names them: **Stop agents and quit**, or **Keep them working** (⌘Q again), which closes the window and keeps oyez in the menu bar, its agents working, their banners still posted. So does the window's close button. The menu bar's item counts what works and waits, and its menu goes to any of them; open oyez again and the window comes back as it was.
+
+Quitting, logging out or restarting the Mac ends every pane's programs, agents included. A pane closing hangs up what runs in it, as closing a Terminal window does.
 
 ## What does every pane know?
 
-Its task, through its environment: `TASK_ID`, `TASK_FILE`, `TASK_DIR`, `TASK_BRANCH`, `BOARD`, and `OYEZ_PANE`, `OYEZ_SOCKET`, `OYEZ_VAULT` for the `oyez` command. See [Environment](/docs/agents/environment).
+Its task, through its environment: `TASK_ID`, `TASK_FILE`, `TASK_DIR`, `TASK_BRANCH`, `BOARD`, and `OYEZ_PANE`, `OYEZ_SECRET`, `OYEZ_SOCKET`, `OYEZ_VAULT` for the `oyez` command. See [Environment](/docs/agents/environment).
 
 ## How do I find something a pane printed?
 
-⌘F in a pane finds a phrase in its screen and its history, ⌘G the next. ⇧⌘F searches the whole vault: task titles, task files, and what every task's terminals showed, closed spaces included.
+⌘F in a pane finds a phrase in its screen and its history, ⌘G the next. ⇧⌘F searches the whole vault: task titles, task files, and what every task's terminals showed, closed spaces included, even lines an agent has since drawn over, each said with when it showed (`2h ago`). Those lines are kept on this Mac only; ⌘K in a pane forgets them with its history.

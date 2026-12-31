@@ -36,11 +36,15 @@ Nothing while all is well. Then:
 | offline                         | `3 changes not pushed · offline`. Work goes on; commits wait.   |
 | someone else's changes arrived  | `pulled 2 changes · 1 task assigned to you`                     |
 | you both changed the same lines | `drag-cards.md: you and Sam changed the same lines; yours kept` |
-| anything else                   | `sync failed:` and git's first line, in coral                   |
+| anything else                   | a notice: why, and what to do, with **Copy output**             |
 
 ## What happens on a clash?
 
 Yours is kept. The merge is done again keeping your side of the lines you both changed, and taking everything else. A task one side deleted as the other changed it is kept, changed. Their version stays in the vault's history (`git log --full-history`). Syncing never stops on a clash.
+
+## Is anything never synced?
+
+`.oyez/`, each Mac's own state (the hooks you trusted, each space's saved layout). It carries its own `.gitignore`, and oyez never takes it from git: a remote whose tree holds it is not merged, a vault that holds it is not pushed, and a notice says how to remove it (`git rm -rf .oyez`, then commit and push).
 
 ## What about my code?
 

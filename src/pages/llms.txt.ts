@@ -11,7 +11,7 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     "> oyez is a native Mac workspace for running coding agents (Claude Code, Codex, pi and any CLI agent). Every task is a markdown file on a board, opens in its own space of terminal panes on its own git branch, and one dot says whether its agent is working or waiting on you.",
     "",
-    "oyez runs agents where you can see them: you start them in its terminal panes, it never starts or prompts one. Boards are folders, tasks are markdown files, all of it plain files in a git repository you own (a vault). Agents read and change tasks, and run commands in panes you can watch, through oyez's MCP server (`oyez mcp`) and its command line (`oyez`). It has no AI of its own, no account and no tracking: the one thing it sends is its version, once a day, with the update check.",
+    "oyez runs agents where you can see them: you start them in its terminal panes, it never starts or prompts one of its own accord. Boards are folders, tasks are markdown files, all of it plain files in a git repository you own (a vault). Agents read and change tasks, and run commands in panes you can watch, through oyez's MCP server (`oyez mcp`) and its command line (`oyez`). It has no AI of its own, no account and no tracking: the one thing it sends is its version, once a day, with the update check.",
     "",
     ...grouped(docs).flatMap((section) => [
       `## ${section.title}`,

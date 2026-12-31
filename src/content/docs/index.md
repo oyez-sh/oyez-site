@@ -24,7 +24,7 @@ One 6 px dot, the same on the sidebar, the board, a tab and the status bar, says
 ## What does it not do?
 
 - It doesn't run agents in the cloud. They run on your Mac, where you can see them.
-- It doesn't start or prompt your agents. You do.
+- It doesn't start or prompt your agents of its own accord. You do.
 - It has no AI of its own. No model, no tokens, no bill from us.
 - It doesn't impose a process. Your columns, your hooks, your template.
 - It doesn't need an account, and the one thing it sends is its version, once a day, with the update check. Your work leaves your Mac only through your own git remote.

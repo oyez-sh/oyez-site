@@ -38,11 +38,17 @@ ln -s /Applications/oyez.app/Contents/MacOS/oyez /opt/homebrew/bin/oyez
 
 oyez asks where your **vault** lives: the folder of boards your tasks go in, versioned with git.
 
-- **Start fresh**: choose a folder (`~/oyez` unless you choose another) and Create. oyez makes `boards/` with a first board, `tasks`, and runs `git init`. It only does this in a folder that is missing or empty, so it never takes over a code repo.
+- **Start fresh**: choose a folder (`~/oyez` unless you choose another), then **Set up with an agent** (⌘↵) or **Create empty**. oyez makes `boards/` with a first board, `tasks`, and runs `git init`. It only does this in a folder that is missing or empty, so it never takes over a code repo.
 - **Or join a team**: paste the git remote of an existing vault, and Clone.
 
-Then the window shows your board. Next: [Your first task](/docs/first-task).
+**Set up with an agent** makes your first task, `set-up-oyez`, and opens its space. Its shell runs `oyez welcome`: it asks your GitHub or GitLab username, connects the agents you tick, and starts the one you pick on the task, showing its prompt first. The agent reads the task's brief, asks how you work one question at a time, writes your boards' `board.yml`, `repos.yml` and `template.md`, and moves the task to review with a line per file it wrote. Press Esc at the welcome to start an agent yourself.
+
+**Create empty** shows your board. Next: [Your first task](/docs/first-task).
 
 ## Does oyez send anything anywhere?
 
-One thing: the version you run, once a day, when oyez checks for updates. No account, no tracking. The check carries no ID, so two checks can't be tied to one Mac, and we keep only its time and the version number, never your IP address. It tells us how many copies are in use each day and on which versions, so we know when an old version is gone and what a change can drop. Turn it off in Settings › General: **Check for updates automatically**. Your work leaves your Mac only through your own git remote. If oyez crashes, the report stays in its folder on your Mac, and the next launch tells you where.
+One thing: the version you run, once a day, when oyez checks for updates. No account, no tracking. The check carries no ID, so two checks can't be tied to one Mac, and we keep only its time and the version number, never your IP address. It tells us how many copies are in use each day and on which versions, so we know when an old version is gone and what a change can drop. Turn it off in Settings › General: **Check for updates automatically**. Your work leaves your Mac only through your own git remote. If oyez crashes, the report stays in its folder on your Mac. The next launch offers **Show report** and **Report it**, which opens a GitHub issue with the report in it, your home folder written `~`, sent only if you submit it there.
+
+## How do I update oyez?
+
+When a newer oyez is out, the status bar says `oyez 0.4 is out · update`; hover it for what each release since yours brings. Click **update**: with Homebrew on your Mac it runs `brew upgrade --cask oyez` (a copy you downloaded moves to Homebrew the first time); without it, oyez downloads the release, checks its checksum, Apple's signature and Gatekeeper, and puts it in place. Then `oyez 0.4 installed · restart` opens the new version, asking first while an agent works. Settings › General says how your copy updates, and has **check now**.

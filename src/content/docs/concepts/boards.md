@@ -29,7 +29,7 @@ layouts:
 - `hooks.on_status`: what runs when a task lands in a column. See [Hooks](/docs/automation/hooks).
 - `layouts`: how a task's space is arranged when it lands in a column: `review` (the task file over the agent at the left, the diff at the right), `agent-task` (the agent at the left, the task file at the right) or `none`. None unless it says.
 
-A key oyez does not know is ignored, so a newer file still loads. A file that cannot be read falls back to the default columns, and the status bar says why. A column's menu has **Edit board.yml…**, which opens it in oyez's own editor; the board follows it as you save.
+A key oyez does not know is ignored, so a newer file still loads. A file that cannot be read falls back to the default columns, and a notice says why; `oyez check` names the file and line of each mistake. A column's menu has **Edit board.yml…**, which opens it in oyez's own editor; the board follows it as you save.
 
 ## What if a task's status names no column?
 
@@ -65,8 +65,13 @@ Drag its card onto the board in the sidebar. Its file moves, keeping its column 
 ## How do I make, rename or delete a board?
 
 - **New board** (⇧⌘B, or the title bar's `+`): its name (lowercase letters, digits and hyphens: its folder) and its columns, in order. `oyez board new <name> --columns a,b,c` does the same.
+- Drag a board in the sidebar to reorder it; its ⌘ key follows its place. The order is this Mac's, never in git.
 - Click the board's name in the title bar to rename it. Its folder, its tasks' copies and the hooks you trusted on it follow.
 - Right-click the board for **Delete board…**: its folder goes to the Trash, and its tasks' spaces, folders and branches with it. It asks first when the board has tasks.
+
+## What if the columns don't fit?
+
+The board scrolls sideways: two fingers on a trackpad, ⇧ and the wheel with a mouse, ← and → into a column out of view, or hold a card at the board's edge while you drag it.
 
 ## What is the done timeline?
 

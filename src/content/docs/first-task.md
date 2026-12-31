@@ -9,9 +9,9 @@ This walks one task from a title to done: what you do, and what oyez and the age
 
 ## 1. Connect your agent
 
-Open Settings (⌘,), then Agents. oyez lists the agents it finds on your `PATH` (Claude Code, Codex, pi), one row per profile. Click Connect on yours.
+If you started with **Set up with an agent**, the welcome has done it. Otherwise, open Settings (⌘,), then Agents. oyez lists the agents it finds on your `PATH` (Claude Code, Codex, pi), each profile under its agent. Turn yours on.
 
-Connecting adds oyez's hooks to the agent's config, so its dot follows it, and oyez's MCP server, so it can read and move its tasks. The file is backed up first, and Disconnect takes it all out again. Until an agent is connected, the status bar says `no agents connected · connect`. More: [Connecting agents](/docs/agents/connecting).
+Connecting adds oyez's hooks to the agent's config, so its dot follows it, and oyez's MCP server, so it can read and move its tasks. The file is backed up first, and turning it off puts it back as it was. Until an agent is connected, the status bar says `no agents connected · connect`. More: [Connecting agents](/docs/agents/connecting).
 
 ## 2. Write a task
 
@@ -39,7 +39,7 @@ Type it in the pane, as you always do:
 claude
 ```
 
-oyez never starts or prompts an agent: you choose which, with which model and which words. To hand it the task file, give it the path, which every pane can ask for:
+oyez never starts or prompts an agent of its own accord: you choose which, with which model and which words. To hand it the task file, give it the path, which every pane can ask for:
 
 ```sh
 claude "$(oyez task path)"
@@ -65,6 +65,6 @@ See [Reviewing the work](/docs/concepts/review).
 
 ## 7. Move it on
 
-Drag the card to done, or select it and press ⌥→. The card moves at once. If the column has hooks (run the tests, push, open the pull request), they run after it, one line each, the dot breathing violet. The first time, each hook asks before it runs. One that fails takes the task back where it came from, in coral, its output beside the agent.
+Drag the card to done, or select it and press ⌥→. The card moves at once. If the column has hooks (run the tests, push, open the pull request), they run after it, in a pane of the task where you watch each step, the dot breathing violet. The first time, each hook asks before it runs. One that fails takes the task back where it came from, in coral, and a notice at the window's bottom right says why, with **Try again** and **Move anyway**.
 
 What runs is yours to say, in the board's `board.yml`: [Hooks](/docs/automation/hooks).

@@ -23,7 +23,7 @@ Lime only where an agent is working, blue only where you can act, coral only for
 
 ## Where do I see them?
 
-- **A task's card**: its agents' dot, else violet while its hooks run, else coral while a check failed in its column, else quiet. Its meta line says what is going on: `thinking`, `needs permission`, `testing 16s`, `2 agents, 1 needs you`.
+- **A task's card**: its agents' dots, one per agent, waiting on you first, up to three; else violet while its hooks run, else coral while a check failed in its column, else quiet. Its meta line says only what the dot can't: how long an agent has been at it (`release-notes · 3m`), `needs permission`, `testing 16s`, `2 agents, 1 needs you`, or `hook failed` in coral.
 - **The sidebar**: one dot per live agent on each board (`web ●●●`), working first.
 - **A tab**: its own agent's dot, so an agent in a tab you are not looking at still shows.
 - **The status bar**: the vault's agents in one line, `2 agents working · 1 waiting on you`. A click on the blue half goes to the agent waiting longest.
@@ -42,7 +42,7 @@ A dot never moves a card. An agent's turn ending turns its dot blue and nothing 
 
 A macOS banner, only for what waits on you: `Claude Code needs permission`, `pi has a question`, `pi finished`. Its one button opens the pane that waits. A task's banner replaces itself rather than stacking, at most one every 10 seconds, and none while you are looking at that task. Working, done and idle never notify.
 
-The Dock icon's badge counts what waits on you in the vault shown.
+The Dock icon's badge counts what waits on you in the vault shown. With the window closed and agents kept working, oyez leaves the Dock for the menu bar, whose item counts every vault's agents working, waiting on you and hooks running, each a click away in its menu.
 
 ## How does oyez know what an agent is doing?
 

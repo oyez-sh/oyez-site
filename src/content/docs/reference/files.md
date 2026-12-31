@@ -28,6 +28,7 @@ What is shared lives in the vault, versioned with git. What is this Mac's lives 
 | `.oyez/looked/<id>.json`   | The files you marked viewed in its diff.                              |
 | `.oyez/kept/<id>.json`     | What a task's code brought, as a range of commits per repo.           |
 | `.oyez/recent.json`        | The tasks you opened last, for go to.                                 |
+| `.oyez/boards-order.json`  | The sidebar's order of the boards, as you dragged them.               |
 | `.oyez/windows.json`       | Where the window was.                                                 |
 | `.oyez/greeted.json`       | The username your git host greeted you by.                            |
 
@@ -37,18 +38,19 @@ What is shared lives in the vault, versioned with git. What is this Mac's lives 
 
 `~/Library/Application Support/oyez/`:
 
-| Path            | What it is                                                         |
-| --------------- | ------------------------------------------------------------------ |
-| `settings.json` | This Mac's settings: switches, keys, vaults, `username`.           |
-| `hooks.yml`     | Hooks for every board's columns that say none, written by hand.    |
-| `repos.json`    | The clones of your repos this Mac knows.                           |
-| `oyez.sock`     | The running app's socket, which `oyez` and the MCP server talk to. |
-| `backups/`      | An agent's config as it was before oyez connected it.              |
-| `histories/`    | What each shell pane showed, by task, readable only by you.        |
-| `drafts/`       | A file's edits not saved when oyez quit.                           |
-| `avatars/`      | Assignees' GitHub avatars, fetched again after a week.             |
-| `crashes/`      | A report for each of the last 10 panics. Nothing is sent anywhere. |
-| `shell/`        | oyez's shell integration for zsh and bash, which panes load.       |
+| Path             | What it is                                                                                                                  |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `settings.json`  | This Mac's settings: switches, keys, vaults, `username`.                                                                    |
+| `update-checked` | The day oyez last checked for an update on its own.                                                                         |
+| `hooks.yml`      | Hooks for every board's columns that say none, written by hand.                                                             |
+| `repos.json`     | The clones of your repos this Mac knows.                                                                                    |
+| `oyez.sock`      | The running app's socket, which `oyez` and the MCP server talk to.                                                          |
+| `backups/`       | An agent's config as it was before oyez connected it.                                                                       |
+| `histories/`     | By task, readable only by you: what each pane showed, the lines it drew over, and a hooks run that failed or was cut short. |
+| `drafts/`        | A file's edits not saved when oyez quit.                                                                                    |
+| `avatars/`       | Assignees' GitHub avatars, fetched again after a week.                                                                      |
+| `crashes/`       | A report for each of the last 10 panics. Nothing is sent anywhere.                                                          |
+| `shell/`         | oyez's shell integration for zsh and bash, which panes load.                                                                |
 
 ## In your agents' folders
 

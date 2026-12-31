@@ -9,7 +9,9 @@ Connecting does two things: the agent's dot follows it everywhere, and it can ma
 
 ## How do I connect one?
 
-Settings (⌘,) › Agents. oyez looks for `claude`, `codex` and `pi` on your `PATH` and lists each profile it finds on its own row, with its version: `~/.claude` and every `~/.claude-*`, `~/.codex`, `~/.pi/agent` and every `~/.pi/agent-*`. Click **Connect** on a row. **show details** lists exactly what was written.
+Settings (⌘,) › Agents. oyez looks for `claude`, `codex` and `pi` on your `PATH` and lists each agent once, each profile it finds under it with its folder: `~/.claude` and every `~/.claude-*`, `~/.codex`, `~/.pi/agent` and every `~/.pi/agent-*`. Turn a profile's switch on to connect it. **show details** lists exactly what was written.
+
+Your first task's shell asks the same with `oyez welcome`: tick the agents to connect, then pick one to start. Run it again in any task's pane.
 
 When it finds none, the page says so, links each agent's own docs, and looks again with ⌘R and each time the window comes to the front.
 
@@ -27,7 +29,9 @@ For Claude Code, the hooks are: `UserPromptSubmit` (working), `PermissionRequest
 
 ## Can I undo it?
 
-Yes: **Disconnect**. Before writing, oyez backs the file up (in its folder's `backups/`), and disconnecting gives it back byte for byte, unless something changed it since; then only oyez's lines come out. Connecting twice is connecting once. A config behind a symlink stays a link. An `oyez` MCP server that is not oyez's is left alone, and said.
+Yes: turn its switch off. Before writing, oyez backs the file up (in its folder's `backups/`), and disconnecting gives it back byte for byte, unless something changed it since; then only oyez's lines come out. Connecting twice is connecting once. A config behind a symlink stays a link. An `oyez` MCP server that is not oyez's is left alone, and said.
+
+You never reconnect by hand: at launch, oyez brings each connected profile up to date with this oyez (a hook it moved, a tool it added), backed up as before.
 
 ## Does an agent come back after a relaunch?
 

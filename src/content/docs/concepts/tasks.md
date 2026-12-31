@@ -71,13 +71,13 @@ That comment is all an agent is told about how you work. It is yours to change i
 
 Starting a task assigns it to you: a task moved to `ongoing` (or `in-progress`) with no `assignee:` gets yours in the same write, whoever moved it, you or an agent. An assignee already there is kept.
 
-You are a GitHub username, the first oyez finds of:
+You are a GitHub or GitLab username, the first oyez finds of:
 
-1. `"username"` in this Mac's `~/Library/Application Support/oyez/settings.json`, which always wins;
+1. `"username"` in this Mac's `~/Library/Application Support/oyez/settings.json`, which always wins: `oyez welcome` asks it and writes it;
 2. `git config user.name` in the task's repo, when it is a username;
 3. the username your git host greets you by over SSH.
 
-With none of these, the task moves without an assignee, and the status bar says how to set one.
+With none of these, the task moves without an assignee, and a notice says how to set one: `no assignee set: oyez does not know your GitHub or GitLab username; oyez welcome asks it`.
 
 ## How do I delete a task?
 

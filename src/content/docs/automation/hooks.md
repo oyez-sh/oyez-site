@@ -34,9 +34,15 @@ When a task lands in its column, whoever moved it (you, an agent, `oyez`, an edi
 - In zsh, macOS's own, whatever your shell: a board's hooks mean the same on every Mac. With your login shell's environment, so your `PATH`, and the task's (see [Environment](/docs/agents/environment)).
 - Each stops at its first failed line, and fails (below).
 - Each stopped, and failed, after 10 minutes: a hook is a command that finishes. A server belongs in a pane.
-- Only the last 40 lines of its output are kept.
+- Only the last 40 lines of its output are kept as text, for the checks and the agent; its pane shows all of it as it runs.
 
 A task moved to another board runs no column's hooks: filing a task is not moving its work on.
+
+## Where do I watch them run?
+
+In a pane of the task, beside the agent, its tab named for the column (`done hooks`), opened without taking your keyboard. Each hook's heading (`▍ 2 of 3 · check`) and its command, then its output as it comes, in colour, then its end (`▍ ✓ check · 41s`). Its foot says where the task is going and what is left: `moving to done · 2 more: push, install`. A run that passed stays (`in done · all 3 passed · 2m 37s`) until you close it or the task moves again. Opening a task whose hooks run brings their pane to the front.
+
+A hook has no input: one that asks for any fails rather than waits. `PAGER` and `GIT_PAGER` are `cat`.
 
 ## Can a hook be several lines?
 
@@ -55,7 +61,7 @@ done:
 
 ## What if a line fails?
 
-The hook stops there and fails, one line or a block, as GitHub Actions runs `run: |`: the push above never runs if the merge is refused. A pipeline fails when any of its commands does. oyez says the line, in the checks, the status bar and an agent's answer:
+The hook stops there and fails, one line or a block, as GitHub Actions runs `run: |`: the push above never runs if the merge is refused. A pipeline fails when any of its commands does. oyez says the line, in the checks, the hooks' pane, the notice and an agent's answer:
 
 ```text
 land on main failed at line 2: git -C "$main" merge --ff-only -q "$TASK_BRANCH"
@@ -77,17 +83,23 @@ Cancel leaves the task where it moved, the rest not run: `1 of 2 checks ran`. A 
 
 ## What happens when one fails?
 
-The task goes back to the column it came from, in coral there, and the rest do not run:
+The task goes back to the column it came from, its card saying `hook failed` in coral there (hover it for which hook, where and when), and the rest do not run. A notice at the window's bottom right says it:
 
 ```text
-Not moved to done: cargo test failed  back in review · nothing else ran
+Not moved to done: cargo test failed
+back in review · nothing else ran
+Try again ⌘↵   Move anyway
 ```
 
-- Its output opens as a tab beside the agent: `exit 101 · 6.2s`. ⌘L there types what failed, that the task went back, and the output into the agent's pane.
-- **Retry** (⌘↵) moves it again and runs on from the hook that failed: those before it ran, so a push does not run twice.
-- **Move anyway** puts the task where it was moved, the rest not run.
+The hooks' pane becomes the failure's: `▍ × cargo test failed · exit 101 · 53s` in coral, what did not run, and three links at its foot:
 
-Hooks that ran before the failure are not undone: a push that passed stays pushed. If the task was moved again meanwhile, that later move wins and nothing is put back.
+- `send to <agent> ⌘L` types what failed, that the task went back, and the output into the agent's pane.
+- `copy` copies the hook's name, its command and its output as one block.
+- `retry ⌘↵`, as the notice's **Try again**, moves it again and runs on from the hook that failed: those before it ran, so a push does not run twice.
+
+**Move anyway** puts the task where it was moved, the rest not run. Hooks that ran before the failure are not undone: a push that passed stays pushed. If the task was moved again meanwhile, that later move wins and nothing is put back.
+
+A failed run, or one that quitting cut short, comes back with oyez, ready to retry from where it stopped. One that no longer matters, because its work landed anyway, is your agent's to clear when you ask (`clear_checks`).
 
 ## Can I have hooks for every board?
 
