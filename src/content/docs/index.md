@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: "oyez is a native Mac workspace for running coding agents. Every task gets its own space, branch and markdown file, and one dot says which agent is waiting on you."
+description: "oyez is a Mac terminal for running coding agents in parallel. Every task gets its own space, branch and markdown file, and one dot says which agent is waiting on you."
 section: start
 order: 1
 ---

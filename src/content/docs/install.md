@@ -51,4 +51,14 @@ One thing: the version you run, once a day, when oyez checks for updates. No acc
 
 ## How do I update oyez?
 
-When a newer oyez is out, the status bar says `oyez 0.4 is out · update`; hover it for what each release since yours brings. Click **update**: with Homebrew on your Mac it runs `brew upgrade --cask oyez` (a copy you downloaded moves to Homebrew the first time); without it, oyez downloads the release, checks its checksum, Apple's signature and Gatekeeper, and puts it in place. Then `oyez 0.4 installed · restart` opens the new version, asking first while an agent works. Settings › General says how your copy updates, and has **check now**.
+When a newer oyez is out, the status bar says `oyez 0.8 is out · update`, 5 seconds after launch, then within the hour of a release; hover it for what each release since yours brings. The line stays until you run that version or a newer one: no later check, restart or answer takes it away, and it shows offline too, from the last release oyez verified.
+
+Click **update**: with Homebrew on your Mac it runs `brew upgrade --cask oyez` (a copy you downloaded moves to Homebrew the first time); without it, oyez downloads the release, checks its checksum, Apple's signature and Gatekeeper, and puts it in place. Then `oyez 0.8 installed · restart` opens the new version, asking first while an agent works. Settings › General says how your copy updates, and has **check now**.
+
+- An update that fails is a notice beside the line, which stays, so **update** is there to try again.
+- One Homebrew refuses says why, in Homebrew's words: `Homebrew could not update oyez: your Command Line Tools are below the minimum supported version.`
+- What is on disk decides: once the new version is in place, it is `installed · restart`, whatever Homebrew printed after.
+
+## How do I know what changed?
+
+The first launch of a new version says `new in 0.7 ↗` at the status bar's right: a click opens the release's notes on oyez.sh, the pointer on it lists each release since the one you ran before, and `×` lets it go. It lasts that launch. Each release's notes are in these docs, under Releases, and [the roadmap](/roadmap) lists them all.
