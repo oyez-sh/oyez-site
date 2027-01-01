@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The latest release, and how often oyez ships · mockup</title>
 <!--
-  The latest release, and how often oyez ships (oyez-site/latest-release-indicator), second round (David's notes, 1
-  January 2027). In the hero only, under the install command: a ticker, every release going slowly left in a loop,
-  the newest first, so at rest, and for those who turned motion off, it reads `oyez 0.6 is out ↗ · 1 Jan` as before.
-  Two contents to pick from, with the headlines or the versions alone (the switch, bottom left). It is CSS alone: two
-  copies of the list, moved by a transform, the copy hidden from screen readers; it stops under the pointer or the
-  keyboard. Then /roadmap, with the releases counted as their own section under what's coming.
+  The latest release, and how often oyez ships (oyez-site/latest-release-indicator), third round (David's notes, 1
+  January 2027). In the hero: a ticker, a band the window's whole width above the loop, every release going slowly
+  left in it, newest first, its version, day and headline, so at rest, and for those who turned motion off, it reads
+  `oyez 0.6 is out ↗ · 1 Jan`, then what 0.6 brought. It is CSS alone: two copies of the list, moved by a transform,
+  the copy hidden from screen readers; it stops under the pointer or the keyboard. Then /roadmap, with the releases
+  counted as their own section under what's coming, their days drawn as the app's done dots.
   Every figure is the release notes' as of 1 January 2027 (one bullet, one improvement), none typed in the build.
   A static mockup, no script. Fonts from src/assets/fonts: open it from /mockups/ under pnpm dev.
 -->
@@ -26,7 +26,7 @@
   --tracking-display:-0.045em;--tracking-label:.04em;--rule:1.5px;
   --wrap:1520px;--gutter:clamp(20px,2.4vw,40px);--col-gap:24px;--section-top:clamp(96px,12vw,176px);
   --size-display-l:clamp(44px,7.4vw,108px);--size-display-m:clamp(34px,4.6vw,68px);--size-display-s:clamp(22px,2.1vw,32px);
-  --size-lede:16px;--size-label:13px;--size-meta:12px;
+  --size-lede:16px;--quiet:#4a4c55;--hairline:#1d1e24;--ground:#0e0f13;--size-label:13px;--size-meta:12px;
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{color-scheme:dark}
@@ -67,34 +67,35 @@ h1 span{display:block;text-wrap:balance}
 .stage{display:grid;place-items:center;height:clamp(200px,24vw,360px);margin-top:clamp(28px,3.4vw,48px);border:1px solid var(--frame);color:var(--bone-quiet);font-size:12px}
 
 /*
- * The ticker: the width of the lines above it (the install command's), never wider, the releases going left in it.
+ * The ticker: a band the window's whole width, between the words and the loop, a hairline over and under it, the
+ * releases going left in it, newest first. At rest the newest starts where the page's words do, on the wrap's edge.
  * Two copies of the list, side by side; the track moves one copy's width, then starts again where the second copy
  * stood, so the loop has no seam. Its speed is the page's, not the list's: the words are mono, so a copy's width is
  * its characters (--ch, counted as the page is built), and it moves 5 of them a second whatever it holds. A fade at
- * each edge, a mask (no colour of its own), the first word clear of it at rest. Under the pointer or the keyboard it
- * stops, so a release can be clicked; with motion turned off it never starts, and shows the newest, as the one line
- * did. A transform, so nothing around it moves.
+ * each edge, the gutter's width, a mask (no colour of its own). Under the pointer or the keyboard it stops, so a
+ * release can be clicked; with motion turned off it never starts, and shows the newest. A transform, so nothing
+ * around it moves.
  */
-.ticker{contain:inline-size;align-self:stretch;margin-top:10px}
-.tick{overflow:hidden;font:var(--size-meta)/1.5 var(--font);-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
+.ticker{margin:clamp(28px,3.4vw,48px) calc(50% - 50vw) 0;border-block:1px solid var(--frame)}
+.tick{--edge:max(var(--gutter),calc((100vw - var(--wrap)) / 2 + var(--gutter)));overflow:hidden;padding:12px 0;font:var(--size-label)/1.5 var(--font);-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--gutter),#000 calc(100% - var(--gutter)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--gutter),#000 calc(100% - var(--gutter)),transparent)}
 .tick .track{display:flex;width:max-content;animation:tick calc(var(--ch) * 1s / 5) linear infinite}
 .tick:hover .track,.tick:focus-within .track{animation-play-state:paused}
-.tick ul{display:flex;margin:0;padding:0 0 0 20px;list-style:none;white-space:nowrap}
+.tick ul{display:flex;margin:0;padding:0 0 0 var(--edge);list-style:none;white-space:nowrap}
+.tick ul + ul{padding-left:0}
 .tick li{display:flex;align-items:center}
-.tick li::after{width:6px;height:6px;margin:0 2.5ch;border:1px solid var(--bone-quiet);border-radius:50%;content:""}
+.tick li::after{width:6px;height:6px;margin:0 3ch;border-radius:50%;background:var(--quiet);content:""}
 .tick a{display:flex;gap:1ch;color:var(--bone-quiet);text-decoration:none}
 .tick a:hover .v,.tick a:focus-visible .v{text-decoration:underline;text-decoration-color:var(--bone-quiet);text-underline-offset:4px}
 .tick .v{color:var(--bone)}
 .tick .hl{color:var(--bone-body)}
-@keyframes tick{to{transform:translateX(-50%)}}
+/* One copy's width: half the track, less half the first copy's lead-in, so the second copy lands where the first stood. */
+@keyframes tick{to{transform:translateX(calc(-50% + var(--edge) / 2))}}
 @media (prefers-reduced-motion:reduce){.tick .track{animation:none}}
-
-/* The two contents: the headlines by default, the versions alone at #versions. */
-.ticker.versions,#versions:target ~ .row .ticker.headlines{display:none}
-#versions:target ~ .row .ticker.versions{display:block}
-.switch{position:fixed;left:16px;bottom:16px;z-index:100;display:flex;gap:14px;align-items:center;padding:8px 12px;background:#0b0c0f;border:1px dashed #ff4d6d;color:#ff4d6d;font:11px/1 var(--font)}
-.switch a{color:#8b8d98;text-decoration:none}
-body:not(:has(#versions:target)) .switch .to-headlines,body:has(#versions:target) .switch .to-versions{color:#ff4d6d}
+.stage{margin-top:16px}
+/* A band as wide as the window: its draft marked inside it, and nothing past the window's edge (100vw counts the scroll bar). */
+.ticker.draft{outline-offset:-1px}
+.ticker.draft::after{right:var(--gutter)}
+body{overflow-x:clip}
 
 @media (max-width:960px){.get{margin-left:auto}.lines{text-align:right}}
 @media (max-width:640px){.get{flex-direction:column-reverse;align-items:flex-end;gap:16px}}
@@ -126,21 +127,24 @@ body:not(:has(#versions:target)) .switch .to-headlines,body:has(#versions:target
 @media (max-width:960px){.inner{grid-template-columns:1fr}.say{position:static;margin-bottom:40px}}
 @media (max-width:640px){.list li{grid-template-columns:1fr}.done{grid-column:1}}
 
-/* The days, a ring a release: from the first to the day the page was built, a column a day, a ring on each day
-   something shipped, two on a day shipping twice; each its release's notes, its version and day on hover. Rings,
-   not discs: outside, the box and the button are the only filled shapes. */
+/* The days, a dot a release, as the app's done timeline draws its tasks (Shipped.astro): the done dot, 6 px and
+   quiet (Dot.astro), on a hairline rail through their middles, cut round each dot by the ground. From the first
+   release to the day the page was built, a column a day; two on a day side by side, 4 px apart, as a card's dots
+   sit. Each its release's notes, its version and day on hover. */
 .days{max-width:440px;margin-top:clamp(28px,3.4vw,40px)}
-.rail{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:end;height:56px;border-bottom:var(--rule) solid var(--bone)}
-.day{display:flex;flex-direction:column-reverse;align-items:center;gap:4px;padding-bottom:8px}
-.day a{display:block;width:10px;height:10px;border:var(--rule) solid var(--bone);border-radius:50%}
-.day a:hover{outline:var(--rule) solid var(--bone-quiet);outline-offset:3px}
-.ends{display:flex;justify-content:space-between;margin-top:8px;color:var(--bone-quiet);font-size:11px;line-height:1.5}
+.rail{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:center;height:24px}
+.rail::before{position:absolute;top:50%;left:0;right:0;height:1px;background:var(--frame);content:""}
+.day{position:relative;display:flex;justify-content:center;gap:4px}
+.day a{display:block;padding:9px 0;margin:-9px 0}
+.day a::before{display:block;width:6px;height:6px;border-radius:50%;background:var(--quiet);box-shadow:0 0 0 4px var(--ground);content:""}
+.day a:hover::before{background:var(--bone-quiet)}
+.ends{display:flex;justify-content:space-between;margin-top:6px;color:var(--bone-quiet);font-size:11px;line-height:1.5}
 .ends span:last-child{text-align:right}
 .ends b{color:var(--bone);font-weight:400}
 
 /* The releases, newest first, as the app's update card lists them (decisions.md, "What an update brings"): the
    version in grey, its headline, the arrow; here with its day and how many improvements its notes list. */
-.releases{margin:0;padding:0;list-style:none;border-top:var(--rule) solid var(--bone)}
+.releases{margin:0;padding:0;list-style:none;border-top:1px solid var(--frame)}
 .releases li{border-bottom:1px solid var(--frame)}
 .releases a{display:grid;grid-template-columns:6ch 7ch minmax(0,1fr) auto;gap:6px 20px;align-items:baseline;padding:16px 0 18px;color:var(--bone-body);font-size:13px;line-height:1.55;text-decoration:none}
 .releases a:hover .hl{color:var(--bone)}
@@ -164,7 +168,6 @@ body:not(:has(#versions:target)) .switch .to-headlines,body:has(#versions:target
     </div>
   </header>
   <div class="wrap">
-    <i id="versions"></i>
     <h1><span>Your agents work in parallel.</span><span>The juggling is still yours.</span></h1>
     <div class="row">
       <p class="sub">oyez is a Mac terminal for running coding agents in parallel. Every task gets its own copy of each
@@ -174,56 +177,32 @@ body:not(:has(#versions:target)) .switch .to-headlines,body:has(#versions:target
           <span class="brew"><code><span class="p">$</span> brew install --cask oyez-sh/tap/oyez</code></span>
           <p class="fine">macOS · free for individuals</p>
           <p class="fine agents">Claude Code, Codex, pi and any CLI agent</p>
-
-          <div class="ticker headlines draft" data-draft="A · every release, going left: with its headline"><div class="tick" aria-label="Releases, newest first">
-            <div class="track" style="--ch:869">
-              <ul>
-                <li><a href="/docs/releases/0.6.0"><span class="v">oyez 0.6 is out ↗</span><span>· 1 Jan</span><span class="hl">Tag your tasks and find them by #tag, an update stays said until you take it, and after one the status bar says what's new.</span></a></li>
-                <li><a href="/docs/releases/0.5.0"><span class="v">0.5 ↗</span><span>· 31 Dec</span><span class="hl">What needs you comes up as a notice in the window's corner, a card shows a dot per agent, and oyez has a new icon: a flag.</span></a></li>
-                <li><a href="/docs/releases/0.4.0"><span class="v">0.4 ↗</span><span>· 29 Dec</span><span class="hl">oyez is open source, under MIT. A hook stops at the line that failed and says which, and a wide board scrolls sideways.</span></a></li>
-                <li><a href="/docs/releases/0.3.0"><span class="v">0.3 ↗</span><span>· 16 Dec</span><span class="hl">Every pane has a name you can say, search finds what agents drew over, and your board's hooks run where you can watch.</span></a></li>
-                <li><a href="/docs/releases/0.2.0"><span class="v">0.2 ↗</span><span>· 14 Dec</span><span class="hl">Update oyez in one click, nothing to download or drag. And ask an agent to start a task.</span></a></li>
-                <li><a href="/docs/releases/0.1.1"><span class="v">0.1.1 ↗</span><span>· 14 Dec</span><span class="hl">Close the window and your agents keep working. oyez stays in the menu bar, and says which one waits on you.</span></a></li>
-                <li><a href="/docs/releases/0.1.0"><span class="v">0.1 ↗</span><span>· 13 Dec</span><span class="hl">Never leave an agent waiting.</span></a></li>
-              </ul>
-              <ul aria-hidden="true">
-                <li><a href="/docs/releases/0.6.0" tabindex="-1"><span class="v">oyez 0.6 is out ↗</span><span>· 1 Jan</span><span class="hl">Tag your tasks and find them by #tag, an update stays said until you take it, and after one the status bar says what's new.</span></a></li>
-                <li><a href="/docs/releases/0.5.0" tabindex="-1"><span class="v">0.5 ↗</span><span>· 31 Dec</span><span class="hl">What needs you comes up as a notice in the window's corner, a card shows a dot per agent, and oyez has a new icon: a flag.</span></a></li>
-                <li><a href="/docs/releases/0.4.0" tabindex="-1"><span class="v">0.4 ↗</span><span>· 29 Dec</span><span class="hl">oyez is open source, under MIT. A hook stops at the line that failed and says which, and a wide board scrolls sideways.</span></a></li>
-                <li><a href="/docs/releases/0.3.0" tabindex="-1"><span class="v">0.3 ↗</span><span>· 16 Dec</span><span class="hl">Every pane has a name you can say, search finds what agents drew over, and your board's hooks run where you can watch.</span></a></li>
-                <li><a href="/docs/releases/0.2.0" tabindex="-1"><span class="v">0.2 ↗</span><span>· 14 Dec</span><span class="hl">Update oyez in one click, nothing to download or drag. And ask an agent to start a task.</span></a></li>
-                <li><a href="/docs/releases/0.1.1" tabindex="-1"><span class="v">0.1.1 ↗</span><span>· 14 Dec</span><span class="hl">Close the window and your agents keep working. oyez stays in the menu bar, and says which one waits on you.</span></a></li>
-                <li><a href="/docs/releases/0.1.0" tabindex="-1"><span class="v">0.1 ↗</span><span>· 13 Dec</span><span class="hl">Never leave an agent waiting.</span></a></li>
-              </ul>
-            </div>
-          </div></div>
-
-          <div class="ticker versions draft" data-draft="A · every release, going left: the versions and how much each brought"><div class="tick" aria-label="Releases, newest first">
-            <div class="track" style="--ch:272">
-              <ul>
-                <li><a href="/docs/releases/0.6.0"><span class="v">oyez 0.6 is out ↗</span><span>· 1 Jan · 13 improvements</span></a></li>
-                <li><a href="/docs/releases/0.5.0"><span class="v">0.5 ↗</span><span>· 31 Dec · 11 improvements</span></a></li>
-                <li><a href="/docs/releases/0.4.0"><span class="v">0.4 ↗</span><span>· 29 Dec · 8 improvements</span></a></li>
-                <li><a href="/docs/releases/0.3.0"><span class="v">0.3 ↗</span><span>· 16 Dec · 9 improvements</span></a></li>
-                <li><a href="/docs/releases/0.2.0"><span class="v">0.2 ↗</span><span>· 14 Dec · 6 improvements</span></a></li>
-                <li><a href="/docs/releases/0.1.1"><span class="v">0.1.1 ↗</span><span>· 14 Dec · 7 improvements</span></a></li>
-                <li><a href="/docs/releases/0.1.0"><span class="v">0.1 ↗</span><span>· 13 Dec · the first</span></a></li>
-              </ul>
-              <ul aria-hidden="true">
-                <li><a href="/docs/releases/0.6.0" tabindex="-1"><span class="v">oyez 0.6 is out ↗</span><span>· 1 Jan · 13 improvements</span></a></li>
-                <li><a href="/docs/releases/0.5.0" tabindex="-1"><span class="v">0.5 ↗</span><span>· 31 Dec · 11 improvements</span></a></li>
-                <li><a href="/docs/releases/0.4.0" tabindex="-1"><span class="v">0.4 ↗</span><span>· 29 Dec · 8 improvements</span></a></li>
-                <li><a href="/docs/releases/0.3.0" tabindex="-1"><span class="v">0.3 ↗</span><span>· 16 Dec · 9 improvements</span></a></li>
-                <li><a href="/docs/releases/0.2.0" tabindex="-1"><span class="v">0.2 ↗</span><span>· 14 Dec · 6 improvements</span></a></li>
-                <li><a href="/docs/releases/0.1.1" tabindex="-1"><span class="v">0.1.1 ↗</span><span>· 14 Dec · 7 improvements</span></a></li>
-                <li><a href="/docs/releases/0.1.0" tabindex="-1"><span class="v">0.1 ↗</span><span>· 13 Dec · the first</span></a></li>
-              </ul>
-            </div>
-          </div></div>
         </div>
         <div class="icon" aria-hidden="true"></div>
       </div>
     </div>
+    <div class="ticker draft" data-draft="A · every release, going left, the window's whole width, above the loop"><div class="tick" aria-label="Releases, newest first">
+      <div class="track" style="--ch:869">
+        <ul>
+          <li><a href="/docs/releases/0.6.0"><span class="v">oyez 0.6 is out ↗</span><span>· 1 Jan</span><span class="hl">Tag your tasks and find them by #tag, an update stays said until you take it, and after one the status bar says what's new.</span></a></li>
+          <li><a href="/docs/releases/0.5.0"><span class="v">0.5 ↗</span><span>· 31 Dec</span><span class="hl">What needs you comes up as a notice in the window's corner, a card shows a dot per agent, and oyez has a new icon: a flag.</span></a></li>
+          <li><a href="/docs/releases/0.4.0"><span class="v">0.4 ↗</span><span>· 29 Dec</span><span class="hl">oyez is open source, under MIT. A hook stops at the line that failed and says which, and a wide board scrolls sideways.</span></a></li>
+          <li><a href="/docs/releases/0.3.0"><span class="v">0.3 ↗</span><span>· 16 Dec</span><span class="hl">Every pane has a name you can say, search finds what agents drew over, and your board's hooks run where you can watch.</span></a></li>
+          <li><a href="/docs/releases/0.2.0"><span class="v">0.2 ↗</span><span>· 14 Dec</span><span class="hl">Update oyez in one click, nothing to download or drag. And ask an agent to start a task.</span></a></li>
+          <li><a href="/docs/releases/0.1.1"><span class="v">0.1.1 ↗</span><span>· 14 Dec</span><span class="hl">Close the window and your agents keep working. oyez stays in the menu bar, and says which one waits on you.</span></a></li>
+          <li><a href="/docs/releases/0.1.0"><span class="v">0.1 ↗</span><span>· 13 Dec</span><span class="hl">Never leave an agent waiting.</span></a></li>
+        </ul>
+        <ul aria-hidden="true">
+          <li><a href="/docs/releases/0.6.0" tabindex="-1"><span class="v">oyez 0.6 is out ↗</span><span>· 1 Jan</span><span class="hl">Tag your tasks and find them by #tag, an update stays said until you take it, and after one the status bar says what's new.</span></a></li>
+          <li><a href="/docs/releases/0.5.0" tabindex="-1"><span class="v">0.5 ↗</span><span>· 31 Dec</span><span class="hl">What needs you comes up as a notice in the window's corner, a card shows a dot per agent, and oyez has a new icon: a flag.</span></a></li>
+          <li><a href="/docs/releases/0.4.0" tabindex="-1"><span class="v">0.4 ↗</span><span>· 29 Dec</span><span class="hl">oyez is open source, under MIT. A hook stops at the line that failed and says which, and a wide board scrolls sideways.</span></a></li>
+          <li><a href="/docs/releases/0.3.0" tabindex="-1"><span class="v">0.3 ↗</span><span>· 16 Dec</span><span class="hl">Every pane has a name you can say, search finds what agents drew over, and your board's hooks run where you can watch.</span></a></li>
+          <li><a href="/docs/releases/0.2.0" tabindex="-1"><span class="v">0.2 ↗</span><span>· 14 Dec</span><span class="hl">Update oyez in one click, nothing to download or drag. And ask an agent to start a task.</span></a></li>
+          <li><a href="/docs/releases/0.1.1" tabindex="-1"><span class="v">0.1.1 ↗</span><span>· 14 Dec</span><span class="hl">Close the window and your agents keep working. oyez stays in the menu bar, and says which one waits on you.</span></a></li>
+          <li><a href="/docs/releases/0.1.0" tabindex="-1"><span class="v">0.1 ↗</span><span>· 13 Dec</span><span class="hl">Never leave an agent waiting.</span></a></li>
+        </ul>
+      </div>
+    </div></div>
     <div class="stage">the loop, the app recorded as it runs</div>
   </div>
 </section>
@@ -296,8 +275,6 @@ body:not(:has(#versions:target)) .switch .to-headlines,body:has(#versions:target
 </section>
 
 <div style="height:160px"></div>
-
-<div class="switch">ticker<a class="to-headlines" href="#top">with the headlines</a><a class="to-versions" href="#versions">the versions alone</a></div>
 
 </body>
 </html>
