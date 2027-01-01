@@ -179,8 +179,9 @@ A section again since 1 January 2027 (the oyez repo's `positioning.md` Foundatio
 by asking your agent", David; `oyez-web/site-change-by-asking`), after the space and before a few
 more tricks: confidence, oyez keeping up with you.
 
-- **Heading:** Change oyez by asking your agent. The name stays lowercase in the display
-  capitals (voice rule 9: never OYEZ without its full stop). **confirm** how it sets.
+- **Heading:** Change it by asking your agent. Positioning's line without the name (David, 2
+  January 2027: `CHANGE oyez BY ASKING YOUR AGENT.` "feels broken"; in capitals the name would be
+  OYEZ without its full stop, voice rule 9). The paragraph under it says what it is.
 - **Body**, the three paragraphs as positioning says them: Your boards, their columns, the hooks
   that run your tests or open a pull request when a task moves on, how each task's copy of the
   code gets ready: it's all a few plain files in your vault. / You never have to open them. Tell
@@ -371,6 +372,5 @@ David reviews (§9 here, item 8).
    it in the price's list, "Open source, MIT." (David, 1 January 2027).
 8. The in-app diff in real use (Pillar 3): once it is where David reviews before a PR, it leads
    Pillar 3's section and the video; until then, the checks do.
-9. The name in a display heading (6, "Change oyez by asking your agent."): the first heading to
-   hold it. Set for now as `CHANGE oyez BY ASKING YOUR AGENT.`, the name in running case inside
-   the capitals, so it is never OYEZ without its full stop.
+9. ~~The name in a display heading~~: answered (David, 2 January 2027): never. The lowercase
+   name in capitals "feels broken", so section 6's heading is "Change it by asking your agent."

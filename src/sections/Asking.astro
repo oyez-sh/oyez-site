@@ -2,8 +2,8 @@
 // 6. Change oyez by asking your agent, Foundation A (`docs/positioning.md` §7; the oyez repo's
 // positioning.md, David, 1 January 2027): confidence, oyez keeping up with you, before a few
 // more tricks. Its three paragraphs as positioning says them, plain at the top (voice rule 7).
-// The name stays lowercase in the heading's capitals (voice rule 9: never OYEZ without its full
-// stop), pending David's call (§9, item 9).
+// The heading says it without the name (David, 2 January 2027: the name lowercase in the
+// capitals "feels broken"; in capitals it would be OYEZ without its full stop, voice rule 9).
 //
 // Then three asks, across the width as the brand's boards set columns (no window: David, 2
 // January 2027, "another window with oyez is a lot"), each going from plain to technical as it
@@ -34,9 +34,7 @@ const [ongoing, blocked, review] = [column("ongoing"), column("blocked"), column
 
 <Section id="asking">
   <div class="top">
-    <h2 class="h" data-pending="docs/positioning.md §9, item 9">
-      Change <span class="name">oyez</span> by asking your agent.
-    </h2>
+    <h2 class="h">Change it by asking your agent.</h2>
     <div class="copy">
       <p class="lede">
         Your boards, their columns, the hooks that run your tests or open a pull request when a task
@@ -200,11 +198,6 @@ const [ongoing, blocked, review] = [column("ongoing"), column("blocked"), column
 </Section>
 
 <style>
-  /* The name in running case inside the heading's capitals (voice rule 9). */
-  .h .name {
-    text-transform: none;
-  }
-
   /* The heading at the left, its words at the right from its top, on the page's 5 to 7 grid. */
   .top {
     display: grid;
