@@ -3,68 +3,41 @@
 // positioning.md, David, 1 January 2027): confidence, oyez keeping up with you, before a few
 // more tricks. Its three paragraphs as positioning says them, plain at the top (voice rule 7).
 // The name stays lowercase in the heading's capitals (voice rule 9: never OYEZ without its full
-// stop), pending David's call (§9, item 9). Beside them, no window (David, 2 January 2027: a
-// third window of the app was "a lot"): the three asks the words quote, said out loud in the
-// display face, each over what it changed, the file, the agent and task it was asked of, and its
-// diff, in mono. The answer is a line of a file, so the picture is too. Any agent, any task:
-// Claude Code, Codex and pi, in three of the page's tasks. Nothing about this Mac's settings:
-// they are not the agent's until `oyez-app/agent-settings` ships.
+// stop), pending David's call (§9, item 9).
+//
+// Then the asks the words quote, three across the width as the brand's boards set columns (no
+// window: David, 2 January 2027, "another window with oyez is a lot"), each going from plain to
+// technical as it goes down: who was asked, in which task (any agent, any task); the ask, said
+// out loud in the display face; the line it wrote, in mono; and a piece of the app as it then
+// is, drawn at its own size (`Drawn`): the board with its new column, a card whose review hook
+// runs, a new copy's setup linking the `.env` (core/src/setup.rs's lines). Nothing about this
+// Mac's settings: they are not the agent's until `oyez-app/agent-settings` ships.
 import Section from "../components/Section.astro";
+import Drawn from "../components/Drawn.astro";
+import { card, header, pies } from "../components/card";
 
-interface Ask {
-  ask: string;
-  file: string;
-  /** What the file's diff counts. */
-  change: string;
-  /** The agent asked, and the task it was asked in. */
-  who: string;
-  /** The diff: `+` a line added, `-` one taken out, a space one kept for context. */
-  lines: ["+" | "-" | " ", string][];
-}
-
-const asks: Ask[] = [
-  {
-    ask: "Add a column for blocked tasks",
-    file: "boards/web/board.yml",
-    change: "+1 −1",
-    who: "claude · fix-auth",
-    lines: [
-      ["-", "columns: [todo, ongoing, review, done]"],
-      ["+", "columns: [todo, ongoing, blocked, review, done]"],
-    ],
-  },
-  {
-    ask: "Run the tests when a task reaches review",
-    file: "boards/web/board.yml",
-    change: "+1",
-    who: "codex · drag-cards",
-    lines: [
-      [" ", "  on_status:"],
-      ["+", '    review: ["npm test"]'],
-    ],
-  },
-  {
-    ask: "Link my .env in every new copy",
-    file: "repos.yml",
-    change: "+1",
-    who: "pi · export",
-    lines: [
-      [" ", "  setup:"],
-      ["+", '    - ln -sf "$MAIN_CHECKOUT/.env" .env'],
-    ],
-  },
-];
-
-const sign = { "+": "+", "-": "−", " ": " " };
-const kind = { "+": "add", "-": "del", " ": "ctx" };
+// The web board once "blocked" is in it: its pies as the app fills them, the middle three shown.
+const board = pies([
+  { name: "todo", state: "not-started" as const },
+  { name: "ongoing", state: "started" as const },
+  { name: "blocked", state: "started" as const },
+  { name: "review", state: "started" as const },
+  { name: "done", state: "done" as const },
+]);
+const column = (name: string) => {
+  const found = board.find((column) => column.name === name);
+  if (!found) throw new Error(`no column ${name}`);
+  return found;
+};
+const [ongoing, blocked, review] = [column("ongoing"), column("blocked"), column("review")];
 ---
 
 <Section id="asking">
-  <div class="two">
-    <div class="txt">
-      <h2 class="h" data-pending="docs/positioning.md §9, item 9">
-        Change <span class="name">oyez</span> by asking your agent.
-      </h2>
+  <div class="top">
+    <h2 class="h" data-pending="docs/positioning.md §9, item 9">
+      Change <span class="name">oyez</span> by asking your agent.
+    </h2>
+    <div class="copy">
       <p class="lede">
         Your boards, their columns, the hooks that run your tests or open a pull request when a task
         moves on, how each task's copy of the code gets ready: it's all a few plain files in your
@@ -81,32 +54,106 @@ const kind = { "+": "add", "-": "del", " ": "ctx" };
         settings screen to hunt through.
       </p>
     </div>
-    <ol
-      class="asks stage"
-      aria-label="Three things asked of an agent, and the line of a file each changed"
-    >
-      {asks.map(({ ask, file, change, who, lines }) => (
-        <li class="ask">
-          <p class="said">“{ask}”</p>
-          <p class="what">
-            <span class="file">{file}</span>
-            <span class="count">{change}</span>
-            <span class="who">{who}</span>
-          </p>
-          <div class="diff">
-            {lines.map(([mark, line]) => (
-              <div class:list={["l", kind[mark]]}>
-                <span class="mark" aria-hidden="true">
-                  {sign[mark]}
-                </span>
-                {line}
-              </div>
-            ))}
-          </div>
-        </li>
-      ))}
-    </ol>
   </div>
+
+  <ol class="asks">
+    <li class="ask">
+      <p class="who">Claude Code · fix-auth</p>
+      <p class="said">“Add a column for blocked tasks”</p>
+      <p class="wrote">
+        <span class="file">boards/web/board.yml</span>
+        <code class="line">
+          <span class="mark">+</span>columns: [todo, ongoing, blocked, review, done]
+        </code>
+      </p>
+      <Drawn
+        class="bit board-bit"
+        label="The web board's columns: ongoing, the new blocked column, empty, and review."
+      >
+        <div class="piece cols">
+          <div>
+            <Fragment set:html={header(ongoing.name, ongoing.pie, 1)} />
+            <Fragment
+              set:html={card({ id: "fix-auth", title: "Fix token refresh race" }, ongoing.pie, 15)}
+            />
+          </div>
+          <div>
+            <Fragment set:html={header(blocked.name, blocked.pie, 0)} />
+          </div>
+          <div>
+            <Fragment set:html={header(review.name, review.pie, 1)} />
+            <Fragment
+              set:html={card({ id: "export", title: "Export a board as markdown" }, review.pie, 15)}
+            />
+          </div>
+        </div>
+      </Drawn>
+    </li>
+
+    <li class="ask">
+      <p class="who">Codex · drag-cards</p>
+      <p class="said">“Run the tests when a task reaches review”</p>
+      <p class="wrote">
+        <span class="file">boards/web/board.yml</span>
+        <code class="line">
+          <span class="mark">+</span>review: ["npm test"]
+        </code>
+      </p>
+      <Drawn
+        class="bit board-bit"
+        label="A card in review, its dot violet: its column's hook, npm test, running for 4 seconds."
+      >
+        <div class="piece cols two-cols">
+          <div>
+            <Fragment set:html={header(ongoing.name, ongoing.pie, 1)} />
+            <Fragment
+              set:html={card(
+                { id: "rename", title: "Rename a task from the title bar" },
+                ongoing.pie,
+                24,
+              )}
+            />
+          </div>
+          <div>
+            <Fragment set:html={header(review.name, review.pie, 1)} />
+            <Fragment
+              set:html={card(
+                {
+                  id: "drag-cards",
+                  title: "Drag tasks between columns",
+                  hooks: true,
+                  line: [{ doing: "npm test", time: "4s" }],
+                },
+                review.pie,
+                24,
+              )}
+            />
+          </div>
+        </div>
+      </Drawn>
+    </li>
+
+    <li class="ask">
+      <p class="who">pi · export</p>
+      <p class="said">“Link my .env in every new copy”</p>
+      <p class="wrote">
+        <span class="file">repos.yml</span>
+        <code class="line">
+          <span class="mark">+</span>- ln -sf "$MAIN_CHECKOUT/.env" .env
+        </code>
+      </p>
+      <Drawn
+        class="bit term-bit"
+        label="A new task's first pane: oyez's setup links the .env, then installs, each line marked with a violet bar."
+      >
+        <pre class="piece term"><span class="bar">▍</span> <span class="m">web ·</span> ln -sf "$MAIN_CHECKOUT/.env" .env  <span class="d">repos.yml</span>
+<span class="bar">▍</span> <span class="m">✓ 0.0s</span>
+<span class="bar">▍</span> <span class="m">web ·</span> npm ci  <span class="d">repos.yml</span>
+<span class="bar">▍</span> <span class="m">✓ 9.2s</span>
+<span class="m">$</span> <i class="caret wait"></i></pre>
+      </Drawn>
+    </li>
+  </ol>
 </Section>
 
 <style>
@@ -115,80 +162,163 @@ const kind = { "+": "add", "-": "del", " ": "ctx" };
     text-transform: none;
   }
 
+  /* The heading at the left, its words at the right from its top, on the page's 5 to 7 grid. */
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 0 clamp(32px, 4.4vw, 80px);
+    align-items: start;
+  }
+
+  .copy > .lede:first-child {
+    margin-top: clamp(28px, 3.4vw, 48px);
+  }
+
+  @media (max-width: 960px) {
+    .top {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .copy > .lede:first-child {
+      margin-top: clamp(20px, 2.4vw, 32px);
+    }
+  }
+
+  /*
+   * Three across, as the brand's boards set columns: each ask a column on a hairline, its parts on
+   * the rows they share (subgrid), so the asks, the lines and the pieces of the app line up.
+   */
   .asks {
-    margin-bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    gap: 0 clamp(20px, 3vw, 48px);
+    margin: clamp(48px, 6vw, 88px) 0 0;
     padding: 0;
     list-style: none;
   }
 
-  /* A hairline over each ask, as the cells of a few more tricks have. */
   .ask {
-    padding: 28px 0 32px;
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    align-content: start;
+    padding-top: 18px;
     border-top: var(--hairline-width) solid var(--frame);
   }
 
-  .ask:first-child {
-    padding-top: 0;
-    border-top: 0;
+  /* Stacked, each ask on its own, no rows to share. */
+  @media (max-width: 960px) {
+    .asks {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      row-gap: 48px;
+    }
+
+    .ask {
+      display: block;
+      grid-row: auto;
+    }
   }
 
-  /* Said out loud: the display face in sentence case, as the section's statement is. */
-  .said {
+  /* Who was asked, and in which task: a caption, in mono capitals. */
+  .who {
     margin: 0;
+    color: var(--bone-quiet);
+    font: var(--size-label) / 1.4 var(--font);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  /* The ask, said out loud: the display face in sentence case, its opening quote hung. */
+  .said {
+    margin: 14px 0 0;
     color: var(--bone);
-    font: 900 clamp(26px, 2.9vw, 44px) / 1.04 var(--font-display);
+    font: 900 var(--size-display-s) / 1.02 var(--font-display);
     letter-spacing: -0.025em;
-    text-indent: -0.42em;
+    text-indent: -0.4em;
     text-wrap: balance;
   }
 
-  /* What it changed: the file, its count, and at the right who was asked, in which task. */
-  .what {
+  /* What it wrote: the file, then its line, in mono. */
+  .wrote {
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px 14px;
-    margin: 20px 0 0;
+    flex-direction: column;
+    gap: 6px;
+    margin: 24px 0 0;
+    font: var(--size-meta) / 1.5 var(--font);
+  }
+
+  .wrote .file {
     color: var(--bone-quiet);
-    font: var(--size-label) / 1.5 var(--font);
   }
 
-  .what .file {
+  .wrote .line {
     color: var(--bone);
-  }
-
-  .what .who {
-    margin-left: auto;
-  }
-
-  /* The diff, in mono, as the file holds it: the line added in bone, the one taken out quiet. */
-  .diff {
-    margin-top: 10px;
-    padding: 12px 16px;
-    border-left: var(--hairline-width) solid var(--frame);
-    font: var(--size-label) / 1.7 var(--font);
+    white-space: nowrap;
     overflow-x: auto;
   }
 
-  .l {
-    white-space: pre;
-  }
-
-  .mark {
+  .wrote .mark {
     display: inline-block;
     width: 2ch;
-  }
-
-  .add {
-    color: var(--bone);
-  }
-
-  .del {
     color: var(--bone-quiet);
-    text-decoration: line-through;
-    text-decoration-color: var(--bone-quiet);
   }
 
-  .ctx {
-    color: var(--bone-quiet);
+  /* A piece of the app, at its own size, on its ground and in its frame: no window around it. */
+  .asks :global(.bit) {
+    align-self: end;
+    margin-top: 20px;
+  }
+
+  .asks :global(.board-bit) {
+    --w: 444px;
+    --h: 150px;
+    --min: 0.62;
+  }
+
+  .asks :global(.term-bit) {
+    --w: 444px;
+    --h: 150px;
+    --min: 0.62;
+  }
+
+  .piece {
+    box-sizing: border-box;
+    height: 150px;
+    overflow: hidden;
+    border: var(--hairline-width) solid var(--hairline-strong);
+    border-radius: 10px;
+    background: var(--ground);
+    color: var(--text);
+    font: var(--size-meta) / var(--leading) var(--font);
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-items: start;
+    padding: 16px 16px 0;
+  }
+
+  .cols.two-cols {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .term.piece {
+    margin: 0;
+    padding: 16px 18px;
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .term .bar {
+    color: var(--automation);
+  }
+
+  .caret.wait {
+    background: var(--text);
   }
 </style>

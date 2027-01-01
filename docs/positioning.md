@@ -189,13 +189,18 @@ more tricks: confidence, oyez keeping up with you.
   on the spot. / That's how you get started: on day one, an agent sets oyez up for you. It's also
   how oyez keeps up with you after that. **The way you work changes; oyez changes with it.** No
   settings screen to hunt through.
+- **Layout:** the heading at the left, its three paragraphs at the right from its top, on the
+  page's 5 to 7 grid.
 - **Visual:** no window (David, 2 January 2027: a third window of the app was "a lot"; "a good
-  idea to show examples"). The three asks the words quote, beside them, each said out loud in the
-  display face in sentence case (“Add a column for blocked tasks”), then under it in mono what it
-  changed: the file and its count (`boards/web/board.yml +1 −1`), at the right the agent and the
-  task it was asked in (`claude · fix-auth`, `codex · drag-cards`, `pi · export`: any agent,
-  any task), and the diff, the line taken out quiet and struck, the one added in bone. A hairline
-  between the asks, as the cells have.
+  idea to show examples"; "look at the whole website"). Under the words, the three asks they
+  quote, three across the width as the brand's boards set columns, each on a hairline and going
+  from plain to technical as it goes down, their rows lined up: who was asked, in which task, in
+  mono capitals (`CLAUDE CODE · FIX-AUTH`, `CODEX · DRAG-CARDS`, `PI · EXPORT`: any agent, any
+  task); the ask, said out loud in the display face in sentence case ("Add a column for blocked
+  tasks"); the file and the line it wrote, in mono; and a piece of the app as it then is, in its
+  frame, no window around it: the web board with `blocked 0` between ongoing and review; a card in
+  review, its dot violet, `npm test 4s`; a new copy's setup, `▍ web · ln -sf "$MAIN_CHECKOUT/.env"
+.env  repos.yml`, `▍ ✓ 0.0s`, as `oyez setup` writes it. Stacked on a tablet or a phone.
 - **Never** that the agent changes this Mac's Settings, until `oyez-app/agent-settings` ships.
 
 The cell stays: Your board is a folder (no lock-in, said as worth). Its one-line `git diff`

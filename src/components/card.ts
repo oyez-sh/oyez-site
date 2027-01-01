@@ -84,6 +84,8 @@ export interface Card {
   title: string;
   /** Its agents live, a dot each, waiting on you first, 3 at most; none, and its dot is its column's pie. */
   agents?: ("working" | "waiting")[];
+  /** Its column's hooks running, with no agent live: its dot breathes violet (decisions.md §9). */
+  hooks?: boolean;
   /** Its line's parts, the most important first; none when nothing is happening and it has no work. */
   line?: Part[];
   tags?: string[];
@@ -117,12 +119,14 @@ function drawn(part: Part): string {
 export function card(task: Card, column: Pie, chars = 28): string {
   const finished = column.state === "done" || column.state === "canceled";
   const agents = task.agents ?? [];
-  const lit = agents.length > 0;
+  const lit = agents.length > 0 || task.hooks === true;
   let dot: string;
   if (agents.length > 1) {
     dot = `<span class="stack">${agents.map((agent) => `<i class="dot ${agent}"></i>`).join("")}</span>`;
   } else if (agents[0]) {
     dot = `<i class="dot ${agents[0]}"></i>`;
+  } else if (task.hooks) {
+    dot = `<i class="dot automating"></i>`;
   } else {
     // No agent live: its column's pie at the dot's size, in the idle ring's grey, the quiet grey
     // once its column is finished.
