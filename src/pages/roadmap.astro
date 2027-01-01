@@ -3,17 +3,19 @@
 // December 2026): the landing page's header and foot, and one section between them, its title and
 // words on the left, the list on the right. The list is src/roadmap.ts's, so the `roadmap` task
 // swaps its source without touching this page. Its fine print, ad-style, is David's call: what is
-// coming is never a promise.
+// coming is never a promise. Under it, what shipped (David, 1 January 2027): the releases counted,
+// by day and newest first, every number read from their notes (src/docs/releases.ts).
 import Layout from "../layouts/Layout.astro";
 import Top from "../components/Top.astro";
 import Footer from "../components/Footer.astro";
 import { coming } from "../roadmap";
+import Dot from "../components/Dot.astro";
 import { inlineHtml } from "../docs/inline";
 import { href, ordered } from "../docs/pages";
+import { improvements, releases } from "../docs/releases";
 
-// The newest release's notes: releases are ordered newest first.
-const releases = (await ordered()).filter((doc) => doc.data.section === "releases");
-const latest = releases[0];
+// Every release's notes, newest first.
+const notesPages = (await ordered()).filter((doc) => doc.data.section === "releases");
 
 // What shipped on top, newest release first, then what is coming, each in the list's own order
 // (David, 28 December 2026).
@@ -24,10 +26,22 @@ const shippedFirst = [...coming].sort((a, b) =>
 // A shipped line links to its release's notes; one naming a release with no notes fails the build,
 // so the page never links nowhere.
 const notes = (version: string): string => {
-  const doc = releases.find((each) => each.id === `releases/${version}`);
+  const doc = notesPages.find((each) => each.id === `releases/${version}`);
   if (!doc) throw new Error(`roadmap: no notes for release ${version}`);
   return href(doc);
 };
+
+// What shipped: the releases, newest first, and the days from the first to the newest, a column a
+// day on the rail, each day's releases on it, the earlier first.
+const shipped = await releases();
+const newest = shipped[0];
+const first = shipped.at(-1);
+const span = newest && first ? newest.days - first.days : 0;
+const days = Array.from({ length: span + 1 }, (_, day) =>
+  shipped.filter((release) => release.days === (first?.days ?? 0) + day).reverse(),
+);
+const total = shipped.reduce((sum, release) => sum + release.improvements, 0);
+const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
 ---
 
 <Layout
@@ -49,16 +63,16 @@ const notes = (version: string): string => {
               *Subject to change without notice. Features may ship smaller, later or better than
               described. Agents sold separately.
             </p>
-            {latest && (
-              <a class="shipped" href={href(latest)}>
-                What already shipped: the release notes
+            {newest && (
+              <a class="jump" href="#shipped">
+                What already shipped ↓
               </a>
             )}
           </div>
           <ul class="list">
             {shippedFirst.map((each) => (
               <li>
-                <h2>{each.name}</h2>
+                <h2 class="name">{each.name}</h2>
                 <p set:html={inlineHtml(each.line)} />
                 {each.shipped && (
                   <a class="done" href={notes(each.shipped)}>
@@ -71,6 +85,71 @@ const notes = (version: string): string => {
         </div>
       </div>
     </section>
+    {newest && first && (
+      <section class="shipped" id="shipped">
+        <div class="wrap">
+          <div class="inner">
+            <div class="say">
+              <h2 class="h">
+                {plural(shipped.length, "release")} in {plural(span, "day")}.
+              </h2>
+              <p class="lede">
+                <b>
+                  {improvements(total)} since {first.version}
+                </b>
+                , each a line of its release's notes, newest first.
+              </p>
+              <div class="days">
+                <div class="rail">
+                  {days.map((day) => (
+                    <div class="day">
+                      {day.map((release) => (
+                        <a href={release.href} title={`${release.version} · ${release.day}`}>
+                          <Dot state="done" label={`${release.version}, ${release.day}`} />
+                        </a>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+                <div class="ends">
+                  <span>
+                    {first.version}
+                    <br />
+                    {first.day}
+                  </span>
+                  <span>
+                    <b>{newest.version}</b>
+                    <br />
+                    {newest.day}
+                  </span>
+                </div>
+              </div>
+              <p class="aside">
+                <a href="https://github.com/oyez-sh/oyez">The code is on GitHub ↗</a>
+              </p>
+            </div>
+            <ol class="releases">
+              {shipped.map((release) => (
+                <li>
+                  <a href={release.href}>
+                    <span class="v">{release.version}</span>
+                    <time class="d" datetime={release.date}>
+                      {release.day}
+                    </time>
+                    <span class="hl" set:html={inlineHtml(release.headline)} />
+                    <span class="n">
+                      {release === first && !release.improvements
+                        ? "the first"
+                        : improvements(release.improvements)}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+    )}
   </main>
   <Footer />
 </Layout>
@@ -126,7 +205,7 @@ const notes = (version: string): string => {
     font: 11px / 1.5 var(--font);
   }
 
-  .shipped {
+  .jump {
     display: inline-block;
     margin-top: 28px;
     color: var(--bone);
@@ -154,7 +233,7 @@ const notes = (version: string): string => {
     border-top: 0;
   }
 
-  h2 {
+  .name {
     margin: 0;
     color: var(--bone);
     font: 900 var(--size-display-s) / 0.95 var(--font-display);
@@ -186,6 +265,165 @@ const notes = (version: string): string => {
     color: var(--bone);
   }
 
+  /* What shipped: the same frame as what is coming, its title a size under the page's. */
+  .shipped {
+    padding-bottom: var(--section-top);
+  }
+
+  .h {
+    max-width: 12ch;
+    margin: 0;
+    color: var(--bone);
+    font: 900 var(--size-display-m) / var(--leading-display-m) var(--font-display);
+    font-feature-settings: var(--features-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .lede b {
+    color: var(--bone);
+    font-weight: var(--weight-regular);
+  }
+
+  /*
+   * The days, a dot a release, as the app's done timeline draws its tasks (Shipped.astro): the done
+   * dot on a hairline rail through their middles, cut round each dot by the ground. A column a day
+   * from the first release to the newest; two on a day side by side, as a card's dots sit. Each
+   * opens its release's notes.
+   */
+  .days {
+    max-width: 440px;
+    margin-top: clamp(28px, 3.4vw, 40px);
+  }
+
+  .rail {
+    position: relative;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    align-items: center;
+    height: 24px;
+  }
+
+  .rail::before {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: var(--hairline-width);
+    background: var(--frame);
+    content: "";
+  }
+
+  .day {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: var(--dot-gap);
+  }
+
+  /* The dot is small: its link reaches past it, not the rail's height. */
+  .day a {
+    display: flex;
+    margin: -9px 0;
+    padding: 9px 0;
+  }
+
+  .day :global(.dot) {
+    box-shadow: 0 0 0 4px var(--ground);
+  }
+
+  .day a:hover :global(.dot) {
+    background: var(--bone-quiet);
+  }
+
+  .ends {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    color: var(--bone-quiet);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .ends span:last-child {
+    text-align: right;
+  }
+
+  .ends b {
+    color: var(--bone);
+    font-weight: var(--weight-regular);
+  }
+
+  .aside {
+    margin: 24px 0 0;
+    font-size: var(--size-label);
+  }
+
+  .aside a {
+    color: var(--bone);
+    text-decoration: none;
+  }
+
+  .aside a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--bone-quiet);
+    text-underline-offset: 4px;
+  }
+
+  /* The releases, newest first, as the app's update card lists them (decisions.md, "What an update
+     brings"): the version in grey, its headline, the arrow; here with its day and how many
+     improvements its notes list. A grey hairline on top, under the frame's bone rule. */
+  .releases {
+    margin: 0;
+    padding: 0;
+    border-top: var(--hairline-width) solid var(--frame);
+    list-style: none;
+  }
+
+  .releases li {
+    border-bottom: var(--hairline-width) solid var(--frame);
+  }
+
+  .releases a {
+    display: grid;
+    grid-template-columns: 6ch 7ch minmax(0, 1fr) auto;
+    gap: 6px 20px;
+    align-items: baseline;
+    padding: 16px 0 18px;
+    color: var(--bone-quiet);
+    font-size: var(--size-label);
+    line-height: 1.55;
+    text-decoration: none;
+  }
+
+  .releases li:first-child .v {
+    color: var(--bone);
+  }
+
+  .releases .hl {
+    color: var(--bone-lede);
+  }
+
+  .releases a:hover .hl {
+    color: var(--bone);
+  }
+
+  .releases .hl :global(code) {
+    color: var(--bone);
+  }
+
+  .releases .n {
+    white-space: nowrap;
+  }
+
+  .releases .n::after {
+    margin-left: 1.2ch;
+    color: var(--bone);
+    content: "↗";
+  }
+
   @media (max-width: 960px) {
     .inner {
       grid-template-columns: 1fr;
@@ -204,6 +442,20 @@ const notes = (version: string): string => {
 
     .done {
       grid-column: 1;
+    }
+
+    .releases a {
+      grid-template-columns: 6ch minmax(0, 1fr);
+    }
+
+    .releases .d {
+      grid-row: 1;
+      grid-column: 2;
+    }
+
+    .releases .hl,
+    .releases .n {
+      grid-column: 1 / -1;
     }
   }
 </style>

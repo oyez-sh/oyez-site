@@ -4,10 +4,13 @@
 // sub, with the install command and a quiet line beside it; then the product, right under the
 // headline, live: the loop, the app recorded as it runs (David, 12 December 2026; HeroBoard, the
 // board drawn and playing, stays for reuse). The one solid blue is the nav's button (Top.astro), which is part of the hero.
-// The arc's first feeling, anxiety, is the reader's own; the hero promises the relief.
+// The arc's first feeling, anxiety, is the reader's own; the hero promises the relief. Under the
+// loop, the window's whole width, the releases go by (Ticker), newest first: oyez ships, and
+// often (David, 1 January 2027).
 import Top from "../components/Top.astro";
 import Install from "../components/Install.astro";
 import Loop from "../components/Loop.astro";
+import Ticker from "../components/Ticker.astro";
 import Icon from "../assets/brand/app-icon/oyez-app-icon-64.svg";
 import { fine } from "../site";
 ---
@@ -40,6 +43,7 @@ import { fine } from "../site";
       <Loop />
     </div>
   </div>
+  <Ticker />
 </section>
 
 <style>

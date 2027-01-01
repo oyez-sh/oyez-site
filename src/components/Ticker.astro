@@ -1,0 +1,158 @@
+---
+// The releases, going left (David, 1 January 2027, `oyez-site/latest-release-indicator`): a band
+// the window's whole width under the hero's loop, every release newest first, its version, day and
+// headline, each opening its notes. It says what the app's status bar says of a new one, `oyez 0.6
+// is out`, so at rest, and for a reader who turned motion off, it reads that, then what 0.6
+// brought. The page's one motion of its own (CLAUDE.md, Design): a linear slide, in CSS alone.
+// Two copies of the list side by side, the second hidden from screen readers and the keyboard; the
+// track moves one copy's width, then starts again, so the loop has no seam. Its speed is the page's,
+// not the list's: the words are mono, so a copy is as wide as its characters, and it moves 5 of them
+// a second however many releases it holds. It stops under the pointer or the keyboard, so a release
+// can be clicked. A transform, so nothing around it moves.
+import { createHash } from "node:crypto";
+import { releases } from "../docs/releases";
+import { inlineHtml, unmarked } from "../docs/inline";
+
+const all = await releases();
+const items = all.map((release, index) => ({
+  ...release,
+  label: index === 0 ? `oyez ${release.said} is out ↗` : `${release.said} ↗`,
+}));
+
+// A copy's characters: each item's words, the spaces between its parts, and the dot after it
+// (3ch either side, the dot about one).
+const characters = items.reduce(
+  (sum, { label, day, headline }) =>
+    sum + label.length + 2 + day.length + 1 + unmarked(headline).length + 7,
+  0,
+);
+
+// The duration is the list's, so it is written as the page is built: a <style> of its own, its hash
+// given to the Content-Security-Policy, which stays self only.
+const duration = `.tick .track{animation-duration:${(characters / 5).toFixed(1)}s}`;
+Astro.csp?.insertStyleHash(`sha256-${createHash("sha256").update(duration).digest("base64")}`);
+---
+
+<style is:inline set:html={duration} />
+<div class="tick" role="marquee" aria-label="Releases, newest first">
+  <div class="track">
+    {[false, true].map((copy) => (
+      <ul aria-hidden={copy ? "true" : undefined}>
+        {items.map(({ label, date, day, headline, href }) => (
+          <li>
+            <a href={href} tabindex={copy ? "-1" : undefined}>
+              <span class="v">{label}</span>
+              <span>
+                · <time datetime={date}>{day}</time>
+              </span>
+              <span class="hl" set:html={inlineHtml(headline)} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>
+
+<style>
+  /* A hairline over and under it, the size of the nav's words. A fade at each edge, the page's
+     margin wide: a mask, no colour of its own. */
+  .tick {
+    container-type: inline-size;
+    overflow: hidden;
+    margin-top: clamp(16px, 2vw, 24px);
+    padding: 12px 0;
+    border-block: var(--hairline-width) solid var(--frame);
+    font: var(--size-label) / var(--leading) var(--font);
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 var(--gutter),
+      #000 calc(100% - var(--gutter)),
+      transparent
+    );
+  }
+
+  /* At rest the newest starts where the page's words do, on the wrap's edge (Layout.astro): the
+     first copy is led in by that much, so the track moves a copy's width, half the track less half
+     the lead-in, and the second copy lands where the first stood. */
+  .track {
+    --edge: max(var(--gutter), calc((100cqw - var(--wrap)) / 2));
+    display: flex;
+    width: max-content;
+    animation: tick 60s linear infinite;
+  }
+
+  .tick:hover .track,
+  .tick:focus-within .track {
+    animation-play-state: paused;
+  }
+
+  @keyframes tick {
+    to {
+      transform: translateX(calc(var(--edge) / 2 - 50%));
+    }
+  }
+
+  ul {
+    display: flex;
+    margin: 0;
+    padding: 0 0 0 var(--edge);
+    list-style: none;
+    white-space: nowrap;
+  }
+
+  ul + ul {
+    padding-left: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Between two releases, the app's done dot: it shipped. */
+  li::after {
+    flex: none;
+    width: var(--dot);
+    height: var(--dot);
+    margin: 0 3ch;
+    border-radius: 50%;
+    background: var(--quiet);
+    content: "";
+  }
+
+  a {
+    display: flex;
+    gap: 1ch;
+    color: var(--bone-quiet);
+    text-decoration: none;
+  }
+
+  .v {
+    color: var(--bone);
+  }
+
+  a:hover .v,
+  a:focus-visible .v {
+    text-decoration: underline;
+    text-decoration-color: var(--bone-quiet);
+    text-underline-offset: 4px;
+  }
+
+  .hl {
+    color: var(--bone-body);
+  }
+
+  .hl :global(code) {
+    color: var(--bone);
+  }
+
+  /* Still for a reader who turned motion off: it shows the newest (the Layout stops every
+     animation then too). */
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+    }
+  }
+</style>

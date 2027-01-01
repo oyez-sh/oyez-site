@@ -84,12 +84,16 @@ is the look it replaced; its drawings of the product still hold.
   and its words on the left, the product on the right from the top, where it fits; under them
   where it needs the width. Square corners outside.
 - **One filled shape** outside: the box and the one blue button. Nothing else is filled, but
-  for the close's bone band (David, 12 December 2026), the page's one bright moment.
+  for the close's bone band (David, 12 December 2026), the page's one bright moment. The
+  releases on `/roadmap` are the app's done dots (David, 1 January 2027), as its done timeline
+  draws them: the product's dot, not a shape of the page's.
 - **Cheekier than the rules say** (David, 12 December 2026: "the street version of PostHog"):
   the lines kept on the page go a step past `positioning.md` §7 rule 4 (one dry line a section,
   never at the agents); the oyez repo's `positioning.md` follows (`oyez/voice-goes-street`).
 - **It cuts, it does not animate.** The page has no motion of its own; what moves is the product,
-  in its drawings and the hero's loop (a working dot breathing, the app recorded as it runs).
+  in its drawings and the hero's loop (a working dot breathing, the app recorded as it runs). One
+  exception (David, 1 January 2027): the releases going left under the loop (`Ticker.astro`), a
+  linear slide in CSS, still for a reader who turned motion off, stopped under the pointer.
 - **The product is drawn as it is, silent:** in HTML at its own size, scaled to fit (`Drawn`), in
   its own mono, hairlines, dots and radii, no capitals, no logo inside a drawing of the app.
 

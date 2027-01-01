@@ -89,6 +89,11 @@ over each row, each a title in display capitals, one line, and its docs page:
   opened, then moved to done while its checks run. The shortcuts are captioned under the window.
   No laptop frame, no gradient. The board drawn live it replaced (`HeroBoard`: three agents
   breathe lime, one turns blue, ⇧⌘U, a task slides into review on its own) stays for reuse.
+- **The releases** (David, 1 January 2027, `oyez-site/latest-release-indicator`): under the loop,
+  the window's whole width, every release going slowly left, newest first, each its version, day and
+  headline, opening its notes. The newest says what the app's status bar says of it,
+  `oyez 0.6 is out ↗ · 1 Jan`, where it rests for a reader who turned motion off. Read from the
+  release notes as the page is built, never typed: it says oyez is alive, and ships often.
 
 Drawn before it and dropped (28 December 2026): "Tasks. Not tabs." (the solution, which the
 loop shows), "Five agents. Nine tabs. One needs you." (too long), "Which tab was it?" (the tabs
@@ -271,6 +276,11 @@ David reviews (§9 here, item 8).
   What shipped is listed first, newest release first (David, 28 December 2026). A line
   that shipped stays, its words saying what it does now, with a quiet "Done in 0.3.0 →" to that
   release's notes (David, 28 December 2026: "something subtle but that shows we're shipping").
+  Under the list, what shipped (David, 1 January 2027): the releases counted, "7 releases in 19
+  days.", then "54 improvements since 0.1.0" (as of 1 January 2027; one line of a release's notes,
+  one improvement), the releases by day as the app's done dots, and each release newest first, its
+  day, headline and how many improvements it brought. Every number is counted from the notes as the
+  page is built; "What already shipped ↓", under the fine print, goes down to it.
 - **The font** (`/font`, David, 28 December 2026): Oyez Display's specimen, as
   `docs/mockups/font-specimen.html` draws it. "Oyez Display", in its own case; what the face is
   ("One weight, free, under the SIL Open Font License."), then Archivo named once, how it was made.
