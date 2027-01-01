@@ -88,7 +88,7 @@ The task goes back to the column it came from, its card saying `hook failed` in 
 ```text
 Not moved to done: cargo test failed
 back in review · nothing else ran
-Try again ⌘↵   Move anyway
+Try again ⌘↵   Move anyway   Show output
 ```
 
 The hooks' pane becomes the failure's: `▍ × cargo test failed · exit 101 · 53s` in coral, what did not run, and three links at its foot:
@@ -97,7 +97,7 @@ The hooks' pane becomes the failure's: `▍ × cargo test failed · exit 101 · 
 - `copy` copies the hook's name, its command and its output as one block.
 - `retry ⌘↵`, as the notice's **Try again**, moves it again and runs on from the hook that failed: those before it ran, so a push does not run twice.
 
-**Move anyway** puts the task where it was moved, the rest not run. Hooks that ran before the failure are not undone: a push that passed stays pushed. If the task was moved again meanwhile, that later move wins and nothing is put back.
+**Move anyway** puts the task where it was moved, the rest not run. **Show output** brings the hooks' pane to the front, focused at its last line. Hooks that ran before the failure are not undone: a push that passed stays pushed. If the task was moved again meanwhile, that later move wins and nothing is put back.
 
 A failed run, or one that quitting cut short, comes back with oyez, ready to retry from where it stopped. One that no longer matters, because its work landed anyway, is your agent's to clear when you ask (`clear_checks`).
 

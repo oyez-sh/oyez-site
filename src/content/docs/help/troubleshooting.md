@@ -58,7 +58,7 @@ It types into an agent in the task's space, so the space must be open with an ag
 
 ## The task went back to review, in coral
 
-One of the new column's hooks failed, so the task went back where it came from. Its card says `hook failed` in coral; hover it for which hook, where and when. A notice says it too (`Not moved to done: cargo test failed`), with **Try again** (⌘↵) and **Move anyway**, which puts the task where you moved it. The hooks' pane of the task shows the output, the line that failed, and `send to <agent> ⌘L`, `copy` and `retry ⌘↵`.
+One of the new column's hooks failed, so the task went back where it came from. Its card says `hook failed` in coral; hover it for which hook, where and when. A notice says it too (`Not moved to done: cargo test failed`), with **Try again** (⌘↵), **Move anyway**, which puts the task where you moved it, and **Show output**. The hooks' pane of the task shows the output, the line that failed, and `send to <agent> ⌘L`, `copy` and `retry ⌘↵`.
 
 A failure that no longer matters (its work landed on main anyway) can be cleared: ask your agent to clear the task's checks (`clear_checks`).
 

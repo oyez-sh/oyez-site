@@ -9,10 +9,10 @@ Settings (⌘,) holds what is this Mac's. What a board does (its columns, hooks 
 
 ## General
 
-| Setting                         | Default | What it does                                                                                                                              |
-| ------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Check for updates automatically | on      | Once a day, oyez asks oyez.sh for the latest version, saying the version it runs. Nothing else is sent. Off: only Check for updates asks. |
-| Version                         |         | The version you run and how your copy updates (`Installed with Homebrew: updates run brew upgrade --cask oyez.`), with **check now**.     |
+| Setting                         | Default | What it does                                                                                                                                                                                              |
+| ------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Check for updates automatically | on      | oyez looks for a new version at launch, then every hour; once a day it sends the version you run, and nothing else. Off: only Check for updates, in the oyez menu, looks, so you may miss a security fix. |
+| Version                         |         | The version you run and how your copy updates (`Installed with Homebrew: updates run brew upgrade --cask oyez.`), with **check now**.                                                                     |
 
 ## Agents
 
