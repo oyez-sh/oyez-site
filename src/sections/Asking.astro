@@ -3,14 +3,60 @@
 // positioning.md, David, 1 January 2027): confidence, oyez keeping up with you, before a few
 // more tricks. Its three paragraphs as positioning says them, plain at the top (voice rule 7).
 // The name stays lowercase in the heading's capitals (voice rule 9: never OYEZ without its full
-// stop), pending David's call (§9, item 9). The picture, a task's space as the app draws it (Space.astro's parts): from a task about
-// something else, Claude Code asked for a column, its turn over and seen (a hollow ring, `done`:
-// decisions.md §7), and the board's `board.yml` open beside it, a tab of the shell's pane as
-// oyez's own editor opens it (§5). Nothing about this Mac's settings: they are not the agent's until
-// `oyez-app/agent-settings` ships.
+// stop), pending David's call (§9, item 9). Beside them, no window (David, 2 January 2027: a
+// third window of the app was "a lot"): the three asks the words quote, said out loud in the
+// display face, each over what it changed, the file, the agent and task it was asked of, and its
+// diff, in mono. The answer is a line of a file, so the picture is too. Any agent, any task:
+// Claude Code, Codex and pi, in three of the page's tasks. Nothing about this Mac's settings:
+// they are not the agent's until `oyez-app/agent-settings` ships.
 import Section from "../components/Section.astro";
-import Drawn from "../components/Drawn.astro";
-import Dot from "../components/Dot.astro";
+
+interface Ask {
+  ask: string;
+  file: string;
+  /** What the file's diff counts. */
+  change: string;
+  /** The agent asked, and the task it was asked in. */
+  who: string;
+  /** The diff: `+` a line added, `-` one taken out, a space one kept for context. */
+  lines: ["+" | "-" | " ", string][];
+}
+
+const asks: Ask[] = [
+  {
+    ask: "Add a column for blocked tasks",
+    file: "boards/web/board.yml",
+    change: "+1 −1",
+    who: "claude · fix-auth",
+    lines: [
+      ["-", "columns: [todo, ongoing, review, done]"],
+      ["+", "columns: [todo, ongoing, blocked, review, done]"],
+    ],
+  },
+  {
+    ask: "Run the tests when a task reaches review",
+    file: "boards/web/board.yml",
+    change: "+1",
+    who: "codex · drag-cards",
+    lines: [
+      [" ", "  on_status:"],
+      ["+", '    review: ["npm test"]'],
+    ],
+  },
+  {
+    ask: "Link my .env in every new copy",
+    file: "repos.yml",
+    change: "+1",
+    who: "pi · export",
+    lines: [
+      [" ", "  setup:"],
+      ["+", '    - ln -sf "$MAIN_CHECKOUT/.env" .env'],
+    ],
+  },
+];
+
+const sign = { "+": "+", "-": "−", " ": " " };
+const kind = { "+": "add", "-": "del", " ": "ctx" };
 ---
 
 <Section id="asking">
@@ -35,62 +81,31 @@ import Dot from "../components/Dot.astro";
         settings screen to hunt through.
       </p>
     </div>
-    <div class="stage">
-      <Drawn
-        class="asking-shot"
-        label="A task space: asked for a column for blocked tasks, Claude Code has edited the board's board.yml, open beside it with the new column."
-      >
-        <div class="win">
-          <div class="tbar">
-            <span class="lights" aria-hidden="true">
-              <i class="tl"></i>
-              <i class="tl"></i>
-              <i class="tl"></i>
-            </span>
-            <span class="secondary">web</span>
-            <span class="quiet">/</span>
-            <span>Fix token refresh race</span>
-            <span class="quiet">·</span>
-            <span class="secondary">ongoing</span>
-          </div>
-          <div class="panes">
-            <div class="pane">
-              <div class="ptabs">
-                <span class="on">
-                  <Dot state="idle" />
-                  kemi<span class="for">claude</span>
+    <ol
+      class="asks stage"
+      aria-label="Three things asked of an agent, and the line of a file each changed"
+    >
+      {asks.map(({ ask, file, change, who, lines }) => (
+        <li class="ask">
+          <p class="said">“{ask}”</p>
+          <p class="what">
+            <span class="file">{file}</span>
+            <span class="count">{change}</span>
+            <span class="who">{who}</span>
+          </p>
+          <div class="diff">
+            {lines.map(([mark, line]) => (
+              <div class:list={["l", kind[mark]]}>
+                <span class="mark" aria-hidden="true">
+                  {sign[mark]}
                 </span>
-                <span class="r">done</span>
+                {line}
               </div>
-              <pre class="term"><span class="m">›</span> add a column for blocked tasks
-
-<span class="m">read</span>   boards/web/board.yml
-<span class="m">edit</span>   boards/web/board.yml  <span class="m">+1 −1</span>
-
-Added blocked, between ongoing and review.
-The web board shows it now.
-
-<span class="you">›</span> <i class="caret wait"></i></pre>
-            </div>
-            <div class="pane">
-              <div class="ptabs">
-                <span>doka</span>
-                <span class="on">board.yml</span>
-              </div>
-              <pre class="term"><span class="ln">1</span>columns: [todo, ongoing, blocked, review, done]
-<span class="ln">2</span>
-<span class="ln">3</span>hooks:
-<span class="ln">4</span>  on_status:
-<span class="ln">5</span>    review: ["npm test"]
-<span class="ln">6</span>    done:
-<span class="ln">7</span>      - git push -u origin HEAD
-<span class="ln">8</span>      - name: open the pull request
-<span class="ln">9</span>        cmd: gh pr create --fill</pre>
-            </div>
+            ))}
           </div>
-        </div>
-      </Drawn>
-    </div>
+        </li>
+      ))}
+    </ol>
   </div>
 </Section>
 
@@ -100,24 +115,80 @@ The web board shows it now.
     text-transform: none;
   }
 
-  /* Two panes of a task's space, drawn at 960 by 372 and scaled to fit the column. */
-  .stage :global(.asking-shot) {
-    --w: 960px;
-    --h: 372px;
-    --min: 0.46;
+  .asks {
+    margin-bottom: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .panes {
-    height: 330px;
+  /* A hairline over each ask, as the cells of a few more tricks have. */
+  .ask {
+    padding: 28px 0 32px;
+    border-top: var(--hairline-width) solid var(--frame);
   }
 
-  /* What a pane is for, beside its handle, in grey (decisions.md §6). */
-  .for {
-    color: var(--text-secondary);
+  .ask:first-child {
+    padding-top: 0;
+    border-top: 0;
   }
 
-  /* The caret where you type, waiting on you. */
-  .caret.wait {
-    background: var(--text);
+  /* Said out loud: the display face in sentence case, as the section's statement is. */
+  .said {
+    margin: 0;
+    color: var(--bone);
+    font: 900 clamp(26px, 2.9vw, 44px) / 1.04 var(--font-display);
+    letter-spacing: -0.025em;
+    text-indent: -0.42em;
+    text-wrap: balance;
+  }
+
+  /* What it changed: the file, its count, and at the right who was asked, in which task. */
+  .what {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin: 20px 0 0;
+    color: var(--bone-quiet);
+    font: var(--size-label) / 1.5 var(--font);
+  }
+
+  .what .file {
+    color: var(--bone);
+  }
+
+  .what .who {
+    margin-left: auto;
+  }
+
+  /* The diff, in mono, as the file holds it: the line added in bone, the one taken out quiet. */
+  .diff {
+    margin-top: 10px;
+    padding: 12px 16px;
+    border-left: var(--hairline-width) solid var(--frame);
+    font: var(--size-label) / 1.7 var(--font);
+    overflow-x: auto;
+  }
+
+  .l {
+    white-space: pre;
+  }
+
+  .mark {
+    display: inline-block;
+    width: 2ch;
+  }
+
+  .add {
+    color: var(--bone);
+  }
+
+  .del {
+    color: var(--bone-quiet);
+    text-decoration: line-through;
+    text-decoration-color: var(--bone-quiet);
+  }
+
+  .ctx {
+    color: var(--bone-quiet);
   }
 </style>

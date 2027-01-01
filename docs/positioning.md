@@ -189,10 +189,13 @@ more tricks: confidence, oyez keeping up with you.
   on the spot. / That's how you get started: on day one, an agent sets oyez up for you. It's also
   how oyez keeps up with you after that. **The way you work changes; oyez changes with it.** No
   settings screen to hunt through.
-- **Visual:** a task's space, `web / Fix token refresh race · ongoing`: at the left, `kemi claude`,
-  its turn over and seen (the hollow ring, `done`), asked for a column for blocked tasks, its
-  `edit boards/web/board.yml +1 −1`; at the right, `board.yml` open in a tab of the shell's pane,
-  `blocked` among its columns.
+- **Visual:** no window (David, 2 January 2027: a third window of the app was "a lot"; "a good
+  idea to show examples"). The three asks the words quote, beside them, each said out loud in the
+  display face in sentence case (“Add a column for blocked tasks”), then under it in mono what it
+  changed: the file and its count (`boards/web/board.yml +1 −1`), at the right the agent and the
+  task it was asked in (`claude · fix-auth`, `codex · drag-cards`, `pi · export`: any agent,
+  any task), and the diff, the line taken out quiet and struck, the one added in bone. A hairline
+  between the asks, as the cells have.
 - **Never** that the agent changes this Mac's Settings, until `oyez-app/agent-settings` ships.
 
 The cell stays: Your board is a folder (no lock-in, said as worth). Its one-line `git diff`
