@@ -10,7 +10,7 @@
 // goes down: the ask as a prompt you sent, not a title (David's note), no agent or task named
 // ("noise"); the lines it wrote, in mono; and a piece of the app as it then is, drawn at its own
 // size (`Drawn`): the board with its new column, a card whose review hook runs, the board seen in
-// a view of your own tasks (for the `.env` ask, "hard to understand on the landing"). Nothing
+// a view of your own tasks. Nothing
 // about this Mac's settings: they are not the agent's until `oyez-app/agent-settings` ships.
 import Section from "../components/Section.astro";
 import Drawn from "../components/Drawn.astro";
@@ -43,8 +43,8 @@ const [ongoing, blocked, review] = [column("ongoing"), column("blocked"), column
       </p>
       <p class="lede">
         You never have to open them. Tell your agent what you want, from any task: "add a column for
-        blocked tasks", "run the tests when a task reaches review", "link my <code>.env</code> in
-        every new copy". It edits the files, and oyez changes on the spot.
+        blocked tasks", "run the tests when a task reaches review", "show me only my tasks". It
+        edits the files, and oyez changes on the spot.
       </p>
       <p class="lede">
         That's how you get started: on day one, an agent sets oyez up for you. It's also how oyez

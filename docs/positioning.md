@@ -186,7 +186,7 @@ more tricks: confidence, oyez keeping up with you.
   that run your tests or open a pull request when a task moves on, how each task's copy of the
   code gets ready: it's all a few plain files in your vault. / You never have to open them. Tell
   your agent what you want, from any task: "add a column for blocked tasks", "run the tests when
-  a task reaches review", "link my `.env` in every new copy". It edits the files, and oyez changes
+  a task reaches review", "show me only my tasks". It edits the files, and oyez changes
   on the spot. / That's how you get started: on day one, an agent sets oyez up for you. It's also
   how oyez keeps up with you after that. **The way you work changes; oyez changes with it.** No
   settings screen to hunt through.
@@ -205,7 +205,7 @@ more tricks: confidence, oyez keeping up with you.
     tasks", its dot violet, `npm test 4s`.
   - `show me only my tasks`: `views.yml`, the board in the view, `web / mine ▾  2 of 9 tasks`. It
     replaced `link my .env in every new copy` (David: "hard to understand on the landing", a pain
-    that is clear for worktrees); the words above still quote the `.env` ask, as positioning does.
+    that is clear for worktrees); the words above say it too, as positioning does since the same day.
     Stacked on a tablet or a phone.
 - **Never** that the agent changes this Mac's Settings, until `oyez-app/agent-settings` ships.
 
