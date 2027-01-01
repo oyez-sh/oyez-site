@@ -3,7 +3,8 @@
 // juggling and its answer), the rest of oyez in a grid you scan in ten seconds (David, 28 December
 // 2026: "oyez is also: hooks, diffs, ⌘-click, fast", each opening a page with more): two
 // columns, a cell each, its title in display capitals, one line, and the docs page that says
-// more. The checks were a section of their own until then (Pillar 3), and your agents and plain
+// more; eight since 0.7.0 (David, 1 January 2027, `oyez-web/page-catches-up`: search, and views,
+// pending its line in positioning). The checks were a section of their own until then (Pillar 3), and your agents and plain
 // files a quarter each (Foundations B and A). Then the two facts the page keeps whole, under the
 // band's rule: what it doesn't do (speed, Foundation C, in a line of it, without numbers: David,
 // 26 December 2026) and the price (L0 call 3). Bone rules between them, as the manifesto sets
@@ -16,12 +17,14 @@ interface Also {
   line: string;
   /** The docs page that says more, and its link's words; none when there is no page yet. */
   more?: { href: string; label: string };
+  /** What the cell waits on before it ships, when its line is not yet the oyez repo's positioning.md's. */
+  pending?: string;
 }
 
 const also: Also[] = [
   {
     title: "Hooks on every column.",
-    line: "Land a task in a column and its hooks run, one line of YAML each: your tests, a push, the pull request, a deploy, a ping to your chat. One that fails takes the task back.",
+    line: "Land a task in a column and its hooks run, one line of YAML each: your tests, a push, the pull request, a deploy, a ping to your chat. Each runs in a pane of the task, where you watch. One that fails takes the task back.",
     more: { href: "/docs/automation/hooks", label: "Hooks" },
   },
   {
@@ -35,9 +38,20 @@ const also: Also[] = [
     more: { href: "/docs/concepts/spaces-and-panes", label: "Spaces and panes" },
   },
   {
+    title: "Find what scrolled by.",
+    line: "⇧⌘F finds what any task's terminals printed, even lines an agent has since drawn over, closed spaces included.",
+    more: { href: "/docs/concepts/spaces-and-panes", label: "Spaces and panes" },
+  },
+  {
     title: "Bring your own agent.",
     line: "Claude Code, Codex and pi connect in one click; any other CLI agent with one line. Switch tomorrow; the board does not care.",
     more: { href: "/docs/agents/connecting", label: "Connecting agents" },
+  },
+  {
+    title: "Your board, seen your way.",
+    line: "Tag tasks, then save views of a board, mine or #web, in one file, the same for everyone who opens it.",
+    more: { href: "/docs/concepts/boards", label: "Boards" },
+    pending: "a line for views and tags in the oyez repo's positioning.md",
   },
   {
     title: "Your board is a folder.",
@@ -61,6 +75,8 @@ const gives = [
   "Every feature in the app.",
   "Sync through your own git remote.",
   "Any number of boards and agents.",
+  // The oyez repo's positioning.md §6 (David, 29 December 2026): said as "open source, MIT".
+  "Open source, MIT.",
   "No account, no credit card.",
 ];
 // David, 12 December 2026: "cheekier". True: there is no account to sign up for.
@@ -71,8 +87,8 @@ const cheek = "We don't want your email either.";
   <div>
     <h2 class="h">A few more tricks.</h2>
     <div class="also">
-      {also.map(({ title, line, more }) => (
-        <div class="cell">
+      {also.map(({ title, line, more, pending }) => (
+        <div class="cell" data-pending={pending}>
           <h3 class="t">{title}</h3>
           <p class="say">{line}</p>
           {more && (

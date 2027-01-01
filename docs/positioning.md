@@ -47,7 +47,7 @@ its answer, the space); the rest of oyez is one grid, each cell opening its docs
 docs say better (the space's notes, the FAQ) is left to them.
 
 **The order:** 1 (the hero), 2 (the problem and its answer, one section), 4 (the space); then
-**a few more tricks**, a grid of six cells (5, 14, 15, 7, 6, 8); then what it doesn't do (9) and
+**a few more tricks**, a grid of eight cells (5, 14, 15, 16, 7, 17, 6, 8; six until 1 January 2027); then what it doesn't do (9) and
 the price (10), side by side; then what you shipped (12); then the close (13), the mantra. 3 and
 11 are off the page. The
 numbers below keep the sections' old places.
@@ -58,14 +58,16 @@ and it'd open to other pages with more info"): the heading **A few more tricks.*
 not "oyez is also"), then two columns of cells, a hairline
 over each row, each a title in display capitals, one line, and its docs page:
 
-| Cell                                                                                                                                                                                                                                                                     | Docs page           |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
-| **Hooks on every column.** Land a task in a column and its hooks run, one line of YAML each: your tests, a push, the pull request, a deploy, a ping to your chat. One that fails takes the task back. (5; David, 28 December 2026: "not really checks, it's any script") | Hooks →             |
-| **A diff of each round.** Only what changed since you last looked. Select lines, press ⌘L, and your note goes to the agent. (14)                                                                                                                                         | Review →            |
-| **⌘-click everything.** A path, a URL, a task's id, a pane's name: whatever a terminal prints takes you there. (15)                                                                                                                                                      | Spaces and panes →  |
-| **Bring your own agent.** Claude Code, Codex and pi connect in one click; any other CLI agent with one line. Switch tomorrow; the board does not care. (7)                                                                                                               | Connecting agents → |
-| **Your board is a folder.** Every task is a markdown file in your git repository. Read it on GitHub, edit it in vim. No database to lock you in. (6)                                                                                                                     | Boards →            |
-| **Native, and fast.** Rust, drawn on the GPU with GPUI, the framework behind Zed. Not a website in a trench coat. (8)                                                                                                                                                    | none yet            |
+| Cell                                                                                                                                                                                                                                                                                                                                                                 | Docs page           |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| **Hooks on every column.** Land a task in a column and its hooks run, one line of YAML each: your tests, a push, the pull request, a deploy, a ping to your chat. Each runs in a pane of the task, where you watch. One that fails takes the task back. (5; David, 28 December 2026: "not really checks, it's any script"; where they run, Pillar 3, 1 January 2027) | Hooks →             |
+| **A diff of each round.** Only what changed since you last looked. Select lines, press ⌘L, and your note goes to the agent. (14)                                                                                                                                                                                                                                     | Review →            |
+| **⌘-click everything.** A path, a URL, a task's id, a pane's name: whatever a terminal prints takes you there. (15)                                                                                                                                                                                                                                                  | Spaces and panes →  |
+| **Find what scrolled by.** ⇧⌘F finds what any task's terminals printed, even lines an agent has since drawn over, closed spaces included. (16; Pillar 2, David, 1 January 2027)                                                                                                                                                                                      | Spaces and panes →  |
+| **Bring your own agent.** Claude Code, Codex and pi connect in one click; any other CLI agent with one line. Switch tomorrow; the board does not care. (7)                                                                                                                                                                                                           | Connecting agents → |
+| **Your board, seen your way.** Tag tasks, then save views of a board, mine or #web, in one file, the same for everyone who opens it. (17; David, 1 January 2027; **pending** a line for views and tags in the oyez repo's `positioning.md`, which has none yet: the cell does not ship before it)                                                                    | Boards →            |
+| **Your board is a folder.** Every task is a markdown file in your git repository. Read it on GitHub, edit it in vim. No database to lock you in. (6)                                                                                                                                                                                                                 | Boards →            |
+| **Native, and fast.** Rust, drawn on the GPU with GPUI, the framework behind Zed. Not a website in a trench coat. (8)                                                                                                                                                                                                                                                | none yet            |
 
 ### 1. Hero
 
@@ -201,8 +203,8 @@ A cell of a few more tricks since 28 December 2026, without numbers (David, 26 D
 
 - **Heading:** Free for individuals.
 - **Beside it**, a line each (David, 11 December 2026: the price said once): Every feature in the
-  app. Sync through your own git remote. Any number of boards and agents. No account, no credit
-  card. We don't want your email either. Nothing about teams (nothing is said until there is something to say; a paid plan may
+  app. Sync through your own git remote. Any number of boards and agents. Open source, MIT (the oyez repo's
+  `positioning.md` §6; on the page since 1 January 2027). No account, no credit card. We don't want your email either. Nothing about teams (nothing is said until there is something to say; a paid plan may
   come with a feature that needs one). **confirm** the exact words (L0 call 3).
 
 ### 11. FAQ
@@ -331,7 +333,7 @@ David reviews (§9 here, item 8).
 5. Whether to name competitors anywhere, and each claim about them checked.
 6. Agent logos (trademark use) or names in type only. Recommendation: type only.
 7. ~~Open source or not, for the FAQ~~: answered (the oyez repo's `positioning.md` §6, David, 29
-   December 2026): open source, under MIT, at `github.com/oyez-sh/oyez` since 0.4.0. Whether the
-   page says it, and where, is a line proposed in `oyez-web/page-catches-up`.
+   December 2026): open source, under MIT, at `github.com/oyez-sh/oyez` since 0.4.0. The page says
+   it in the price's list, "Open source, MIT." (David, 1 January 2027).
 8. The in-app diff in real use (Pillar 3): once it is where David reviews before a PR, it leads
    Pillar 3's section and the video; until then, the checks do.
