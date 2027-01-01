@@ -33,8 +33,8 @@ drawing of the app, where the app draws it), coral only for failure. The page it
 language of the dot before anyone installs.
 
 **The arc: anxiety, relief, confidence, pride.** The page is one story, told in four feelings,
-then the close. Anxiety: the juggling, an agent stuck since lunch (the problem). Relief: a status
-light tells you where you are needed, and every task has its own copy of the code (the problem's
+then the close. Anxiety: the juggling, an agent stuck since lunch (the problem). Relief: the agent
+dot tells you where you are needed, and every task has its own copy of the code (the problem's
 answer, the space). Confidence: a few more tricks, the hooks on every column first. Pride: a week
 of finished work, laid out by day (what you shipped, 12: cut for a shorter page, then back, David,
 28 December 2026), just before the mantra. Every section belongs to one of the feelings; a
@@ -88,11 +88,12 @@ over each row, each a title in display capitals, one line, and its docs page:
   carries on; another fixes its test, writes its summary and moves its own task to review; it is
   opened, then moved to done while its checks run. The shortcuts are captioned under the window.
   No laptop frame, no gradient. The board drawn live it replaced (`HeroBoard`: three agents
-  breathe lime, one turns blue, ⇧⌘U, a task slides into review on its own) stays for reuse.
+  breathe lime, one turns blue, ⇧⌘U, a task slides into review on its own) stays for reuse,
+  redrawn with 0.7.0's cards and pies.
 - **The releases** (David, 1 January 2027, `oyez-site/latest-release-indicator`): under the loop,
   the window's whole width, every release going slowly left, newest first, each its version, day and
   headline, opening its notes. The newest says what the app's status bar says of it,
-  `oyez 0.6 is out ↗ · 1 Jan`, where it rests for a reader who turned motion off. Read from the
+  `oyez 0.7 is out ↗ · 1 Jan`, where it rests for a reader who turned motion off. Read from the
   release notes as the page is built, never typed: it says oyez is alive, and ships often.
 
 Drawn before it and dropped (28 December 2026): "Tasks. Not tabs." (the solution, which the
@@ -118,10 +119,14 @@ section). Plain words at the top of the page; keys and how it works come further
   calls oyez a Mac terminal. Then the answer: In oyez every task is a
   card, and every agent on it has a dot: lime while it works, blue when it needs you. **You see
   where you are needed at a glance.**
-- **Visual:** the answer only, beside the words: three agents on a board, each with its dot (one
-  working, lime; one waiting on you, blue; one finished, in review; its blue card says
-  `done · 12m`, a finished turn not yet seen, §7), the status bar under it. No caption (David,
-  28 December 2026).
+- **Visual:** the answer only, beside the words: three agents on a board, drawn as the app draws
+  it since 0.7.0 (`decisions.md` §6 "A card", §4 column states): each column's pie before its
+  name; a card with two agents, a dot each, the one asking permission first, blue, its card saying
+  `needs permission 12m` in blue; a card whose agent runs its tests, lime, `testing 16s`; a task
+  in review with no agent left, `+126 −1 · ✓ 2 checks`, and two not started, each taking its
+  column's pie as its dot; the status bar under it, `2 agents working · 1 waiting on you`. No
+  caption (David, 28 December 2026). It was three rows, one meta line each (`rename · done · 12m`),
+  until 0.7.0's cards.
 - **Cut** (28 December 2026): the terminal with nine tabs, the page's only "before" image (the
   words say it), and the answer's own heading, "Every agent. One glance." (`positioning.md` §9
   still titles the act with it).
@@ -141,7 +146,8 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
   its own branch, its markdown file; type `claude`, `codex` or `pi` as you always do; quit,
   reboot, come back Monday.)
 - **Visual:** a task's space, drawn as the app is since its pane handles (`decisions.md` §6, the
-  oyez repo's `mockups/oyez-pane-names`): at the left, `tamo claude` thinking, its tests run in a
+  oyez repo's `mockups/oyez-pane-names`), its title bar saying the task's column,
+  `app / Drag tasks between columns · ongoing` (since 0.5.0): at the left, `tamo claude` thinking, its tests run in a
   pane of their own (`oyez run`, `fabu, beside this one`), and `zofi pi` under it, `needs you`
   with a question; at the right, the task file, then `fabu cargo` running `cargo test · 16s`; the
   status bar under them (`1 agent working · 1 waiting on you`). No source file (David, 28

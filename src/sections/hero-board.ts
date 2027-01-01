@@ -2,34 +2,44 @@
 // agents work; one turns blue, asking permission, and a macOS banner comes in; ⇧⌘U is pressed and
 // it works again; a task lands in review on its own; then it starts over. The page draws its
 // first moment on the server and its script plays the rest from here, so both draw the same
-// markup.
+// markup. Its cards are the app's since 0.7.0 (components/card.ts).
+
+import { card, header, pies, type Part } from "../components/card";
 
 type Column = "todo" | "ongoing" | "review" | "done";
 type Dot = "idle" | "working" | "waiting";
 
-const columns: Column[] = ["todo", "ongoing", "review", "done"];
+// The board's columns and their pies, as the app draws them since 0.7.0 (components/card.ts).
+const columns = pies<{ name: Column; state: "not-started" | "started" | "done" }>([
+  { name: "todo", state: "not-started" },
+  { name: "ongoing", state: "started" },
+  { name: "review", state: "started" },
+  { name: "done", state: "done" },
+]);
 
-const tasks: Record<string, { title: string; meta?: string }> = {
-  m63: { title: "M6.3 Domain, landing page, brand assets", meta: "m6-3 · 10h ago" },
-  m61: { title: "M6.1 Signing, notarization, DMG, Homebrew cask", meta: "m6-1 · 1d ago" },
-  m62: { title: "M6.2 Auto-update", meta: "m6-2 · 1d ago" },
-  m55: { title: "M5.5 Settings: shortcuts and theme", meta: "m5-5 · 2d ago" },
-  m52: { title: "M5.2 Views and the filter query", meta: "m5-2 · 2d ago" },
-  esc: { title: 'Replace "esc" in the new task sheet with a close button' },
-  ren: { title: "Click the task name in the title bar to rename it" },
-  drag: { title: "Drag tasks between columns" },
-  m46: { title: "M4.6 From a branch to its task", meta: "m4-6 · +46 −9 · 2h ago" },
-  m56: { title: "M5.6 Away from the window", meta: "m5-6 · +131 −20 · 3h ago" },
-  d1: { title: "M4.2 Pull, push, sync states" },
-  d2: { title: "M4.4 Code state, read only" },
-  d3: { title: "M5.1 Go to (⌘P) and commands (⇧⌘P)" },
-  d4: { title: "M1.7 Reopen a closed pane" },
-  d5: { title: "M1.8 Tabs in panes" },
-  d6: { title: "M1.9 The app's icon in the Dock" },
-  d7: { title: "M2.7 The task menu" },
+const tasks: Record<string, { id: string; title: string; line?: Part[] }> = {
+  m63: { id: "m6-3", title: "M6.3 Domain, landing page, brand assets" },
+  m61: { id: "m6-1", title: "M6.1 Signing, notarization, DMG, Homebrew cask" },
+  m62: { id: "m6-2", title: "M6.2 Auto-update" },
+  m55: { id: "m5-5", title: "M5.5 Settings: shortcuts and theme" },
+  m52: { id: "m5-2", title: "M5.2 Views and the filter query" },
+  esc: { id: "esc-close", title: 'Replace "esc" in the new task sheet with a close button' },
+  ren: { id: "rename", title: "Click the task name in the title bar to rename it" },
+  drag: { id: "drag-cards", title: "Drag tasks between columns" },
+  m46: { id: "m4-6", title: "M4.6 From a branch to its task", line: [{ work: "+46 −9" }] },
+  m56: { id: "m5-6", title: "M5.6 Away from the window", line: [{ work: "+131 −20" }] },
+  d1: { id: "m4-2", title: "M4.2 Pull, push, sync states" },
+  d2: { id: "m4-4", title: "M4.4 Code state, read only" },
+  d3: { id: "m5-1", title: "M5.1 Go to (⌘P) and commands (⇧⌘P)" },
+  d4: { id: "m1-7", title: "M1.7 Reopen a closed pane" },
+  d5: { id: "m1-8", title: "M1.8 Tabs in panes" },
+  d6: { id: "m1-9", title: "M1.9 The app's icon in the Dock" },
+  d7: { id: "m2-7", title: "M2.7 The task menu" },
+  d8: { id: "m5-4", title: "M5.4 Column menu" },
 };
 
-const done = ["d1", "d2", "d3", "d4", "d5", "d6", "d7"];
+// A finished column shows its 8 newest, then how many more (decisions.md §6, Calm).
+const done = ["d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8"];
 const todo = ["m63", "m61", "m62", "m55", "m52"];
 
 export interface Step {
@@ -37,7 +47,8 @@ export interface Step {
   at: number;
   columns?: Record<Column, string[]>;
   dots?: Record<string, Dot>;
-  metas?: Record<string, string>;
+  /** What a card's line says, the most important first; an empty list says nothing. */
+  lines?: Record<string, Part[]>;
   working?: number;
   waiting?: number;
   /** A card that just changed, lit a moment. */
@@ -55,10 +66,9 @@ export const steps: Step[] = [
     at: 0,
     columns: { todo, ongoing: ["esc", "ren", "drag"], review: ["m46", "m56"], done },
     dots: { esc: "working", ren: "working", drag: "working" },
-    metas: {
-      esc: 'esc-close · <span class="w">testing</span> 16s',
-      ren: 'rename · <span class="w">editing</span> 4s',
-      drag: 'drag-cards · <span class="w">cargo check</span> 12m',
+    lines: {
+      esc: [{ doing: "testing", time: "16s" }],
+      drag: [{ doing: "running", time: "12m" }],
     },
     working: 3,
     waiting: 0,
@@ -66,10 +76,9 @@ export const steps: Step[] = [
   {
     at: 2600,
     dots: { drag: "waiting" },
-    metas: {
-      drag: 'drag-cards · <span class="q">permission</span>',
-      esc: 'esc-close · <span class="w">testing</span> 19s',
-      ren: 'rename · <span class="w">editing</span> 7s',
+    lines: {
+      drag: [{ need: "needs permission", since: "0s" }],
+      esc: [{ doing: "testing", time: "19s" }],
     },
     working: 2,
     waiting: 1,
@@ -81,7 +90,7 @@ export const steps: Step[] = [
     at: 6700,
     banner: false,
     dots: { drag: "working" },
-    metas: { drag: 'drag-cards · <span class="w">cargo test</span> 0s' },
+    lines: { drag: [{ doing: "testing", time: "0s" }] },
     working: 3,
     waiting: 0,
   },
@@ -89,10 +98,9 @@ export const steps: Step[] = [
     at: 9400,
     columns: { todo, ongoing: ["ren", "drag"], review: ["esc", "m46", "m56"], done },
     dots: { esc: "idle" },
-    metas: {
-      esc: "esc-close · +12 −1 · now",
-      ren: 'rename · <span class="w">editing</span> 13s',
-      drag: 'drag-cards · <span class="w">cargo test</span> 3s',
+    lines: {
+      esc: [{ work: "+12 −1" }],
+      drag: [{ doing: "testing", time: "3s" }],
     },
     working: 2,
     waiting: 0,
@@ -104,7 +112,7 @@ export const steps: Step[] = [
 export interface State {
   columns: Record<Column, string[]>;
   dots: Record<string, Dot>;
-  metas: Record<string, string>;
+  lines: Record<string, Part[]>;
   working: number;
   waiting: number;
 }
@@ -114,7 +122,7 @@ export function apply(state: State, step: Step): State {
   return {
     columns: step.columns ? structuredClone(step.columns) : state.columns,
     dots: { ...state.dots, ...step.dots },
-    metas: { ...state.metas, ...step.metas },
+    lines: { ...state.lines, ...step.lines },
     working: step.working ?? state.working,
     waiting: step.waiting ?? state.waiting,
   };
@@ -125,37 +133,30 @@ export function first(): State {
   const empty: State = {
     columns: { todo: [], ongoing: [], review: [], done: [] },
     dots: {},
-    metas: {},
+    lines: {},
     working: 0,
     waiting: 0,
   };
   return apply(empty, steps[0] ?? { at: 0 });
 }
 
-function card(state: State, id: string): string {
-  const task = tasks[id];
-  if (!task) return "";
-  const isDone = done.includes(id);
-  const dot = isDone ? "done" : (state.dots[id] ?? "idle");
-  const meta = isDone ? "" : (state.metas[id] ?? task.meta ?? "");
-  return (
-    `<div class="card${isDone ? " dn" : ""}" data-id="${id}"><i class="dot ${dot}"></i>` +
-    `<span class="t">${task.title}</span>` +
-    (meta ? `<span class="m">${meta}</span>` : "") +
-    "</div>"
-  );
-}
-
-/** The four columns. */
+/** The four columns, each card as the app draws it. */
 export function board(state: State): string {
   return columns
-    .map((column) => {
-      const list = state.columns[column];
-      const count = column === "done" ? 35 : list.length;
+    .map(({ name, pie }) => {
+      const list = state.columns[name];
+      const count = name === "done" ? 35 : list.length;
+      const cards = list.map((key) => {
+        const task = tasks[key];
+        if (!task) return "";
+        const dot = state.dots[key] ?? "idle";
+        const line = state.lines[key] ?? task.line;
+        const agents = dot === "idle" ? [] : [dot];
+        return card({ ...task, key, agents, ...(line && { line }) }, pie);
+      });
       return (
-        `<section><div class="ch">${column}<span>${count}</span></div>` +
-        list.map((id) => card(state, id)).join("") +
-        (column === "done" ? '<div class="more">28 more</div>' : "") +
+        `<section>${header(name, pie, count)}${cards.join("")}` +
+        (name === "done" ? `<div class="more">${count - list.length} more</div>` : "") +
         "</section>"
       );
     })

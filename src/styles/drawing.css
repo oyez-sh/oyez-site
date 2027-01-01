@@ -184,3 +184,111 @@
   color: var(--text);
   font-size: 11px;
 }
+
+/*
+ * A board's column header and card (components/card.ts), as the app draws them since 0.7.0
+ * (board.rs; theme.rs `layout`: ROW_PAD, ROW_GAP, ROW_COLUMN_GAP, ROW_DOT_TOP, COLUMN_LIST_PAD_TOP,
+ * PIE_DROP; mockups/oyez-card.html, oyez-board.html).
+ */
+
+/* Its pie before its name, on the name's x-height, then its count. */
+.ch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-8);
+  border-bottom: var(--hairline-width) solid var(--hairline);
+  color: var(--text-secondary);
+  font-size: var(--size-meta);
+  line-height: 18px;
+}
+
+.ch .pie {
+  flex: none;
+  margin-top: calc(2 * var(--pie-drop));
+}
+
+.card {
+  display: grid;
+  grid-template-columns: var(--dot) minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: var(--space-4);
+  padding: 12px 0;
+  border-bottom: var(--hairline-width) solid var(--hairline);
+  background: var(--ground);
+  font-size: var(--size-meta);
+  line-height: var(--leading);
+}
+
+/* A finished column's: quiet. */
+.card.quiet {
+  padding: 10px 0;
+}
+
+/* Its dot, its agents' dots stacked down from it, or its column's pie, in its title's first line. */
+.card > .dot,
+.card > .stack,
+.card > .cp {
+  grid-column: 1;
+  grid-row: 1;
+  margin-top: 6px;
+}
+
+.card .stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dot-gap);
+  height: var(--dot);
+}
+
+.card .cp {
+  color: var(--idle-ring);
+  line-height: 0;
+}
+
+.card .cp.quiet {
+  color: var(--quiet);
+}
+
+.card .pie {
+  display: block;
+}
+
+/* Bright while something is on it, grey at rest, regular once finished. */
+.card .ct {
+  grid-column: 2;
+  color: var(--text);
+  font-weight: var(--weight-semibold);
+  overflow-wrap: break-word;
+}
+
+.card .ct.rest {
+  color: var(--text-secondary);
+}
+
+.card .ct.done {
+  color: var(--text-secondary);
+  font-weight: var(--weight-regular);
+}
+
+.card .cid,
+.card .cl {
+  grid-column: 2;
+  color: var(--text-secondary);
+  white-space: pre;
+}
+
+.card .cid,
+.card .tg {
+  color: var(--quiet);
+}
+
+/* What a command or a hook is doing, in the primary tone; what its agents need from you, blue. */
+.card .doing {
+  color: var(--text);
+}
+
+.card .need {
+  color: var(--you);
+}

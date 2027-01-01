@@ -8,48 +8,51 @@
 import Section from "../components/Section.astro";
 import Drawn from "../components/Drawn.astro";
 import Dot from "../components/Dot.astro";
+import { card, header, pies, type Card, type ColumnState } from "../components/card";
 
-type Light = "idle" | "working" | "waiting";
-interface Card {
-  title: string;
-  meta: string;
-  light: Light;
-  /** The part of the meta line said in the primary tone: what it is doing, or that it needs you. */
-  doing?: string;
-}
-
-// Three agents, each a card: one working, one waiting on you, one finished and
-// in review; and two tasks not started.
-const columns: { name: string; cards: Card[] }[] = [
+// Three agents on two cards, as the app draws its cards since 0.7.0 (components/card.ts): one
+// card with two, one asking permission, blue, its dot first, and one working; one with an agent
+// running its tests. A task in review with no agent left, its code and checks, and two not
+// started: each takes its column's pie as its dot.
+const columns = pies<{ name: string; state: ColumnState; cards: Card[] }>([
   {
     name: "todo",
+    state: "not-started",
     cards: [
-      { title: "Settings: shortcuts and theme", meta: "m5-5 · 2d ago", light: "idle" },
-      { title: "Auto-update", meta: "m6-2 · 2d ago", light: "idle" },
+      { id: "m5-5", title: "Settings: shortcuts and theme", tags: ["ui"] },
+      { id: "m6-2", title: "Auto-update" },
     ],
   },
   {
     name: "ongoing",
+    state: "started",
     cards: [
       {
+        id: "rename",
         title: "Rename a task from the title bar",
-        meta: "rename · ",
-        doing: "done · 12m",
-        light: "waiting",
+        agents: ["waiting", "working"],
+        line: [{ need: "needs permission", since: "12m" }],
       },
       {
+        id: "drag-cards",
         title: "Drag tasks between columns",
-        meta: "drag-cards · ",
-        doing: "testing 16s",
-        light: "working",
+        agents: ["working"],
+        line: [{ doing: "testing", time: "16s" }],
       },
     ],
   },
   {
     name: "review",
-    cards: [{ title: "Export a board as markdown", meta: "export · +126 −1 · now", light: "idle" }],
+    state: "started",
+    cards: [
+      {
+        id: "export",
+        title: "Export a board as markdown",
+        line: [{ work: "+126 −1 · ✓ 2 checks" }],
+      },
+    ],
   },
-];
+]);
 ---
 
 <Section id="how">
@@ -69,7 +72,7 @@ const columns: { name: string; cards: Card[] }[] = [
     <div class="stage">
       <Drawn
         class="board-shot"
-        label="Three agents on a board: one working, its dot lime; one waiting on you, its dot blue; one finished, in review."
+        label="Three agents on a board: a card with two, one asking permission, its dot blue, one working, lime; a card whose agent runs its tests, lime; a task in review, its code and checks. The status bar reads 2 agents working, 1 waiting on you."
       >
         <div class="win">
           <div class="tbar">
@@ -82,28 +85,18 @@ const columns: { name: string; cards: Card[] }[] = [
             <span class="secondary">5 tasks</span>
           </div>
           <div class="cols">
-            {columns.map(({ name, cards }) => (
+            {columns.map(({ name, pie, cards }) => (
               <div>
-                <div class="ch">
-                  {name}
-                  <span>{cards.length}</span>
-                </div>
-                {cards.map(({ title, meta, doing, light }) => (
-                  <div class="card">
-                    <Dot state={light} />
-                    <span class="t">{title}</span>
-                    <span class:list={["m", { you: light === "waiting" }]}>
-                      {meta}
-                      {doing && <span class="w">{doing}</span>}
-                    </span>
-                  </div>
+                <Fragment set:html={header(name, pie, cards.length)} />
+                {cards.map((task) => (
+                  <Fragment set:html={card(task, pie)} />
                 ))}
               </div>
             ))}
           </div>
           <div class="sbar">
             <span class="it">
-              <Dot state="working" />1 agent working
+              <Dot state="working" />2 agents working
             </span>
             <span class="sep">·</span>
             <span class="it lk">
@@ -123,9 +116,10 @@ const columns: { name: string; cards: Card[] }[] = [
     white-space: nowrap;
   }
 
-  /* The board, drawn at 760 by 356. */
+  /* The board, drawn at the app's least column width (220 px, layout::COLUMN_MIN_WIDTH), three
+     columns and its padding (MAIN_PAD, COLUMN_GAP), with no sidebar. */
   .stage :global(.board-shot) {
-    --w: 760px;
+    --w: 820px;
     --h: 356px;
     --min: 0.46;
   }
@@ -133,58 +127,13 @@ const columns: { name: string; cards: Card[] }[] = [
   .cols {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 32px;
     align-items: start;
     height: 279px;
-    padding: 20px 24px 0;
-  }
-
-  .ch {
-    display: flex;
-    gap: 8px;
-    padding-bottom: 8px;
-    border-bottom: var(--hairline-width) solid var(--hairline);
-    color: var(--text-secondary);
-    font-size: 12px;
-    line-height: 18px;
-  }
-
-  .card {
-    display: grid;
-    grid-template-columns: 6px minmax(0, 1fr);
-    column-gap: 10px;
-    row-gap: 4px;
-    padding: 12px 0;
-    border-bottom: var(--hairline-width) solid var(--hairline);
-    font-size: 12px;
-  }
-
-  .card :global(.dot) {
-    margin-top: 6px;
-  }
-
-  .t {
-    color: var(--text);
-    font-weight: 600;
-  }
-
-  .m {
-    grid-column: 2;
-    overflow: hidden;
-    color: var(--text-secondary);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .m .w {
-    color: var(--text);
-  }
-
-  .m.you .w {
-    color: var(--you);
+    padding: 24px 48px 0;
   }
 
   .cols + .sbar {
-    padding: 8px 24px;
+    padding: 8px 48px;
   }
 </style>

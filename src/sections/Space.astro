@@ -5,7 +5,8 @@
 // beside it (`fabu`), pi waiting on you under it, the task file at the right. No source file (David,
 // 28 December 2026: "I don't write code, I write prompts"). Its four notes (long
 // commands, worktrees, nothing lost, ⌘-click) are cut for a shorter page (28 December 2026): the
-// docs say them.
+// docs say them. Its title bar says the task's column, as the app's has since 0.5.0 (decisions.md §6,
+// "A space says its task's column").
 import Section from "../components/Section.astro";
 import Drawn from "../components/Drawn.astro";
 import Dot from "../components/Dot.astro";
@@ -34,6 +35,8 @@ import Dot from "../components/Dot.astro";
           <span class="secondary">app</span>
           <span class="quiet">/</span>
           <span>Drag tasks between columns</span>
+          <span class="quiet">·</span>
+          <span class="secondary">ongoing</span>
         </div>
         <div class="panes">
           <div class="column agents">
