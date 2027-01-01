@@ -18,6 +18,10 @@ Claude Code, Codex and pi connect in one click from Settings › Agents. Any oth
 
 No. You type `claude`, `codex` or `pi` in a pane, with the model and the words you choose. oyez never chooses an agent, and never starts or types into one of its own accord. It starts one only at your choice: the agent you pick in your first task's welcome, its prompt shown first, or one your agent starts in a task it creates when you ask, a tool call you approve each time. The one thing it tells an agent unasked is what happened to its own task since its last turn.
 
+## Is oyez open source?
+
+Yes, under MIT: the code is at [github.com/oyez-sh/oyez](https://github.com/oyez-sh/oyez), anyone's to read, fork and change. The name and the logo are not licensed, so a fork goes under a name and a logo of its own. The fonts are under the SIL Open Font License.
+
 ## Does oyez run agents in the cloud?
 
 No. They run on your Mac, in terminal panes where you can see them and step in. Nothing runs unseen and comes back as a finished diff.

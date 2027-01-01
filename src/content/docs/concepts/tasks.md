@@ -41,13 +41,13 @@ From the agent to you.
 
 ## Which frontmatter keys does oyez read?
 
-| Key        | What it is                                                                     |
-| ---------- | ------------------------------------------------------------------------------ |
-| `status`   | The column it sits in.                                                         |
-| `assignee` | Who it is for, a GitHub username: its avatar on the card.                      |
-| `tags`     | Words of yours.                                                                |
-| `repos`    | The repos it works in, by address (`github.com/org/name`), never a local path. |
-| `created`  | The day it was made.                                                           |
+| Key        | What it is                                                                                                      |
+| ---------- | --------------------------------------------------------------------------------------------------------------- |
+| `status`   | The column it sits in.                                                                                          |
+| `assignee` | Who it is for, a GitHub username: its avatar on the card.                                                       |
+| `tags`     | Its tags, words (`[auth, backend]`): on its card, found by `#auth`. See [Tags and views](/docs/concepts/views). |
+| `repos`    | The repos it works in, by address (`github.com/org/name`), never a local path.                                  |
+| `created`  | The day it was made.                                                                                            |
 
 Any other key is kept as written. oyez reads frontmatter with its own small reader, a subset of YAML: `key: value` (plain, `"double"` or `'single'` quoted), lists as `[a, b]` or one `- item` a line, and `#` comments. Anything else (nested maps, anchors, multi-line strings) is left as it is, key by key: never misread, never an error. A status change rewrites the value on its `status:` line and keeps its comment.
 
@@ -69,7 +69,7 @@ That comment is all an agent is told about how you work. It is yours to change i
 
 ## Who is a task assigned to?
 
-Starting a task assigns it to you: a task moved to `ongoing` (or `in-progress`) with no `assignee:` gets yours in the same write, whoever moved it, you or an agent. An assignee already there is kept.
+Starting a task assigns it to you: a task moved into a started column from one that is not (a column whose state is started, whatever its name: `ongoing`, `in-progress`, your board's own `doing`; see [Boards and columns](/docs/concepts/boards)), with no `assignee:`, gets yours in the same write, whoever moved it, you or an agent. An assignee already there is kept, and moving a task back out leaves it as it is.
 
 You are a GitHub or GitLab username, the first oyez finds of:
 

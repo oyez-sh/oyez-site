@@ -13,9 +13,10 @@ What is shared lives in the vault, versioned with git. What is this Mac's lives 
 | -------------------------- | ----------------------------------------------------------------- |
 | `boards/<board>/`          | A board. Every markdown file in it is a task.                     |
 | `boards/<board>/<id>.md`   | A task: frontmatter, title, spec, implementation, open questions. |
-| `boards/<board>/board.yml` | The board's columns, hooks and layouts.                           |
+| `boards/<board>/board.yml` | The board's columns, their states, hooks and layouts.             |
 | `template.md`              | What a new task looks like.                                       |
 | `repos.yml`                | How a task's copy of each repo is set up.                         |
+| `views.yml`                | The boards' saved views, the same for everyone.                   |
 
 ## In the vault, this Mac's
 
@@ -29,6 +30,8 @@ What is shared lives in the vault, versioned with git. What is this Mac's lives 
 | `.oyez/kept/<id>.json`     | What a task's code brought, as a range of commits per repo.           |
 | `.oyez/recent.json`        | The tasks you opened last, for go to.                                 |
 | `.oyez/boards-order.json`  | The sidebar's order of the boards, as you dragged them.               |
+| `.oyez/board-views.json`   | The view each board was last shown in, to open it there again.        |
+| `.oyez/drafts/`            | Your side of a task file's clash with an agent's edit, when not kept. |
 | `.oyez/windows.json`       | Where the window was.                                                 |
 | `.oyez/greeted.json`       | The username your git host greeted you by.                            |
 
@@ -42,6 +45,8 @@ What is shared lives in the vault, versioned with git. What is this Mac's lives 
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | `settings.json`  | This Mac's settings: switches, keys, vaults, `username`.                                                                    |
 | `update-checked` | The day oyez last checked for an update on its own.                                                                         |
+| `update-feed`    | The last update feed that verified, so a release found is said at launch, offline too.                                      |
+| `updates.json`   | The version last launched, for `new in 0.7 ↗`.                                                                              |
 | `hooks.yml`      | Hooks for every board's columns that say none, written by hand.                                                             |
 | `repos.json`     | The clones of your repos this Mac knows.                                                                                    |
 | `oyez.sock`      | The running app's socket, which `oyez` and the MCP server talk to.                                                          |

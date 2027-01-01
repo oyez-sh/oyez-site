@@ -12,18 +12,18 @@ An agent waiting on you is doing nothing, and a terminal tab does not tell you. 
 
 | Dot               | State          | Means                                                                                               |
 | ----------------- | -------------- | --------------------------------------------------------------------------------------------------- |
-| hollow grey ring  | idle           | No agent at work.                                                                                   |
+| grey pie          | idle           | No agent at work: the dot is its column's pie, an empty ring not started, a share started.          |
 | lime, breathing   | working        | An agent is working.                                                                                |
 | blue              | waiting on you | An agent asked a question or a permission, or its turn is over and you have not seen it: your move. |
 | violet, breathing | automating     | Its column's hooks are running.                                                                     |
 | coral             | check failed   | A hook failed, and took the task back where it came from.                                           |
-| dark grey         | done           | In the board's last column. It goes quiet.                                                          |
+| dark grey pie     | finished       | In a done or canceled column: full done, struck through canceled. It goes quiet.                    |
 
 Lime only where an agent is working, blue only where you can act, coral only for failure, violet only for what your own files run for you. When macOS reduces motion, the dots hold still.
 
 ## Where do I see them?
 
-- **A task's card**: its agents' dots, one per agent, waiting on you first, up to three; else violet while its hooks run, else coral while a check failed in its column, else quiet. Its meta line says only what the dot can't: how long an agent has been at it (`release-notes · 3m`), `needs permission`, `testing 16s`, `2 agents, 1 needs you`, or `hook failed` in coral.
+- **A task's card**: its agents' dots, one per agent, waiting on you first, up to three; else violet while its hooks run, else coral while a check failed in its column, else its column's pie, so the column's header explains every grey dot under it. Its line says what the dot can't, only when something happens: `needs permission 3m`, `needs you` or `finished` in blue, `testing 16s`, or `hook failed` in coral; its tip, how many agents (`3 agents, 1 needs you`) and how long one has thought. See [Boards and columns](/docs/concepts/boards).
 - **The sidebar**: one dot per live agent on each board (`web ●●●`), working first.
 - **A tab**: its own agent's dot, so an agent in a tab you are not looking at still shows.
 - **The status bar**: the vault's agents in one line, `2 agents working · 1 waiting on you`. A click on the blue half goes to the agent waiting longest.

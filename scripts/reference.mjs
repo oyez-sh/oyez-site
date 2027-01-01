@@ -188,6 +188,7 @@ const said = (keys) => {
 const where = /** @type {Record<string, string>} */ ({
   App: "anywhere",
   Board: "on a board",
+  Timeline: "on the done timeline",
   Space: "in a space",
   Terminal: "in a terminal",
   Form: "in a sheet",

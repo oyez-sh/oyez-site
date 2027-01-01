@@ -1,13 +1,13 @@
 {
   "//": "Written by scripts/reference.mjs from the oyez repo; never edited by hand.",
-  "commit": "8de6e1e",
+  "commit": "b95ffab",
   "mcp": {
     "server": "oyez",
     "instructions": "oyez keeps tasks as markdown files on boards, one column each. Use these tools to read and change them (get_task gives a task's file, update_task its fields, column and board); in an oyez pane, `task` defaults to the pane's own task. A task's status is yours to keep true: move it as its work moves, without asking. A move sets off its new column's hooks (a merge, a push), and its answer names them: whether they run now or wait for the person to confirm them. One that fails moves the task back where it came from. How they end, and any move the person makes, reach you as your next turn starts. For anything that may take more than a few seconds (builds, tests, servers), use run: it runs in a pane the person can see, and wait_for_exit tells you how it ended.",
     "tools": [
       {
         "name": "list_boards",
-        "description": "The boards, their columns and how many tasks each holds.",
+        "description": "The boards, their columns in order, each with its state (not-started, started, done or canceled: done and canceled are finished, only done is shipped) and how many tasks it holds.",
         "live": false,
         "params": []
       },
@@ -46,6 +46,12 @@
             "type": "string",
             "required": false,
             "description": "Only this column."
+          },
+          {
+            "name": "query",
+            "type": "string",
+            "required": false,
+            "description": "Only the tasks it finds: a word starting with # is a tag it has, one starting with @ a person it is assigned to (any of them; @me is you, @none no one), each other word is in its title or id, in any order and any case (`#web @me pricing`)."
           }
         ]
       },
@@ -102,6 +108,12 @@
             "type": "string",
             "required": false,
             "description": "Its id, a slug; made from the title if omitted."
+          },
+          {
+            "name": "tags",
+            "type": "array",
+            "required": false,
+            "description": "Its tags, words (`app`, `auth`): shown on its card, found by `#app` in go to and search."
           }
         ]
       },
@@ -133,6 +145,12 @@
             "type": "string",
             "required": false,
             "description": "Its new title, concise but precise: 40 characters at most."
+          },
+          {
+            "name": "tags",
+            "type": "array",
+            "required": false,
+            "description": "Its tags, all of them, replacing those it had: words (`app`, `auth`); none removes them."
           },
           {
             "name": "fields",
@@ -302,6 +320,12 @@
             "type": "string",
             "required": false,
             "description": "Its id, a slug; made from the title if omitted."
+          },
+          {
+            "name": "tags",
+            "type": "array",
+            "required": false,
+            "description": "Its tags, words (`app`, `auth`): shown on its card, found by `#app` in go to and search."
           }
         ]
       },
@@ -361,7 +385,7 @@
         "tool": "list_boards",
         "arguments": {},
         "error": false,
-        "answer": "[{\"name\":\"web\",\"tasks\":1,\"columns\":[{\"name\":\"todo\",\"tasks\":1},{\"name\":\"ongoing\",\"tasks\":0},{\"name\":\"review\",\"tasks\":0},{\"name\":\"done\",\"tasks\":0}]}]"
+        "answer": "[{\"name\":\"web\",\"tasks\":1,\"columns\":[{\"name\":\"todo\",\"state\":\"not-started\",\"tasks\":1},{\"name\":\"ongoing\",\"state\":\"started\",\"tasks\":0},{\"name\":\"review\",\"state\":\"started\",\"tasks\":0},{\"name\":\"done\",\"state\":\"done\",\"tasks\":0}]}]"
       },
       {
         "tool": "list_tasks",
@@ -441,7 +465,7 @@
     ]
   },
   "cli": {
-    "help": "oyez: your boards and tasks, from a terminal\n\nusage: oyez [--vault <path>] [--json] <command>\n\n  board list                          boards, with their tasks per column\n  board new <name> [--columns a,b,c]  a new board (columns default to todo, ongoing, review, done)\n  check                               what of the vault's files oyez cannot use as written\n                                      (board.yml, repos.yml), each with its file and line;\n                                      fails while there is any\n  task list [--board <b>] [--status <s>]\n  task new <title> --board <b> [--status <s>] [--id <id>] [--spec <text>] [--repo <address>]...\n                                      in a task's pane, its repos unless --repo names some\n  task show [<task>]                  the task file; <task> is an id, board/id or a branch (task/<id>);\n                                      none: this pane's task, else this branch's\n  task path [<task>]                  the task file's path\n  task section <name> [<task>]        one `## <name>` section of it, e.g. Implementation\n  task move <task> [<status>] [--board <b>]\n                                      to a column, another board, or both; on\n                                      another board it keeps its column if it can,\n                                      else lands in the first\n  task edit <task> [--title <t>] [--set key=value]...\n  setup                               this task's copies of its repos set up (repos.yml), and what\n                                      they lack said; a new task's first pane runs it\n  welcome                             the banner, the agents on this Mac to connect, and one to start\n                                      on this task with its prompt shown; the first task's shell\n                                      runs it\n  link <file>                         a file of your checkout linked into this copy, and into every\n                                      task's (repos.yml), e.g. oyez link .env\n  open <file> [--line <n>]            the file in a tab of this pane's space, beside it, e.g. oyez\n                                      open docs/plan.md\n  send <text>                         typed into this task's agent's pane and sent, as ⌘L does,\n                                      e.g. from a column's hook: oyez send /quality-check, and\n                                      says where it went: sent to Claude Code in fix-auth · pane 3\n  status working|waiting|done         an agent's state, from its hooks, in a task's pane\n  mcp                                 the MCP server, for an agent (its MCP config runs it)\n\n  --vault <path>  the vault (default: $OYEZ_VAULT, then ~/oyez)\n  --json          machine-readable output, for scripts and agents\n"
+    "help": "oyez: your boards and tasks, from a terminal\n\nusage: oyez [--vault <path>] [--json] <command>\n\n  board list                          boards, with their tasks per column\n  board new <name> [--columns a,b,c]  a new board (columns default to todo, ongoing, review, done)\n  check                               what of the vault's files oyez cannot use as written\n                                      (board.yml, repos.yml), each with its file and line;\n                                      fails while there is any\n  task list [<query>] [--board <b>] [--status <s>]\n                                      what <query> finds: its #tags, its @people (any of\n                                      them; @me is you, @none no one), and each other word\n                                      in a task's title or id, any order, e.g.\n                                      oyez task list '#web @me pricing' (quoted: # starts a comment)\n  task new <title> --board <b> [--status <s>] [--id <id>] [--spec <text>] [--repo <address>]...\n           [--tag <tag>]...           in a task's pane, its repos unless --repo names some\n  task show [<task>]                  the task file; <task> is an id, board/id or a branch (task/<id>);\n                                      none: this pane's task, else this branch's\n  task path [<task>]                  the task file's path\n  task section <name> [<task>]        one `## <name>` section of it, e.g. Implementation\n  task move <task> [<status>] [--board <b>]\n                                      to a column, another board, or both; on\n                                      another board it keeps its column if it can,\n                                      else lands in the first\n  task edit <task> [--title <t>] [--set key=value]...\n  setup                               this task's copies of its repos set up (repos.yml), and what\n                                      they lack said; a new task's first pane runs it\n  welcome                             the banner, the agents on this Mac to connect, and one to start\n                                      on this task with its prompt shown; the first task's shell\n                                      runs it\n  link <file>                         a file of your checkout linked into this copy, and into every\n                                      task's (repos.yml), e.g. oyez link .env\n  open <file> [--line <n>]            the file in a tab of this pane's space, beside it, e.g. oyez\n                                      open docs/plan.md\n  send <text>                         typed into this task's agent's pane and sent, as ⌘L does,\n                                      e.g. from a column's hook: oyez send /quality-check, and\n                                      says where it went: sent to Claude Code in fix-auth · pane 3\n  status working|waiting|done         an agent's state, from its hooks, in a task's pane\n  mcp                                 the MCP server, for an agent (its MCP config runs it)\n\n  --vault <path>  the vault (default: $OYEZ_VAULT, then ~/oyez)\n  --json          machine-readable output, for scripts and agents\n"
   },
   "shortcuts": [
     {
@@ -503,6 +527,18 @@
       "label": "Board 1 to 9",
       "keys": ["⌘1 to ⌘9"],
       "where": "anywhere"
+    },
+    {
+      "group": "navigate",
+      "label": "View 1 to 9",
+      "keys": ["⌃1 to ⌃9"],
+      "where": "on a board"
+    },
+    {
+      "group": "navigate",
+      "label": "All tasks",
+      "keys": ["⌃0"],
+      "where": "on a board"
     },
     {
       "group": "navigate",
@@ -592,7 +628,7 @@
       "group": "panes",
       "label": "Close tab",
       "keys": ["⌘W"],
-      "where": "in a space"
+      "where": "in a space, on the done timeline"
     },
     {
       "group": "panes",

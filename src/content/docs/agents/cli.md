@@ -21,8 +21,9 @@ By its id (`fix-auth`), by `board/id` (`web/fix-auth`) when two boards have the 
 oyez board list
 oyez board new web --columns todo,ongoing,review,done
 
-oyez task new "Fix token refresh race" --board web --spec "Two tabs refresh at once."
+oyez task new "Fix token refresh race" --board web --spec "Two tabs refresh at once." --tag auth
 oyez task list --board web --status review
+oyez task list '@me #auth'
 oyez task show fix-auth
 oyez task move fix-auth review
 oyez task move fix-auth --board ideas
@@ -30,6 +31,21 @@ oyez task edit fix-auth --title "Fix the token refresh race" --set tags=auth
 ```
 
 Every command, as `oyez help` lists it: [CLI commands](/docs/reference/cli).
+
+## How do I find tasks?
+
+`oyez task list` takes a query, the words a board's views read (see [Tags and views](/docs/concepts/views)):
+
+- `#web`: a tag the task has. Several must all be there.
+- `@me`: tasks assigned to you; `@marie` to Marie, `@none` to no one. Several are any of them.
+- any other word: in the task's title or id, in any case and any order.
+
+```sh
+oyez task list '@me'
+oyez task list '#web @me pricing' --board web
+```
+
+Quote it: `#` starts a comment in the shell. An agent asks the same with `list_tasks`'s `query`.
 
 ## How do I script it?
 
@@ -66,7 +82,7 @@ A section the file lacks is an error naming the file, never empty output.
 
 ## How do I know oyez reads my files as meant?
 
-`oyez check` says what of the vault's `board.yml` and `repos.yml` files oyez cannot use as written, each with its file and line: a hook named with no `cmd`, hooks for a column the board lacks, a `repos.yml` key that names no repo, commands not under `setup:`. It exits 1 while there is any, and says `every file reads as written` when there is none; `--json` gives them as a list of `file` and `problem`. Run it after editing either file, by hand or by an agent.
+`oyez check` says what of the vault's `board.yml`, `repos.yml` and `views.yml` files oyez cannot use as written, each with its file and line: a hook named with no `cmd`, hooks for a column the board lacks, a column state that is none of the four, a `repos.yml` key that names no repo, commands not under `setup:`, a view with no name or on a board the vault lacks. It exits 1 while there is any, and says `every file reads as written` when there is none; `--json` gives them as a list of `file` and `problem`. Run it after editing one, by hand or by an agent.
 
 ## What does a move say?
 

@@ -9,10 +9,10 @@ Settings (⌘,) holds what is this Mac's. What a board does (its columns, hooks 
 
 ## General
 
-| Setting                         | Default | What it does                                                                                                                                                                                              |
-| ------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Check for updates automatically | on      | oyez looks for a new version at launch, then every hour; once a day it sends the version you run, and nothing else. Off: only Check for updates, in the oyez menu, looks, so you may miss a security fix. |
-| Version                         |         | The version you run and how your copy updates (`Installed with Homebrew: updates run brew upgrade --cask oyez.`), with **check now**.                                                                     |
+| Setting                         | Default | What it does                                                                                                                                                                                                                                         |
+| ------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Check for updates automatically | on      | oyez looks for a new version 5 seconds after launch, then every hour; once a day it sends the version you run, and nothing else. Off: it does not look on its own, so you may miss a security fix; Check for updates, in the oyez menu, still looks. |
+| Version                         |         | The version you run and how your copy updates (`Installed with Homebrew: updates run brew upgrade --cask oyez.`), with **check now**.                                                                                                                |
 
 ## Agents
 
@@ -26,13 +26,14 @@ Settings (⌘,) holds what is this Mac's. What a board does (its columns, hooks 
 
 | Setting                                      | Default | What it does                                                                                                                     |
 | -------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Show task ids on cards                       | on      | Each card's id, under its title, in grey. Off: in its tip, under the pointer and on the selected card.                           |
 | Confirm before hooks run                     | on      | A move asks before each hook until you trust it. Off: they just run; a failing one still stops the rest and takes the task back. |
 | Open the column's layout when a task arrives | on      | A task landing in a column with a layout (`layouts:` in `board.yml`) has its space arranged. Off: its space stays as it is.      |
 | Open on what changed since you looked        | on      | The diff opens on what changed since you marked each file viewed. Off: on the whole branch. Its header switches either way.      |
 | Fold tests                                   | on      | Test files come folded in the diff.                                                                                              |
 | Fold generated files and lockfiles           | on      | Generated files and lockfiles come folded in the diff.                                                                           |
 
-Each switch applies from the next move, or the diff's next reading.
+Show task ids on cards applies at once; the others from the next move, or the diff's next reading.
 
 ## Shortcuts
 

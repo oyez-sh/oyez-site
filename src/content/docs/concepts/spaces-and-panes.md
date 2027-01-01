@@ -40,7 +40,7 @@ A command an agent runs with the MCP tool `run` gets a pane of its own beside th
 
 ## What can I ⌘-click?
 
-In a terminal, URLs and your tasks (`web/fix-auth`, `task/fix-auth`, an id like `fix-auth`) are blue already. Hold ⌘ over a terminal, a file or a markdown preview, and what a click would open is underlined in blue: a URL, a path that exists, a task's id, a pane's handle. The status bar says where a click goes before you click (an `http` link to another machine shows an open lock).
+In a terminal, URLs and your tasks (`web/fix-auth`, `task/fix-auth`, an id like `fix-auth`) are blue already, on the pane's own ground: on a coloured prompt segment, or any background a program set, a link keeps the program's colours, so it stays readable. Hold ⌘ over a terminal, a file or a markdown preview, and what a click would open is underlined in blue: a URL, a path that exists, a task's id, a pane's handle. The status bar says where a click goes before you click (an `http` link to another machine shows an open lock).
 
 - A URL opens in your browser, a folder in Finder.
 - A file opens in a tab beside the pane, at the line when it says one (`src/main.rs:42:5`). An image shows; markdown and YAML are in colour.
@@ -73,4 +73,4 @@ Its task, through its environment: `TASK_ID`, `TASK_FILE`, `TASK_DIR`, `TASK_BRA
 
 ## How do I find something a pane printed?
 
-⌘F in a pane finds a phrase in its screen and its history, ⌘G the next. ⇧⌘F searches the whole vault: task titles, task files, and what every task's terminals showed, closed spaces included, even lines an agent has since drawn over, each said with when it showed (`2h ago`). Those lines are kept on this Mac only; ⌘K in a pane forgets them with its history.
+⌘F in a pane finds a phrase in its screen and its history, ⌘G the next. ⇧⌘F searches the whole vault: task titles, task files (`#web` for the tasks tagged so), and what every task's terminals showed, closed spaces included, even lines an agent has since drawn over, each said with when it showed (`2h ago`). Those lines are kept on this Mac only; ⌘K in a pane forgets them with its history.
