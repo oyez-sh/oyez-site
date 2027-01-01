@@ -108,6 +108,19 @@ function instructions(snapshot: Snapshot) {
     .join("\n");
 }
 
+/** The words beside a command, its `<name>`s and its examples (`e.g. oyez link .env`) as code. */
+const coded = (words: string) =>
+  words
+    .split(/(`[^`]*`)/)
+    .map((part, at) =>
+      at % 2
+        ? part
+        : part
+            .replace(/[\w/]*<[\w-]+>/g, (name) => `\`${name}\``)
+            .replace(/(?<=e\.g\. |: )oyez [^,(`]*?(?= \(|,|$)/g, (example) => `\`${example}\``),
+    )
+    .join("");
+
 /** `oyez help`, read into a table: each command, then the words beside it. */
 function cli(snapshot: Snapshot) {
   const rows: [string, string][] = [];
@@ -115,9 +128,15 @@ function cli(snapshot: Snapshot) {
   for (const line of snapshot.cli.help.split("\n")) {
     const entry = /^ {2}(\S.*?)(?: {2,}(\S.*))?$/.exec(line);
     const more = /^ {20,}(\S.*)$/.exec(line);
+    // A usage too long for its line goes on under it, less indented than the words.
+    const usageMore = /^ {3,19}(\S.*?)(?: {2,}(\S.*))?$/.exec(line);
     if (more && rows.length) {
       const last = rows[rows.length - 1]!;
       last[1] = `${last[1]} ${more[1]}`.trim();
+    } else if (usageMore && rows.length) {
+      const last = rows[rows.length - 1]!;
+      last[0] = `${last[0]} ${usageMore[1]}`;
+      last[1] = `${last[1]} ${usageMore[2] ?? ""}`.trim();
     } else if (entry) {
       const [, usage, words] = entry;
       (usage!.startsWith("--") ? flags : rows).push([usage!, words ?? ""]);
@@ -126,7 +145,7 @@ function cli(snapshot: Snapshot) {
   return [
     table(
       ["Command", "What it does"],
-      rows.map(([usage, words]) => [`\`oyez ${usage}\``, words]),
+      rows.map(([usage, words]) => [`\`oyez ${usage}\``, coded(words)]),
     ),
     "Every command takes these:",
     table(
