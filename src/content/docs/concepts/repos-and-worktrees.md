@@ -59,7 +59,7 @@ Setup commands run in the copy as hooks run (zsh with your login shell's environ
 
 ## What happens to a copy once its task is done?
 
-It goes, once its work has landed, to keep the disk light: a copy of a task in its board's last column is removed when it holds nothing uncommitted and its branch's work is on the default branch (merged, rebased or squashed), as this Mac's clone knows it. oyez checks a minute after launch, then once a day, and the status bar says what it freed: `freed 47 GB from 9 merged tasks' copies`.
+It goes, once its work has landed, to keep the disk light: a copy of a task in a finished column of its board (done or canceled, see [Boards and columns](/docs/concepts/boards)) is removed when it holds nothing uncommitted and its branch's work is on the default branch (merged, rebased or squashed), as this Mac's clone knows it. oyez checks a minute after launch, then once a day, and the status bar says what it freed: `freed 47 GB from 9 merged tasks' copies`.
 
 Its branch stays. Opening the task again makes the copy again, runs its setup, and an agent resumes in the same folder. A copy with any doubt about it (work not committed, a branch not merged, its space open) is kept.
 
