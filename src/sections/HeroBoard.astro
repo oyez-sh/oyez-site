@@ -14,7 +14,7 @@ const state = first();
 
 <Drawn
   class="hero-shot"
-  label="A board in oyez. Three agents work, their dots breathing lime. One turns blue: it needs permission. A macOS banner appears, the status bar reads 2 agents working, 1 waiting on you, and one key takes you there."
+  label="A board in oyez. Three agents work, their dots breathing lime. One turns blue: it needs permission. A macOS banner appears, the status bar reads 2 agents working, 2 waiting on you (one on another board, infra), and one key takes you there."
 >
   <div class="win hero-board">
     <div class="tbar">
@@ -69,7 +69,12 @@ const state = first();
             <span class="ds" id="sdots" set:html={sidebar(state)} />
           </span>
           <span class="b">website</span>
-          <span class="b">infra</span>
+          <span class="b">
+            infra
+            <span class="ds">
+              <i class="dot waiting"></i>
+            </span>
+          </span>
           <span class="b">experiments</span>
         </nav>
       </aside>

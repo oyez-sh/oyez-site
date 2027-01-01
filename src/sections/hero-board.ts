@@ -163,9 +163,16 @@ export function board(state: State): string {
     .join("");
 }
 
-/** The status bar: agents working and waiting on you, as the app's says it (decisions.md §7). */
+/** Agents waiting on you on another board: one on infra, its dot blue in the sidebar. */
+const elsewhere = 1;
+
+/**
+ * The status bar: agents working and waiting on you, as the app's says it (decisions.md §7), on
+ * every board of the vault, not only the one shown.
+ */
 export function status(state: State): string {
-  const { working, waiting } = state;
+  const { working } = state;
+  const waiting = state.waiting + elsewhere;
   let line = `<span class="it"><i class="dot working"></i>${working} agent${working > 1 ? "s" : ""} working</span>`;
   if (waiting) {
     line += `<span class="sep">·</span><span class="it lk"><i class="dot waiting"></i>${waiting} waiting on you</span>`;
