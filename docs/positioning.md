@@ -192,15 +192,20 @@ more tricks: confidence, oyez keeping up with you.
 - **Layout:** the heading at the left, its three paragraphs at the right from its top, on the
   page's 5 to 7 grid.
 - **Visual:** no window (David, 2 January 2027: a third window of the app was "a lot"; "a good
-  idea to show examples"; "look at the whole website"). Under the words, the three asks they
-  quote, three across the width as the brand's boards set columns, each on a hairline and going
-  from plain to technical as it goes down, their rows lined up: who was asked, in which task, in
-  mono capitals (`CLAUDE CODE · FIX-AUTH`, `CODEX · DRAG-CARDS`, `PI · EXPORT`: any agent, any
-  task); the ask, said out loud in the display face in sentence case ("Add a column for blocked
-  tasks"); the file and the line it wrote, in mono; and a piece of the app as it then is, in its
-  frame, no window around it: the web board with `blocked 0` between ongoing and review; a card in
-  review, its dot violet, `npm test 4s`; a new copy's setup, `▍ web · ln -sf "$MAIN_CHECKOUT/.env"
-.env  repos.yml`, `▍ ✓ 0.0s`, as `oyez setup` writes it. Stacked on a tablet or a phone.
+  idea to show examples"; "look at the whole website"). Under the words, three asks across the
+  width, as the brand's boards set columns, each on a hairline, going from plain to technical as
+  it goes down, their rows lined up: the ask as a prompt you sent, not a title (David's note),
+  your words as typed, lowercase, in mono, in a prompt's frame, `›` before and `↵` after, quiet;
+  the file and the lines it wrote, in mono; and a piece of the app as it then is, in its frame, no
+  window around it. No agent or task named over them (David: noise).
+  - `add a column for blocked tasks`: `boards/web/board.yml`, the board with `blocked 0` between
+    ongoing and review.
+  - `run the tests when a task reaches review`: `boards/web/board.yml`, a card in review, "Drag
+    tasks", its dot violet, `npm test 4s`.
+  - `show me only my tasks`: `views.yml`, the board in the view, `web / mine ▾  2 of 9 tasks`. It
+    replaced `link my .env in every new copy` (David: "hard to understand on the landing", a pain
+    that is clear for worktrees); the words above still quote the `.env` ask, as positioning does.
+    Stacked on a tablet or a phone.
 - **Never** that the agent changes this Mac's Settings, until `oyez-app/agent-settings` ships.
 
 The cell stays: Your board is a folder (no lock-in, said as worth). Its one-line `git diff`

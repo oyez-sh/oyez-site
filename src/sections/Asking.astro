@@ -5,13 +5,13 @@
 // The name stays lowercase in the heading's capitals (voice rule 9: never OYEZ without its full
 // stop), pending David's call (§9, item 9).
 //
-// Then the asks the words quote, three across the width as the brand's boards set columns (no
-// window: David, 2 January 2027, "another window with oyez is a lot"), each going from plain to
-// technical as it goes down: who was asked, in which task (any agent, any task); the ask, said
-// out loud in the display face; the line it wrote, in mono; and a piece of the app as it then
-// is, drawn at its own size (`Drawn`): the board with its new column, a card whose review hook
-// runs, a new copy's setup linking the `.env` (core/src/setup.rs's lines). Nothing about this
-// Mac's settings: they are not the agent's until `oyez-app/agent-settings` ships.
+// Then three asks, across the width as the brand's boards set columns (no window: David, 2
+// January 2027, "another window with oyez is a lot"), each going from plain to technical as it
+// goes down: the ask as a prompt you sent, not a title (David's note), no agent or task named
+// ("noise"); the lines it wrote, in mono; and a piece of the app as it then is, drawn at its own
+// size (`Drawn`): the board with its new column, a card whose review hook runs, the board seen in
+// a view of your own tasks (for the `.env` ask, "hard to understand on the landing"). Nothing
+// about this Mac's settings: they are not the agent's until `oyez-app/agent-settings` ships.
 import Section from "../components/Section.astro";
 import Drawn from "../components/Drawn.astro";
 import { card, header, pies } from "../components/card";
@@ -58,12 +58,20 @@ const [ongoing, blocked, review] = [column("ongoing"), column("blocked"), column
 
   <ol class="asks">
     <li class="ask">
-      <p class="who">Claude Code · fix-auth</p>
-      <p class="said">“Add a column for blocked tasks”</p>
+      <p class="said">
+        <span class="you" aria-hidden="true">
+          ›
+        </span>
+        <span class="words">add a column for blocked tasks</span>
+        <span class="sent" aria-hidden="true">
+          ↵
+        </span>
+      </p>
       <p class="wrote">
         <span class="file">boards/web/board.yml</span>
         <code class="line">
-          <span class="mark">+</span>columns: [todo, ongoing, blocked, review, done]
+          <span class="mark">+</span>
+          <span class="text">{"columns: [todo, ongoing, blocked, review, done]"}</span>
         </code>
       </p>
       <Drawn
@@ -91,12 +99,20 @@ const [ongoing, blocked, review] = [column("ongoing"), column("blocked"), column
     </li>
 
     <li class="ask">
-      <p class="who">Codex · drag-cards</p>
-      <p class="said">“Run the tests when a task reaches review”</p>
+      <p class="said">
+        <span class="you" aria-hidden="true">
+          ›
+        </span>
+        <span class="words">run the tests when a task reaches review</span>
+        <span class="sent" aria-hidden="true">
+          ↵
+        </span>
+      </p>
       <p class="wrote">
         <span class="file">boards/web/board.yml</span>
         <code class="line">
-          <span class="mark">+</span>review: ["npm test"]
+          <span class="mark">+</span>
+          <span class="text">{'review: ["npm test"]'}</span>
         </code>
       </p>
       <Drawn
@@ -106,13 +122,7 @@ const [ongoing, blocked, review] = [column("ongoing"), column("blocked"), column
         <div class="piece cols two-cols">
           <div>
             <Fragment set:html={header(ongoing.name, ongoing.pie, 1)} />
-            <Fragment
-              set:html={card(
-                { id: "rename", title: "Rename a task from the title bar" },
-                ongoing.pie,
-                24,
-              )}
-            />
+            <Fragment set:html={card({ id: "rename", title: "Rename a task" }, ongoing.pie, 24)} />
           </div>
           <div>
             <Fragment set:html={header(review.name, review.pie, 1)} />
@@ -120,7 +130,7 @@ const [ongoing, blocked, review] = [column("ongoing"), column("blocked"), column
               set:html={card(
                 {
                   id: "drag-cards",
-                  title: "Drag tasks between columns",
+                  title: "Drag tasks",
                   hooks: true,
                   line: [{ doing: "npm test", time: "4s" }],
                 },
@@ -134,23 +144,56 @@ const [ongoing, blocked, review] = [column("ongoing"), column("blocked"), column
     </li>
 
     <li class="ask">
-      <p class="who">pi · export</p>
-      <p class="said">“Link my .env in every new copy”</p>
+      <p class="said">
+        <span class="you" aria-hidden="true">
+          ›
+        </span>
+        <span class="words">show me only my tasks</span>
+        <span class="sent" aria-hidden="true">
+          ↵
+        </span>
+      </p>
       <p class="wrote">
-        <span class="file">repos.yml</span>
+        <span class="file">views.yml</span>
         <code class="line">
-          <span class="mark">+</span>- ln -sf "$MAIN_CHECKOUT/.env" .env
+          <span class="mark">+</span>
+          <span class="text">{"- name: mine"}</span>
+        </code>
+        <code class="line">
+          <span class="mark">+</span>
+          <span class="text">{'  show: "@me"'}</span>
         </code>
       </p>
       <Drawn
-        class="bit term-bit"
-        label="A new task's first pane: oyez's setup links the .env, then installs, each line marked with a violet bar."
+        class="bit board-bit"
+        label="The web board in the view mine: 2 of its 9 tasks, those assigned to you."
       >
-        <pre class="piece term"><span class="bar">▍</span> <span class="m">web ·</span> ln -sf "$MAIN_CHECKOUT/.env" .env  <span class="d">repos.yml</span>
-<span class="bar">▍</span> <span class="m">✓ 0.0s</span>
-<span class="bar">▍</span> <span class="m">web ·</span> npm ci  <span class="d">repos.yml</span>
-<span class="bar">▍</span> <span class="m">✓ 9.2s</span>
-<span class="m">$</span> <i class="caret wait"></i></pre>
+        <div class="piece viewed">
+          <p class="vt">
+            <span>web</span>
+            <span class="q">/</span>
+            <span>mine ▾</span>
+            <span class="m">2 of 9 tasks</span>
+          </p>
+          <div class="cols two-cols">
+            <div>
+              <Fragment set:html={header(ongoing.name, ongoing.pie, 1)} />
+              <Fragment
+                set:html={card(
+                  { id: "fix-auth", title: "Fix token refresh race" },
+                  ongoing.pie,
+                  24,
+                )}
+              />
+            </div>
+            <div>
+              <Fragment set:html={header(review.name, review.pie, 1)} />
+              <Fragment
+                set:html={card({ id: "export", title: "Export a board" }, review.pie, 24)}
+              />
+            </div>
+          </div>
+        </div>
       </Drawn>
     </li>
   </ol>
@@ -191,7 +234,7 @@ const [ongoing, blocked, review] = [column("ongoing"), column("blocked"), column
   .asks {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(4, auto);
+    grid-template-rows: repeat(3, auto);
     gap: 0 clamp(20px, 3vw, 48px);
     margin: clamp(48px, 6vw, 88px) 0 0;
     padding: 0;
@@ -200,7 +243,7 @@ const [ongoing, blocked, review] = [column("ongoing"), column("blocked"), column
 
   .ask {
     display: grid;
-    grid-row: span 4;
+    grid-row: span 3;
     grid-template-rows: subgrid;
     align-content: start;
     padding-top: 18px;
@@ -221,23 +264,32 @@ const [ongoing, blocked, review] = [column("ongoing"), column("blocked"), column
     }
   }
 
-  /* Who was asked, and in which task: a caption, in mono capitals. */
-  .who {
+  /*
+   * The ask, as a prompt you sent (David's note: "a prompt a user sent", not a title): your words
+   * as typed, lowercase, in mono, in the frame an agent's prompt is typed in, its › before it
+   * and the ↵ that sent it after, quiet.
+   */
+  .said {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
     margin: 0;
-    color: var(--bone-quiet);
-    font: var(--size-label) / 1.4 var(--font);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    padding: 14px 16px;
+    border: var(--hairline-width) solid var(--hairline-strong);
+    border-radius: 10px;
+    background: var(--sheet);
+    color: var(--bone);
+    font: clamp(16px, 1.45vw, 21px) / 1.45 var(--font);
   }
 
-  /* The ask, said out loud: the display face in sentence case, its opening quote hung. */
-  .said {
-    margin: 14px 0 0;
-    color: var(--bone);
-    font: 900 var(--size-display-s) / 1.02 var(--font-display);
-    letter-spacing: -0.025em;
-    text-indent: -0.4em;
-    text-wrap: balance;
+  .said .you,
+  .said .sent {
+    flex: none;
+    color: var(--bone-quiet);
+  }
+
+  .said .words {
+    flex: 1;
   }
 
   /* What it wrote: the file, then its line, in mono. */
@@ -259,6 +311,10 @@ const [ongoing, blocked, review] = [column("ongoing"), column("blocked"), column
     overflow-x: auto;
   }
 
+  .wrote .text {
+    white-space: pre;
+  }
+
   .wrote .mark {
     display: inline-block;
     width: 2ch;
@@ -272,12 +328,6 @@ const [ongoing, blocked, review] = [column("ongoing"), column("blocked"), column
   }
 
   .asks :global(.board-bit) {
-    --w: 444px;
-    --h: 150px;
-    --min: 0.62;
-  }
-
-  .asks :global(.term-bit) {
     --w: 444px;
     --h: 150px;
     --min: 0.62;
@@ -307,18 +357,25 @@ const [ongoing, blocked, review] = [column("ongoing"), column("blocked"), column
     gap: 24px;
   }
 
-  .term.piece {
+  /* The board's title in a view (views.md): its name, the view, and how many it shows. */
+  .viewed .vt {
+    display: flex;
+    gap: 10px;
     margin: 0;
-    padding: 16px 18px;
-    font-size: 12px;
-    line-height: 1.75;
+    padding: 12px 16px 0;
+    color: var(--text);
   }
 
-  .term .bar {
-    color: var(--automation);
+  .viewed .vt .q {
+    color: var(--quiet);
   }
 
-  .caret.wait {
-    background: var(--text);
+  .viewed .vt .m {
+    margin-left: 6px;
+    color: var(--text-secondary);
+  }
+
+  .viewed .cols {
+    padding-top: 12px;
   }
 </style>
