@@ -6,7 +6,7 @@
 <title>The latest release, and how often oyez ships · mockup</title>
 <!--
   The latest release, and how often oyez ships (oyez-site/latest-release-indicator), third round (David's notes, 1
-  January 2027). In the hero: a ticker, a band the window's whole width above the loop, every release going slowly
+  January 2027). In the hero: a ticker, a band the window's whole width under the loop, every release going slowly
   left in it, newest first, its version, day and headline, so at rest, and for those who turned motion off, it reads
   `oyez 0.6 is out ↗ · 1 Jan`, then what 0.6 brought. It is CSS alone: two copies of the list, moved by a transform,
   the copy hidden from screen readers; it stops under the pointer or the keyboard. Then /roadmap, with the releases
@@ -67,7 +67,7 @@ h1 span{display:block;text-wrap:balance}
 .stage{display:grid;place-items:center;height:clamp(200px,24vw,360px);margin-top:clamp(28px,3.4vw,48px);border:1px solid var(--frame);color:var(--bone-quiet);font-size:12px}
 
 /*
- * The ticker: a band the window's whole width, between the words and the loop, a hairline over and under it, the
+ * The ticker: a band the window's whole width, under the loop (David, 1 January 2027: less text over the product), a hairline over and under it, the
  * releases going left in it, newest first. At rest the newest starts where the page's words do, on the wrap's edge.
  * Two copies of the list, side by side; the track moves one copy's width, then starts again where the second copy
  * stood, so the loop has no seam. Its speed is the page's, not the list's: the words are mono, so a copy's width is
@@ -76,7 +76,7 @@ h1 span{display:block;text-wrap:balance}
  * release can be clicked; with motion turned off it never starts, and shows the newest. A transform, so nothing
  * around it moves.
  */
-.ticker{margin:clamp(28px,3.4vw,48px) calc(50% - 50vw) 0;border-block:1px solid var(--frame)}
+.ticker{margin:clamp(16px,2vw,24px) calc(50% - 50vw) 0;border-block:1px solid var(--frame)}
 .tick{--edge:max(var(--gutter),calc((100vw - var(--wrap)) / 2 + var(--gutter)));overflow:hidden;padding:12px 0;font:var(--size-label)/1.5 var(--font);-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--gutter),#000 calc(100% - var(--gutter)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--gutter),#000 calc(100% - var(--gutter)),transparent)}
 .tick .track{display:flex;width:max-content;animation:tick calc(var(--ch) * 1s / 5) linear infinite}
 .tick:hover .track,.tick:focus-within .track{animation-play-state:paused}
@@ -91,10 +91,10 @@ h1 span{display:block;text-wrap:balance}
 /* One copy's width: half the track, less half the first copy's lead-in, so the second copy lands where the first stood. */
 @keyframes tick{to{transform:translateX(calc(-50% + var(--edge) / 2))}}
 @media (prefers-reduced-motion:reduce){.tick .track{animation:none}}
-.stage{margin-top:16px}
 /* A band as wide as the window: its draft marked inside it, and nothing past the window's edge (100vw counts the scroll bar). */
 .ticker.draft{outline-offset:-1px}
 .ticker.draft::after{right:var(--gutter)}
+.ticker.draft::after{top:auto;bottom:calc(100% + 8px)}
 body{overflow-x:clip}
 
 @media (max-width:960px){.get{margin-left:auto}.lines{text-align:right}}
@@ -181,7 +181,8 @@ body{overflow-x:clip}
         <div class="icon" aria-hidden="true"></div>
       </div>
     </div>
-    <div class="ticker draft" data-draft="A · every release, going left, the window's whole width, above the loop"><div class="tick" aria-label="Releases, newest first">
+    <div class="stage">the loop, the app recorded as it runs</div>
+    <div class="ticker draft" data-draft="A · every release, going left, the window's whole width, under the loop"><div class="tick" aria-label="Releases, newest first">
       <div class="track" style="--ch:869">
         <ul>
           <li><a href="/docs/releases/0.6.0"><span class="v">oyez 0.6 is out ↗</span><span>· 1 Jan</span><span class="hl">Tag your tasks and find them by #tag, an update stays said until you take it, and after one the status bar says what's new.</span></a></li>
@@ -203,7 +204,6 @@ body{overflow-x:clip}
         </ul>
       </div>
     </div></div>
-    <div class="stage">the loop, the app recorded as it runs</div>
   </div>
 </section>
 
