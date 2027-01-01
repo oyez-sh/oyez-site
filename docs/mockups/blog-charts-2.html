@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog · oyez · mockup, Charts 2, more kinds</title>
+<!--
+  The blog's charts, more kinds: the same plate (blog-charts.html) around seven other ways of drawing numbers, each
+  from a thing a workshop has: a gauge, a technical drawing, a receipt, a punch card, a slope, a line of text, a
+  poster. Bone and night, the hatch for attention, numbers in Oyez Display.
+  A static mockup (oyez-web/blog-seo-aeo, "Build the blog"). The data is made up until measured. A script draws the
+  SVG here; the site draws it at build time, with no client JavaScript. Dashed coral marks a call.
+-->
+<style>
+@font-face{font-family:"JetBrains Mono";src:url("../../src/assets/fonts/JetBrainsMono-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"JetBrains Mono";src:url("../../src/assets/fonts/JetBrainsMono-SemiBold.woff2") format("woff2");font-weight:600}
+@font-face{font-family:"Oyez Display";src:url("../../src/assets/fonts/OyezDisplay.woff2") format("woff2");font-weight:900}
+
+:root{
+  --night:#0e0f13;--bone:#ece8df;--bone-lede:#d9d6cf;--bone-body:#b9b5ac;--bone-quiet:#8c887f;--on-bone-quiet:#5b574f;
+  --frame:#2a2c33;--text:#e6e6ea;--text-fine:#6e707a;--you:#7c9cff;
+  --font-display:"Oyez Display","Arial Black",sans-serif;--font:"JetBrains Mono",ui-monospace,monospace;
+  --tracking-display:-0.045em;--tracking-label:.04em;--rule:1.5px;--gutter:clamp(20px,2.4vw,40px);--top:80px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{color-scheme:dark}
+body{margin:0;background:var(--night);color:var(--bone-body);font:15px/1.7 var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit}
+code{font-family:var(--font);color:var(--bone)}
+
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:24px;height:var(--top);padding:0 var(--gutter);border-bottom:var(--rule) solid var(--bone);background:var(--night)}
+.mark{display:block;width:auto;height:30px}
+.slab{fill:var(--bone)}.letters{fill:var(--night)}.ring{fill:none;stroke:var(--night)}
+.section-name{margin-left:-6px;color:var(--bone);font:900 26px/1 var(--font-display);letter-spacing:var(--tracking-display);text-transform:uppercase;text-decoration:none}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{color:var(--bone-body);font-size:13px;text-decoration:none}
+.download{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;background:var(--you);color:var(--night);font:600 13px var(--font);text-decoration:none;white-space:nowrap}
+
+.page{max-width:1280px;margin:0 auto;padding:56px var(--gutter) 160px}
+h1{margin:0;color:var(--bone);font:900 clamp(44px,5vw,72px)/.92 var(--font-display);letter-spacing:var(--tracking-display);text-transform:uppercase}
+.lede{max-width:66ch;margin:24px 0 0;color:var(--bone-lede);font-size:17px;line-height:1.6}
+.col{max-width:760px;margin:80px auto 0}
+.col>p{max-width:64ch;margin:16px 0 0}
+.col>h2{margin:88px 0 0;padding-top:20px;border-top:var(--rule) solid var(--bone);color:var(--bone);font:900 clamp(24px,2.3vw,32px)/1.1 var(--font-display);letter-spacing:-.02em}
+.col>h2:first-child{margin-top:0}
+.col>h2 small{display:block;margin-bottom:8px;color:var(--bone-quiet);font:400 12px var(--font);letter-spacing:var(--tracking-label);text-transform:uppercase}
+
+/* The plate, as blog-charts.html draws it. */
+.fig{margin:32px 0 0}
+.fig.wide{width:min(1200px,calc(100vw - 2 * var(--gutter)));margin-left:50%;transform:translateX(-50%)}
+.plate{border:1px solid var(--frame);border-top:6px solid var(--bone)}
+.fig-head{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:16px;padding:14px 18px 0}
+.fig-no{color:var(--bone-quiet);font-size:11px;letter-spacing:.12em}
+.fig-title{margin:0;color:var(--bone);font:900 21px/1.1 var(--font-display);letter-spacing:-.02em}
+.fig-unit{color:var(--bone-quiet);font-size:11px;letter-spacing:var(--tracking-label);text-transform:uppercase}
+.fig svg{display:block;width:100%;height:auto}
+.fig-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:10px 18px 12px;border-top:1px solid var(--frame);color:var(--bone-quiet);font-size:11px;letter-spacing:var(--tracking-label);text-transform:uppercase}
+.fig figcaption{margin:12px 0 0;max-width:64ch;font-size:14px;line-height:1.6}
+.fig figcaption b{color:var(--bone);font-weight:600}
+.fig.light .plate{background:var(--bone);border-color:var(--bone);border-top-color:var(--night)}
+.fig.light .fig-title{color:var(--night)}
+.fig.light .fig-no,.fig.light .fig-unit,.fig.light .fig-foot{color:var(--on-bone-quiet)}
+.fig.light .fig-foot{border-top-color:#cfcabf}
+
+svg text{font-family:var(--font)}
+.ax{fill:var(--bone-quiet);font-size:11px;letter-spacing:.04em}
+.lab{fill:var(--bone-body);font-size:12px}
+.labb{fill:var(--bone);font-size:12px;font-weight:600}
+.num{fill:var(--bone);font-family:var(--font-display)!important;font-weight:900;letter-spacing:-.02em}
+.callout{fill:var(--bone);font-family:var(--font-display)!important;font-weight:900;font-size:15px;text-transform:uppercase}
+.light .ax{fill:var(--on-bone-quiet)}.light .lab{fill:#3a3731}.light .labb,.light .num,.light .callout{fill:var(--night)}
+
+/* The receipt: thermal paper, torn at the foot. */
+.receipt-row{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start;padding:28px 18px 28px}
+.receipt-row p{margin:0 0 12px;font-size:14px}
+.receipt{position:relative;padding:26px 24px 40px;background:var(--bone);color:var(--night);font:12px/1.55 var(--font);transform:rotate(-1.2deg);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% / 14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% / 14px 100%}
+.receipt .head{text-align:center}
+.receipt .head svg{display:inline-block;height:26px;width:auto}
+.receipt .head svg .slab{fill:var(--night)}.receipt .head svg .letters{fill:var(--bone)}.receipt .head svg .ring{stroke:var(--bone)}
+.receipt .small{color:var(--on-bone-quiet);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.receipt hr{margin:12px 0;border:0;border-top:1.5px dashed var(--night)}
+.receipt .line{display:flex;justify-content:space-between;gap:12px}
+.receipt .total{display:flex;justify-content:space-between;align-items:baseline;font:900 26px/1 var(--font-display);letter-spacing:-.02em;text-transform:uppercase}
+.receipt .bar{display:block;width:100%;height:46px;margin-top:6px}
+.receipt .thanks{margin-top:10px;text-align:center;font:900 15px/1.1 var(--font-display);text-transform:uppercase}
+
+/* Words with a chart in them. */
+.spark{display:inline-block;vertical-align:-3px;margin:0 2px}
+
+/* The poster chart: tabs along the top of a terminal, counted. */
+.poster-words{margin:0;padding:34px 30px 0;color:var(--night);font:900 clamp(44px,6.4vw,92px)/.86 var(--font-display);letter-spacing:var(--tracking-display);text-transform:uppercase}
+
+.draft{outline:1px dashed #ff4d6d;outline-offset:4px;position:relative}
+.draft::after{content:"call · " attr(data-draft);position:absolute;right:0;top:calc(100% + 6px);color:#ff4d6d;font:11px/1.3 var(--font);white-space:nowrap;z-index:2;letter-spacing:0;text-transform:none}
+
+@media (max-width:760px){.receipt-row{grid-template-columns:1fr}.links{display:none}}
+
+.mock-switch{position:fixed;left:16px;bottom:16px;z-index:100;display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:8px 12px;background:#0b0c0f;border:1px dashed #ff4d6d;color:#ff4d6d;font:11px/1 "JetBrains Mono",monospace}
+.mock-switch span{display:flex;gap:12px}
+.mock-switch a{color:#8b8d98;text-decoration:none}
+.mock-switch a[aria-current]{color:#ff4d6d}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="#" aria-label="oyez, home"><svg class="mark" viewBox="-34 -36 522 172" aria-hidden="true"><rect x="-34" y="-36" width="522" height="172" class="slab"/><g class="letters"><circle class="ring" cx="66" cy="50" r="37" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg></a>
+  <a class="section-name" href="#">Blog</a>
+  <nav class="links"><a href="#">Home</a><a href="#">Docs</a><a href="#">Blog</a></nav>
+  <a class="download" href="#">Download for Mac</a>
+</header>
+
+<main class="page">
+  <h1>Charts, more kinds</h1>
+  <p class="lede">The same plate, seven other ways to draw a number, each borrowed from something a workshop has: a
+  gauge, a technical drawing, a receipt, a punch card. Made-up numbers throughout.</p>
+
+  <div class="col">
+    <h2><small>1 · The gauge</small>One number against its limit.</h2>
+    <p>For a single measure that has a ceiling: frame time against what the screen allows.</p>
+    <figure class="fig">
+      <div class="plate">
+        <div class="fig-head"><span class="fig-no">FIG. 06</span><p class="fig-title">Frame time, scrolling 1,000 tasks.</p><span class="fig-unit">ms a frame</span></div>
+        <svg id="gauge" viewBox="0 0 760 330" role="img" aria-label="The needle at 1.0 ms, far from the 8.3 ms a 120 Hz screen allows."></svg>
+        <div class="fig-foot"><span>Source: oyez's frame timer, median of 600 frames</span><span class="draft" data-draft="made-up until measured">placeholder</span></div>
+      </div>
+    </figure>
+
+    <h2><small>2 · The technical drawing</small>What a thing is made of.</h2>
+    <p>For anatomy: the parts of a worktree, to scale, with dimension lines and a title block, as an engineer's
+    drawing has them.</p>
+    <figure class="fig">
+      <div class="plate">
+        <div class="fig-head"><span class="fig-no">FIG. 07</span><p class="fig-title">Section through a worktree.</p><span class="fig-unit">to scale, MB</span></div>
+        <svg id="drawing" viewBox="0 0 760 330" role="img" aria-label="A worktree of 932 MB: 42 MB tracked files, 580 MB node_modules, 310 MB .next."></svg>
+        <div class="fig-foot"><span>Source: du -sm, one worktree of a Next.js app</span><span class="draft" data-draft="made-up until measured">placeholder</span></div>
+      </div>
+    </figure>
+
+    <h2><small>3 · The receipt</small>What something cost you.</h2>
+    <p>For a tally said with a straight face. Its barcode is the morning itself: one bar every five minutes, thick
+    where an agent waited.</p>
+    <figure class="fig">
+      <div class="plate">
+        <div class="fig-head"><span class="fig-no">FIG. 08</span><p class="fig-title">What the morning cost.</p><span class="fig-unit">9:00 to 12:00</span></div>
+        <div class="receipt-row">
+          <div>
+            <p>Three agents, nine tabs, one person. The receipt adds up the minutes each agent spent waiting on you, and
+            what you did to find it.</p>
+            <p class="draft" data-draft="the street one: too cheeky for a guide?" style="color:var(--bone-quiet);font-size:12px">Printed on bone, torn at the foot, tilted a degree. The only chart that is a joke, so use it once an article at most.</p>
+          </div>
+          <div class="receipt" aria-label="A receipt of the morning">
+            <div class="head"><svg viewBox="-34 -36 522 172" aria-hidden="true"><rect x="-34" y="-36" width="522" height="172" class="slab"/><g class="letters"><circle class="ring" cx="66" cy="50" r="37" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg>
+              <div class="small" style="margin-top:8px">Saint-Ouen · 14 Jan 2027 · 12:00</div></div>
+            <hr>
+            <div class="line"><span>api · claude</span><span>48 min</span></div>
+            <div class="line"><span>web · codex</span><span>44 min</span></div>
+            <div class="line"><span>docs · pi</span><span>5 min</span></div>
+            <hr>
+            <div class="line"><span>tabs opened</span><span>9</span></div>
+            <div class="line"><span>tabs called zsh</span><span>4</span></div>
+            <div class="line"><span>clicked through to find one</span><span>23</span></div>
+            <hr>
+            <div class="total"><span>Waited</span><span>1 h 37</span></div>
+            <hr>
+            <svg class="bar" id="barcode" viewBox="0 0 292 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="small" style="display:flex;justify-content:space-between"><span>9:00</span><span>api · web · docs</span><span>12:00</span></div>
+            <div class="thanks">Never leave an agent waiting.</div>
+          </div>
+        </div>
+        <div class="fig-foot"><span>Source: oyez status changes, one vault</span><span>placeholder</span></div>
+      </div>
+    </figure>
+
+    <h2><small>4 · The punch card</small>Every minute, counted.</h2>
+    <p>For time, when each slice matters: one cell every five minutes, a row an agent, numbered like a card's columns.</p>
+    <figure class="fig">
+      <div class="plate">
+        <div class="fig-head"><span class="fig-no">FIG. 09</span><p class="fig-title">A morning, five minutes a hole.</p><span class="fig-unit">36 columns</span></div>
+        <svg id="punch" viewBox="0 0 760 236" role="img" aria-label="Three rows of 36 cells: working, waiting on you, idle."></svg>
+        <div class="fig-foot"><span>Source: oyez status changes, one vault</span><span>placeholder</span></div>
+      </div>
+    </figure>
+
+    <h2><small>5 · The slope</small>Before, and after.</h2>
+    <p>For one change and what it did: how long an agent waits, with no notification and with a macOS banner from
+    Claude Code's own hooks. No oyez needed, which is the point of the article it belongs to.</p>
+    <figure class="fig">
+      <div class="plate">
+        <div class="fig-head"><span class="fig-no">FIG. 10</span><p class="fig-title">How long an agent waits, with a banner.</p><span class="fig-unit">median minutes</span></div>
+        <svg id="slope" viewBox="0 0 760 330" role="img" aria-label="Without a notification, 9 to 14 minutes; with a banner, under a minute and a half."></svg>
+        <div class="fig-foot"><span>Source: one week, three agents, a Notification hook</span><span class="draft" data-draft="made-up until measured">placeholder</span></div>
+      </div>
+    </figure>
+
+    <h2><small>6 · In a sentence</small>A chart the size of a word.</h2>
+    <p>For running text, where a plate would be too much. The api agent's morning
+    <svg class="spark" id="spark-api" width="108" height="14" aria-label="api's morning"></svg> waited twice; web's
+    <svg class="spark" id="spark-web" width="108" height="14" aria-label="web's morning"></svg> waited three times,
+    and was still waiting at noon.</p>
+  </div>
+
+  <h2 style="max-width:760px;margin:88px auto 0;padding-top:20px;border-top:var(--rule) solid var(--bone);color:var(--bone);font:900 clamp(24px,2.3vw,32px)/1.1 var(--font-display);letter-spacing:-.02em"><small style="display:block;margin-bottom:8px;color:var(--bone-quiet);font:400 12px var(--font);letter-spacing:.04em;text-transform:uppercase">7 · The poster</small>A count, said loud.</h2>
+  <figure class="fig wide light" style="margin-top:32px">
+    <div class="plate">
+      <p class="poster-words">Nine tabs.<br>Four called zsh.</p>
+      <svg id="tabs" viewBox="0 0 1200 250" role="img" aria-label="Nine terminal tabs, four named zsh, one waiting since 12:04."></svg>
+      <div class="fig-foot"><span>FIG. 11 · A terminal at 14:30</span><span class="draft" data-draft="for a card, a post on X, the top of an article">placeholder</span></div>
+    </div>
+  </figure>
+</main>
+
+<div class="mock-switch">mockup<span><a href="blog-a-masthead.html#article">A · Masthead</a><a href="blog-b-cover.html#article">B · Cover</a><a href="blog-c-ledger.html#article">C · Ledger</a><a href="blog-charts.html">Charts</a><a href="blog-charts-2.html" aria-current="page">Charts 2</a></span></div>
+
+<script>
+// Mockup only: draws the plates' SVG from their numbers. The site draws the same at build time, with no script.
+const BONE = "#ece8df", NIGHT = "#0e0f13", QUIET = "#8c887f", FRAME = "#2a2c33";
+const hatch = (id, ink, ground, w = 9, t = .5) => `<defs><pattern id="${id}" patternUnits="userSpaceOnUse" width="${w}" height="${w}" patternTransform="rotate(45)"><rect width="${w}" height="${w}" fill="${ground}"/><rect width="${w * t}" height="${w}" fill="${ink}"/></pattern></defs>`;
+const crops = (x, y, w, h, c, l = 9, g = 5) => {
+  const m = (px, py, dx, dy) => `<path d="M${px + dx * g} ${py}h${dx * l}M${px} ${py + dy * g}v${dy * l}" stroke="${c}" stroke-width="1"/>`;
+  return m(x, y, -1, -1) + m(x + w, y, 1, -1) + m(x, y + h, -1, 1) + m(x + w, y + h, 1, 1);
+};
+const put = (id, s) => document.getElementById(id).insertAdjacentHTML("beforeend", s);
+const morning = [
+  ["api", "claude", [["w", 0, 34], ["q", 34, 41], ["w", 41, 88], ["q", 88, 129], ["w", 129, 170], ["i", 170, 180]]],
+  ["web", "codex", [["i", 0, 5], ["w", 5, 52], ["q", 52, 58], ["w", 58, 96], ["q", 96, 104], ["w", 104, 150], ["q", 150, 180]]],
+  ["docs", "pi", [["i", 0, 20], ["w", 20, 44], ["q", 44, 47], ["w", 47, 75], ["i", 75, 110], ["w", 110, 139], ["q", 139, 141], ["w", 141, 165], ["i", 165, 180]]],
+];
+const at = (spans, m) => (spans.find(([, a, b]) => m >= a && m < b) || ["i"])[0];
+// The state of a five-minute slice: waiting wins if any of it waited, as the hatch means attention.
+const slice = (spans, i) => { const s = [0, 1, 2, 3, 4].map((k) => at(spans, i * 5 + k)); return s.includes("q") ? "q" : s.includes("w") ? "w" : "i"; };
+
+// 1 · The gauge: a half dial from 0 to 16.7 ms (60 Hz), the zone past 8.3 ms (120 Hz) hatched, the needle at the median.
+(() => {
+  const cx = 380, cy = 262, r = 200, max = 16.7, v = 1.0;
+  const P = (val, rad) => { const t = Math.PI - (val / max) * Math.PI; return [cx + rad * Math.cos(t), cy - rad * Math.sin(t)]; };
+  const sector = (a, b, r1, r2) => { const [x1, y1] = P(a, r1), [x2, y2] = P(b, r1), [x3, y3] = P(b, r2), [x4, y4] = P(a, r2); return `M${x1} ${y1}A${r1} ${r1} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r2} ${r2} 0 0 0 ${x4} ${y4}Z`; };
+  let s = hatch("g-h", BONE, NIGHT);
+  s += `<path d="${sector(0, max, r, r - 3)}" fill="${BONE}"/>`;
+  s += `<path d="${sector(8.33, max, r - 6, r - 40)}" fill="url(#g-h)" stroke="${BONE}" stroke-width="1.5"/>`;
+  for (let t = 0; t <= max + 1e-9; t += 0.5) {
+    const major = Math.abs(t - Math.round(t / 2) * 2) < 1e-9;
+    const [x1, y1] = P(t, r - 6), [x2, y2] = P(t, r - (major ? 24 : 14));
+    s += `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${BONE}" stroke-width="${major ? 2 : 1}"/>`;
+    if (major) { const [tx, ty] = P(t, r + 18); s += `<text class="ax" x="${tx}" y="${ty + 4}" text-anchor="middle">${t}</text>`; }
+  }
+  const [lx, ly] = P(8.33, r + 38); s += `<text class="callout" x="${lx + 6}" y="${ly}" font-size="13">8.3 · 120 Hz</text>`;
+  const [ex, ey] = P(max, r + 18); s += `<text class="ax" x="${ex}" y="${ey + 4}" text-anchor="middle">16.7</text><text class="ax" x="${ex}" y="${ey + 20}" text-anchor="middle">60 HZ</text>`;
+  const [nx, ny] = P(v, r - 30);
+  s += `<path d="M${cx} ${cy}L${nx} ${ny}" stroke="${BONE}" stroke-width="4" stroke-linecap="square"/><circle cx="${cx}" cy="${cy}" r="12" fill="${BONE}"/><circle cx="${cx}" cy="${cy}" r="4" fill="${NIGHT}"/>`;
+  s += `<text class="num" x="${cx}" y="${cy - 62}" text-anchor="middle" font-size="64">1.0</text><text class="ax" x="${cx}" y="${cy - 40}" text-anchor="middle">MS, THE MEDIAN FRAME</text>`;
+  s += `<path d="M${cx - r - 20} ${cy + 24}H${cx + r + 20}" stroke="${FRAME}" stroke-width="1"/>`;
+  s += `<text class="ax" x="${cx - r - 20}" y="${cy + 44}">OK</text><text class="ax" x="${cx + r + 20}" y="${cy + 44}" text-anchor="end">DROPS FRAMES</text>`;
+  put("gauge", s);
+})();
+
+// 2 · The technical drawing: the worktree as a section, each part to scale, dimension lines over it, callouts under it.
+(() => {
+  const parts = [["1", "Tracked files", "made by git worktree add", 42, "solid"], ["2", "node_modules/", "made by pnpm install", 580, "hatch"], ["3", ".next/", "made by next build", 310, "fine"]];
+  const x0 = 40, x1 = 720, y = 110, h = 56, total = parts.reduce((a, p) => a + p[3], 0);
+  let s = hatch("d-h", BONE, NIGHT) + hatch("d-f", BONE, NIGHT, 5, .28);
+  s += `<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9" fill="none" stroke="${BONE}" stroke-width="1.5"/></marker></defs>`;
+  // The whole, dimensioned once, above.
+  s += `<path d="M${x0} ${y - 64}V${y - 6}M${x1} ${y - 64}V${y - 6}" stroke="${QUIET}" stroke-width="1"/>`;
+  s += `<path d="M${x0 + 2} ${y - 56}H${x1 - 2}" stroke="${BONE}" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"/>`;
+  s += `<rect x="${(x0 + x1) / 2 - 58}" y="${y - 70}" width="116" height="26" fill="${NIGHT}"/><text class="num" x="${(x0 + x1) / 2}" y="${y - 50}" text-anchor="middle" font-size="22">${total} MB</text>`;
+  let x = x0;
+  parts.forEach(([n, name, note, v, fill], i) => {
+    const w = (v / total) * (x1 - x0);
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill === "solid" ? BONE : fill === "hatch" ? "url(#d-h)" : "url(#d-f)"}" stroke="${BONE}" stroke-width="2"/>`;
+    // Each part's own dimension, over it.
+    s += `<path d="M${x + 2} ${y - 20}H${x + w - 2}" stroke="${BONE}" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"/>`;
+    s += `<path d="M${x} ${y - 28}V${y - 4}" stroke="${QUIET}" stroke-width="1"/>`;
+    if (w > 80) s += `<rect x="${x + w / 2 - 30}" y="${y - 30}" width="60" height="18" fill="${NIGHT}"/><text class="labb" x="${x + w / 2}" y="${y - 16}" text-anchor="middle">${v}</text>`;
+    else s += `<text class="labb" x="${x + w + 8}" y="${y - 28}">${v}</text>`;
+    // A leader line down to its callout, numbered in a circle.
+    const lx = x + Math.min(w / 2, 14), cxl = x0 + i * 240 + 14;
+    s += `<path d="M${lx} ${y + h}V${y + h + 28}H${cxl}V${y + h + 44}" fill="none" stroke="${BONE}" stroke-width="1"/>`;
+    s += `<circle cx="${cxl}" cy="${y + h + 58}" r="13" fill="none" stroke="${BONE}" stroke-width="1.5"/><text class="num" x="${cxl}" y="${y + h + 64}" text-anchor="middle" font-size="15">${n}</text>`;
+    s += `<text class="labb" x="${cxl + 22}" y="${y + h + 56}">${name}</text><text class="ax" x="${cxl + 22}" y="${y + h + 72}">${note}</text>`;
+    x += w;
+  });
+  s += crops(x0, y, x1 - x0, h, QUIET, 9, 8);
+  // The title block, bottom right, as on a drawing.
+  const bx = 470, by = 272;
+  s += `<rect x="${bx}" y="${by}" width="250" height="46" fill="none" stroke="${BONE}" stroke-width="1.5"/><path d="M${bx} ${by + 23}H${bx + 250}M${bx + 125} ${by}V${by + 46}" stroke="${BONE}" stroke-width="1"/>`;
+  s += `<text class="ax" x="${bx + 8}" y="${by + 16}">DRAWN · OYEZ</text><text class="ax" x="${bx + 133}" y="${by + 16}">SCALE · TO SIZE</text><text class="ax" x="${bx + 8}" y="${by + 39}">PART · WORKTREE</text><text class="ax" x="${bx + 133}" y="${by + 39}">SHEET · 1 OF 1</text>`;
+  put("drawing", s);
+})();
+
+// 3 · The receipt's barcode: one bar a slice, the three agents in turn; thick and solid where one waited.
+(() => {
+  let s = "", x = 0;
+  for (let i = 0; i < 36; i++) morning.forEach(([, , spans]) => {
+    const k = slice(spans, i), w = k === "q" ? 3.6 : k === "w" ? 1.4 : .5;
+    s += `<rect x="${x}" y="0" width="${w}" height="46" fill="${NIGHT}"/>`; x += w + .9;
+  });
+  document.getElementById("barcode").setAttribute("viewBox", `0 0 ${x} 46`);
+  put("barcode", s);
+})();
+
+// 4 · The punch card: a row an agent, a column every five minutes, numbered; solid worked, hatched waited, empty idle.
+(() => {
+  const x0 = 96, y0 = 46, cw = 14, chh = 30, gx = 2.6, gy = 16;
+  let s = hatch("p-h", BONE, NIGHT, 5, .45);
+  for (let i = 0; i < 36; i++) if (i % 6 === 0 || i === 35) s += `<text class="ax" x="${x0 + i * (cw + gx) + cw / 2}" y="${y0 - 14}" text-anchor="middle">${String(i + 1).padStart(2, "0")}</text>`;
+  morning.forEach(([task, agent, spans], r) => {
+    const y = y0 + r * (chh + gy);
+    s += `<text class="labb" x="18" y="${y + 13}">${task}</text><text class="ax" x="18" y="${y + 28}">${agent}</text>`;
+    for (let i = 0; i < 36; i++) {
+      const k = slice(spans, i), x = x0 + i * (cw + gx);
+      if (k === "w") s += `<rect x="${x}" y="${y}" width="${cw}" height="${chh}" fill="${BONE}"/>`;
+      else if (k === "q") s += `<rect x="${x + .75}" y="${y + .75}" width="${cw - 1.5}" height="${chh - 1.5}" fill="url(#p-h)" stroke="${BONE}" stroke-width="1.5"/>`;
+      else s += `<rect x="${x + .5}" y="${y + .5}" width="${cw - 1}" height="${chh - 1}" fill="none" stroke="${FRAME}" stroke-width="1"/>`;
+    }
+  });
+  const by = y0 + 3 * (chh + gy) + 6;
+  // The card's clipped corner, top left, as a punch card's.
+  s += `<path d="M${x0 - 10} ${y0 - 34}H${x0 + 36 * (cw + gx) + 6}V${by}H${x0 - 10}V${y0 - 20}Z" fill="none" stroke="${QUIET}" stroke-width="1"/><path d="M${x0 - 10} ${y0 - 20}L${x0 + 4} ${y0 - 34}" stroke="${QUIET}" stroke-width="1"/>`;
+  s += `<text class="ax" x="${x0}" y="${by + 24}">9:00</text><text class="ax" x="${x0 + 36 * (cw + gx)}" y="${by + 24}" text-anchor="end">12:00</text>`;
+  s += `<rect x="${x0 + 250}" y="${by + 13}" width="14" height="14" fill="${BONE}"/><text class="lab" x="${x0 + 270}" y="${by + 24}">working</text>`;
+  s += `<rect x="${x0 + 350}" y="${by + 13}" width="14" height="14" fill="url(#p-h)" stroke="${BONE}"/><text class="lab" x="${x0 + 370}" y="${by + 24}">waiting on you</text>`;
+  s += `<rect x="${x0 + 490}" y="${by + 13.5}" width="13" height="13" fill="none" stroke="${FRAME}"/><text class="lab" x="${x0 + 510}" y="${by + 24}">idle</text>`;
+  put("punch", s);
+})();
+
+// 5 · The slope: each agent a line, from without to with; the big numbers are the medians.
+(() => {
+  const rows = [["api", 14.2, 1.1], ["docs", 11.0, 0.9], ["web", 9.4, 0.6]];
+  const xa = 190, xb = 570, y0 = 280, y1 = 60, max = 16, sy = (m) => y0 - (m / max) * (y0 - y1);
+  let s = crops(xa, y1, xb - xa, y0 - y1, FRAME);
+  s += `<path d="M${xa} ${y1 - 10}V${y0 + 6}M${xb} ${y1 - 10}V${y0 + 6}" stroke="${QUIET}" stroke-width="1.5"/>`;
+  for (let m = 0; m <= max; m += 4) s += `<path d="M${xa - 6} ${sy(m)}h6M${xb} ${sy(m)}h6" stroke="${QUIET}" stroke-width="1.5"/><text class="ax" x="${xa - 12}" y="${sy(m) + 4}" text-anchor="end">${m}</text>`;
+  s += `<text class="callout" x="${xa}" y="${y0 + 32}" text-anchor="middle" font-size="13">No notification</text><text class="callout" x="${xb}" y="${y0 + 32}" text-anchor="middle" font-size="13">A macOS banner</text>`;
+  rows.forEach(([task, a, b], i) => {
+    s += `<path d="M${xa} ${sy(a)}L${xb} ${sy(b)}" stroke="${BONE}" stroke-width="${i === 0 ? 3 : 1.5}" ${i === 0 ? "" : 'stroke-dasharray="6 5"'}/>`;
+    s += `<rect x="${xa - 5}" y="${sy(a) - 5}" width="10" height="10" fill="${BONE}"/><rect x="${xb - 5}" y="${sy(b) - 5}" width="10" height="10" fill="${BONE}"/>`;
+    s += `<text class="lab" x="${xa - 44}" y="${sy(a) + 4}" text-anchor="end">${task} ${a.toFixed(1)}</text>`;
+  });
+  s += `<text class="num" x="${xb + 24}" y="${sy(1) - 38}" font-size="58">0.9</text><text class="ax" x="${xb + 26}" y="${sy(1) - 18}">MIN, THE MEDIAN, WITH</text>`;
+  s += `<text class="num" x="40" y="${sy(4)}" font-size="30">11.0</text><text class="ax" x="40" y="${sy(4) + 18}">MIN, THE MEDIAN,</text><text class="ax" x="40" y="${sy(4) + 32}">WITHOUT</text>`;
+  put("slope", s);
+})();
+
+// 6 · The sparkline: a thumb's width of the morning, inline.
+morning.slice(0, 2).forEach(([task, , spans]) => {
+  let s = hatch(`s-${task}`, BONE, NIGHT, 3, .5);
+  for (let i = 0; i < 36; i++) {
+    const k = slice(spans, i), x = i * 3;
+    if (k === "w") s += `<rect x="${x}" y="3" width="2.4" height="8" fill="${BONE}"/>`;
+    else if (k === "q") s += `<rect x="${x}" y="0" width="2.4" height="14" fill="${BONE}" opacity=".45"/><rect x="${x}" y="0" width="2.4" height="3" fill="${BONE}"/>`;
+    else s += `<rect x="${x}" y="6.5" width="2.4" height="1" fill="${QUIET}"/>`;
+  }
+  put(`spark-${task}`, s);
+});
+
+// 7 · The poster: nine tabs along a terminal's strip; the zsh ones hatched, one waiting since lunch.
+(() => {
+  const tabs = ["claude", "zsh", "node", "zsh", "codex", "zsh", "vim", "pi", "zsh"];
+  const x0 = 30, w = 120, gap = 6, y = 70, h = 64;
+  let s = hatch("t-h", NIGHT, BONE, 10, .5);
+  s += `<path d="M${x0} ${y + h}H${1170}" stroke="${NIGHT}" stroke-width="4"/>`;
+  tabs.forEach((t, i) => {
+    const x = x0 + i * (w + gap), zsh = t === "zsh";
+    s += `<path d="M${x} ${y + h}L${x + 10} ${y}H${x + w - 10}L${x + w} ${y + h}Z" fill="${zsh ? "url(#t-h)" : NIGHT}" stroke="${NIGHT}" stroke-width="3"/>`;
+    if (zsh) s += `<rect x="${x + w / 2 - 30}" y="${y + 20}" width="60" height="26" fill="${BONE}"/>`;
+    s += `<text x="${x + w / 2}" y="${y + 40}" text-anchor="middle" style="font:600 17px var(--font);fill:${zsh ? NIGHT : BONE}">${t}</text>`;
+    s += `<text class="ax" x="${x + w / 2}" y="${y + h + 26}" text-anchor="middle">${i + 1}</text>`;
+  });
+  // The one waiting: a pin from its tab, said loud.
+  const wx = x0 + 7 * (w + gap) + w / 2;
+  s += `<path d="M${wx} ${y}V${y - 34}H${wx - 380}" fill="none" stroke="${NIGHT}" stroke-width="2"/><circle cx="${wx}" cy="${y}" r="5" fill="${NIGHT}"/>`;
+  s += `<text class="callout" x="${wx - 388}" y="${y - 28}" text-anchor="end" font-size="20">Asking for permission since 12:04.</text>`;
+  s += `<text class="ax" x="${x0}" y="${y + h + 60}">FOUR OF NINE CALLED ZSH. WHICH TAB WAS IT? TAB 8.</text>`;
+  put("tabs", s);
+})();
+</script>
+
+</body>
+</html>
