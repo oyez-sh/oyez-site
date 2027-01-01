@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The latest release, and how often oyez ships · mockup</title>
 <!--
-  The latest release, and how often oyez ships (oyez-site/latest-release-indicator). The landing page, cut down to
-  where the line could sit, each place a draft to judge: A in the hero, under the install command; B in the top bar,
-  beside the box; C in the foot. The line says what the app's status bar says (`oyez 0.6 is out`, updates.rs
-  `out_said`: the patch dropped when it is 0), its arrow to the release's notes, then its date.
-  Under the hero, the three ways to say how recent, side by side. Then the cadence and the count, one section: the
-  releases newest first, a dot a release on its days, and the numbers, each counted from the notes (one bullet, one
-  change), none typed. Every figure here is the notes' as of 1 January 2027.
-  A static mockup: no script. Fonts from src/assets/fonts: open it from /mockups/ under pnpm dev.
+  The latest release, and how often oyez ships (oyez-site/latest-release-indicator), second round (David's notes, 1
+  January 2027). In the hero only, under the install command: a ticker, every release going slowly left in a loop,
+  the newest first, so at rest, and for those who turned motion off, it reads `oyez 0.6 is out ↗ · 1 Jan` as before.
+  Two contents to pick from, with the headlines or the versions alone (the switch, bottom left). It is CSS alone: two
+  copies of the list, moved by a transform, the copy hidden from screen readers; it stops under the pointer or the
+  keyboard. Then /roadmap, with the releases counted as their own section under what's coming.
+  Every figure is the release notes' as of 1 January 2027 (one bullet, one improvement), none typed in the build.
+  A static mockup, no script. Fonts from src/assets/fonts: open it from /mockups/ under pnpm dev.
 -->
 <style>
 @font-face{font-family:"JetBrains Mono";src:url("../../src/assets/fonts/JetBrainsMono-Regular.woff2") format("woff2");font-weight:400}
@@ -25,7 +25,7 @@
   --font-display:"Oyez Display","Arial Black",sans-serif;--font:"JetBrains Mono",ui-monospace,monospace;
   --tracking-display:-0.045em;--tracking-label:.04em;--rule:1.5px;
   --wrap:1520px;--gutter:clamp(20px,2.4vw,40px);--col-gap:24px;--section-top:clamp(96px,12vw,176px);
-  --size-display-l:clamp(44px,7.4vw,108px);--size-display-m:clamp(34px,4.6vw,68px);
+  --size-display-l:clamp(44px,7.4vw,108px);--size-display-m:clamp(34px,4.6vw,68px);--size-display-s:clamp(22px,2.1vw,32px);
   --size-lede:16px;--size-label:13px;--size-meta:12px;
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
@@ -37,25 +37,17 @@ a{color:inherit}
 /* A proposal to judge in place, as the Layout marks one; its label under it, where a line this small has room. */
 .draft{position:relative;outline:1px dashed #ff4d6d;outline-offset:8px}
 .draft::after{position:absolute;top:calc(100% + 12px);right:-8px;color:#ff4d6d;font:11px var(--font);letter-spacing:0;text-transform:none;white-space:nowrap;content:"draft · " attr(data-draft)}
-.draft.above::after{top:-28px;bottom:auto}
-/* What the mockup says to David, not the page: dashed, red, mono. */
-.note{margin:0;color:#ff4d6d;font:11px/1.5 var(--font)}
+.draft.above::after{top:-28px}
+/* Where the mockup goes from one page to the next. */
+.page-cut{margin:var(--section-top) 0 0;padding:12px var(--gutter);border-top:1px dashed #ff4d6d;color:#ff4d6d;font:11px var(--font);text-align:center}
 
-/* The line itself: the app's words, the notes behind the arrow, then the date. Mono, the size of the fine print
-   beside it; the version said in bone, the date quiet. Nothing filled, nothing blue: the arrow is bone here, the
-   one blue is the button's. */
-.out{display:inline-flex;gap:.6ch;align-items:baseline;color:var(--bone-quiet);font:var(--size-meta)/1.5 var(--font);white-space:nowrap}
-.out a{color:var(--bone);text-decoration:none}
-.out a:hover{text-decoration:underline;text-decoration-color:var(--bone-quiet);text-underline-offset:4px}
-.out time{color:var(--bone-quiet)}
-
-/* The top (Top.astro). */
+/* The top (Top.astro), as it is. */
 .top .wrap{display:flex;align-items:center;gap:clamp(16px,2vw,32px);height:96px}
-.home{display:flex}
-.home + .out{margin-right:auto}
+.home{display:flex;margin-right:auto}
 .mark{display:block;width:auto;height:34px}
 .slab{fill:var(--bone)}.letters{fill:var(--night)}.ring{fill:none;stroke:var(--night)}
 .link{color:var(--bone-body);font:var(--size-label) var(--font);text-decoration:none}
+.link[aria-current]{color:var(--bone)}
 .download{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;background:var(--you);color:var(--night);font:600 var(--size-label) var(--font);text-decoration:none;white-space:nowrap}
 
 /* The hero (Hero.astro). */
@@ -72,37 +64,73 @@ h1 span{display:block;text-wrap:balance}
 .brew .p{color:var(--bone-quiet)}
 .fine{margin:0;color:var(--bone-quiet);font:var(--size-meta)/1.5 var(--font);letter-spacing:var(--tracking-label);text-transform:uppercase}
 .fine.agents{letter-spacing:0;text-transform:none}
-.lines .out{margin-top:10px}
 .stage{display:grid;place-items:center;height:clamp(200px,24vw,360px);margin-top:clamp(28px,3.4vw,48px);border:1px solid var(--frame);color:var(--bone-quiet);font-size:12px}
-.elided{padding:40px 0 0;color:var(--bone-quiet);font-size:12px;text-align:center}
 
-/* How recent: the three ways, for David, not the page. */
-.ways{margin-top:clamp(48px,6vw,80px);padding:20px 24px 24px;border:1px dashed #ff4d6d}
-.ways ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin:18px 0 0;padding:0;list-style:none}
-.ways li{display:flex;flex-direction:column;gap:10px}
-.ways .out{font-size:13px}
-.ways p{margin:0;color:var(--bone-body);font-size:12px;line-height:1.6}
-.ways b{color:var(--bone);font-weight:400}
-.ways .pick{color:#ff4d6d}
-@media (max-width:960px){.ways ol{grid-template-columns:1fr}}
+/*
+ * The ticker: the width of the lines above it (the install command's), never wider, the releases going left in it.
+ * Two copies of the list, side by side; the track moves one copy's width, then starts again where the second copy
+ * stood, so the loop has no seam. Its speed is the page's, not the list's: the words are mono, so a copy's width is
+ * its characters (--ch, counted as the page is built), and it moves 5 of them a second whatever it holds. A fade at
+ * each edge, a mask (no colour of its own), the first word clear of it at rest. Under the pointer or the keyboard it
+ * stops, so a release can be clicked; with motion turned off it never starts, and shows the newest, as the one line
+ * did. A transform, so nothing around it moves.
+ */
+.ticker{contain:inline-size;align-self:stretch;margin-top:10px}
+.tick{overflow:hidden;font:var(--size-meta)/1.5 var(--font);-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
+.tick .track{display:flex;width:max-content;animation:tick calc(var(--ch) * 1s / 5) linear infinite}
+.tick:hover .track,.tick:focus-within .track{animation-play-state:paused}
+.tick ul{display:flex;margin:0;padding:0 0 0 20px;list-style:none;white-space:nowrap}
+.tick li{display:flex;align-items:center}
+.tick li::after{width:6px;height:6px;margin:0 2.5ch;border:1px solid var(--bone-quiet);border-radius:50%;content:""}
+.tick a{display:flex;gap:1ch;color:var(--bone-quiet);text-decoration:none}
+.tick a:hover .v,.tick a:focus-visible .v{text-decoration:underline;text-decoration-color:var(--bone-quiet);text-underline-offset:4px}
+.tick .v{color:var(--bone)}
+.tick .hl{color:var(--bone-body)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tick .track{animation:none}}
 
-/* A section (Section.astro): the rule, the title, its words on the left, the list on the right. */
-.s{padding:var(--section-top) 0 0}
-.rule{border-top:var(--rule) solid var(--bone)}
-.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--col-gap) clamp(32px,4.4vw,80px);align-items:start}
-.h{max-width:18ch;margin:clamp(28px,3.4vw,48px) 0 0;color:var(--bone);font:900 var(--size-display-m)/.92 var(--font-display);font-feature-settings:"case";letter-spacing:var(--tracking-display);text-transform:uppercase;text-wrap:balance}
-.lede{max-width:46ch;margin:clamp(20px,2.4vw,32px) 0 0;color:var(--bone-body);font:var(--size-lede)/1.6 var(--font)}
+/* The two contents: the headlines by default, the versions alone at #versions. */
+.ticker.versions,#versions:target ~ .row .ticker.headlines{display:none}
+#versions:target ~ .row .ticker.versions{display:block}
+.switch{position:fixed;left:16px;bottom:16px;z-index:100;display:flex;gap:14px;align-items:center;padding:8px 12px;background:#0b0c0f;border:1px dashed #ff4d6d;color:#ff4d6d;font:11px/1 var(--font)}
+.switch a{color:#8b8d98;text-decoration:none}
+body:not(:has(#versions:target)) .switch .to-headlines,body:has(#versions:target) .switch .to-versions{color:#ff4d6d}
+
+@media (max-width:960px){.get{margin-left:auto}.lines{text-align:right}}
+@media (max-width:640px){.get{flex-direction:column-reverse;align-items:flex-end;gap:16px}}
+@media (max-width:480px){.top .wrap{height:72px}.mark{height:26px}.link{display:none}}
+
+/* /roadmap (roadmap.astro): its words on the left, sticky, the list on the right; cut to its first lines here. */
+.coming{padding:clamp(48px,6vw,96px) 0 0}
+.inner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--col-gap);padding-top:24px;border-top:var(--rule) solid var(--bone)}
+.say{position:sticky;top:32px;align-self:start}
+.coming h1{margin:0}
+.coming h1 sup{position:relative;top:.12em;margin-left:.04em;font-size:max(.32em,18px);vertical-align:top}
+.lede{max-width:40ch;margin:28px 0 0;color:var(--bone-lede);font:var(--size-lede)/1.6 var(--font)}
 .lede b{color:var(--bone);font-weight:400}
-.aside{margin:20px 0 0;color:var(--bone-quiet);font:var(--size-label)/1.6 var(--font)}
-.aside a{color:var(--bone);text-decoration:none}
-.aside a + a{margin-left:2ch}
-@media (max-width:960px){.two{grid-template-columns:1fr}}
+.say .fine{max-width:44ch;margin:16px 0 0;font-size:11px;letter-spacing:0;text-transform:none}
+.jump{display:inline-block;margin-top:28px;color:var(--bone);font-size:var(--size-label);text-decoration-color:var(--bone-quiet);text-underline-offset:4px}
+.list{margin:0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px var(--col-gap);padding:22px 0 24px;border-top:1px solid var(--frame)}
+.list li:first-child{padding-top:4px;border-top:0}
+.list h2{margin:0;color:var(--bone);font:900 var(--size-display-s)/.95 var(--font-display);letter-spacing:var(--tracking-display);text-transform:uppercase}
+.list p{max-width:52ch;margin:0;color:var(--bone-body)}
+.done{grid-column:2;justify-self:start;color:var(--bone-quiet);font-size:var(--size-label);text-decoration:none}
+.more{padding:22px 0 0;border-top:1px solid var(--frame);color:var(--bone-quiet);font-size:12px}
 
-/* The days, a dot a release: from the first to the day the page was built, a column a day, a ring on each day
-   something shipped, two on a day shipping twice; each its release's notes, its version and day on hover. Rings, not
-   discs: outside, the box and the button are the only filled shapes. The first and the last named under the rail. */
-.days{margin-top:clamp(28px,3.4vw,48px)}
-.rail{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:end;height:72px;border-bottom:var(--rule) solid var(--bone)}
+/* What shipped: the same frame, its title the page's second, a size under the first. */
+.shipped{padding:var(--section-top) 0 0}
+.shipped h2.h{max-width:12ch;margin:0;color:var(--bone);font:900 var(--size-display-m)/.92 var(--font-display);font-feature-settings:"case";letter-spacing:var(--tracking-display);text-transform:uppercase;text-wrap:balance}
+.aside{margin:24px 0 0;color:var(--bone-quiet);font:var(--size-label)/1.6 var(--font)}
+.aside a{color:var(--bone);text-decoration:none}
+@media (max-width:960px){.inner{grid-template-columns:1fr}.say{position:static;margin-bottom:40px}}
+@media (max-width:640px){.list li{grid-template-columns:1fr}.done{grid-column:1}}
+
+/* The days, a ring a release: from the first to the day the page was built, a column a day, a ring on each day
+   something shipped, two on a day shipping twice; each its release's notes, its version and day on hover. Rings,
+   not discs: outside, the box and the button are the only filled shapes. */
+.days{max-width:440px;margin-top:clamp(28px,3.4vw,40px)}
+.rail{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:end;height:56px;border-bottom:var(--rule) solid var(--bone)}
 .day{display:flex;flex-direction:column-reverse;align-items:center;gap:4px;padding-bottom:8px}
 .day a{display:block;width:10px;height:10px;border:var(--rule) solid var(--bone);border-radius:50%}
 .day a:hover{outline:var(--rule) solid var(--bone-quiet);outline-offset:3px}
@@ -111,35 +139,17 @@ h1 span{display:block;text-wrap:balance}
 .ends b{color:var(--bone);font-weight:400}
 
 /* The releases, newest first, as the app's update card lists them (decisions.md, "What an update brings"): the
-   version in grey, its headline, the arrow; here with its day and how many changes its notes list. */
+   version in grey, its headline, the arrow; here with its day and how many improvements its notes list. */
 .releases{margin:0;padding:0;list-style:none;border-top:var(--rule) solid var(--bone)}
 .releases li{border-bottom:1px solid var(--frame)}
-.releases a{display:grid;grid-template-columns:7ch 7ch minmax(0,1fr) auto;gap:6px 20px;align-items:baseline;padding:16px 0 18px;color:var(--bone-body);font-size:13px;line-height:1.55;text-decoration:none}
+.releases a{display:grid;grid-template-columns:6ch 7ch minmax(0,1fr) auto;gap:6px 20px;align-items:baseline;padding:16px 0 18px;color:var(--bone-body);font-size:13px;line-height:1.55;text-decoration:none}
 .releases a:hover .hl{color:var(--bone)}
-.v,.d,.n{color:var(--bone-quiet)}
-.hl{color:var(--bone-lede)}
-.n{white-space:nowrap}
-.n::after{margin-left:1.2ch;color:var(--bone);content:"↗"}
+.releases .v,.releases .d,.releases .n{color:var(--bone-quiet)}
+.releases .hl{color:var(--bone-lede)}
+.releases .n{white-space:nowrap}
+.releases .n::after{margin-left:1.2ch;color:var(--bone);content:"↗"}
 .releases li:first-child .v{color:var(--bone)}
-@media (max-width:640px){.releases a{grid-template-columns:7ch minmax(0,1fr)}.d{grid-column:2;grid-row:1}.hl{grid-column:1/-1}.n{grid-column:1/-1}}
-
-/* The foot (Footer.astro), its columns only: the wordmark across the width is left out here. */
-footer{padding:var(--section-top) 0 48px;color:var(--bone-body);font:var(--size-label)/1.7 var(--font)}
-.under{padding-top:20px;border-top:var(--rule) solid var(--bone)}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--col-gap)}
-.cols>div{display:flex;flex-direction:column;align-items:flex-start}
-footer h2{margin:0 0 10px;color:var(--bone);font:var(--size-label) var(--font);letter-spacing:var(--tracking-label);text-transform:uppercase}
-footer h2 .yeah{text-transform:none}
-footer .cols a{color:var(--bone-body);text-decoration:none}
-footer .cols>div>span{color:var(--bone-quiet)}
-footer .out{margin-top:12px;font-size:var(--size-label);line-height:1.7}
-footer .cols .out a{color:var(--bone)}
-
-@media (max-width:960px){.get{margin-left:auto}.lines{text-align:right}}
-@media (max-width:640px){.get{flex-direction:column-reverse;align-items:flex-end;gap:16px}.cols{grid-template-columns:1fr 1fr}}
-/* On a phone the top keeps the box and the button: the links go, and the line with them (Top.astro hides the links
-   under 480 px). */
-@media (max-width:480px){.top .wrap{height:72px}.mark{height:26px}.link,.top .out{display:none}.home{margin-right:auto}}
+@media (max-width:640px){.releases a{grid-template-columns:6ch minmax(0,1fr)}.releases .d{grid-column:2;grid-row:1}.releases .hl,.releases .n{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -148,13 +158,13 @@ footer .cols .out a{color:var(--bone)}
   <header class="top">
     <div class="wrap">
       <a class="home" href="#" aria-label="oyez, home"><svg class="mark" viewBox="-34 -36 522 172" aria-hidden="true"><rect x="-34" y="-36" width="522" height="172" class="slab"/><g class="letters"><circle class="ring" cx="66" cy="50" r="37" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg></a>
-      <span class="out draft" data-draft="B · the top, beside the box: on every page the top is on, / and /roadmap"><a href="/docs/releases/0.6.0">oyez 0.6 is out ↗</a>·<time datetime="2027-01-01">1 Jan</time></span>
       <a class="link" href="#">How it works</a>
-      <a class="link" href="#">What's coming</a>
+      <a class="link" href="#roadmap">What's coming</a>
       <a class="download" href="#">Download for Mac</a>
     </div>
   </header>
   <div class="wrap">
+    <i id="versions"></i>
     <h1><span>Your agents work in parallel.</span><span>The juggling is still yours.</span></h1>
     <div class="row">
       <p class="sub">oyez is a Mac terminal for running coding agents in parallel. Every task gets its own copy of each
@@ -164,49 +174,96 @@ footer .cols .out a{color:var(--bone)}
           <span class="brew"><code><span class="p">$</span> brew install --cask oyez-sh/tap/oyez</code></span>
           <p class="fine">macOS · free for individuals</p>
           <p class="fine agents">Claude Code, Codex, pi and any CLI agent</p>
-          <span class="out draft" data-draft="A · the hero, under the install command, where you decide"><a href="/docs/releases/0.6.0">oyez 0.6 is out ↗</a>·<time datetime="2027-01-01">1 Jan</time></span>
+
+          <div class="ticker headlines draft" data-draft="A · every release, going left: with its headline"><div class="tick" aria-label="Releases, newest first">
+            <div class="track" style="--ch:869">
+              <ul>
+                <li><a href="/docs/releases/0.6.0"><span class="v">oyez 0.6 is out ↗</span><span>· 1 Jan</span><span class="hl">Tag your tasks and find them by #tag, an update stays said until you take it, and after one the status bar says what's new.</span></a></li>
+                <li><a href="/docs/releases/0.5.0"><span class="v">0.5 ↗</span><span>· 31 Dec</span><span class="hl">What needs you comes up as a notice in the window's corner, a card shows a dot per agent, and oyez has a new icon: a flag.</span></a></li>
+                <li><a href="/docs/releases/0.4.0"><span class="v">0.4 ↗</span><span>· 29 Dec</span><span class="hl">oyez is open source, under MIT. A hook stops at the line that failed and says which, and a wide board scrolls sideways.</span></a></li>
+                <li><a href="/docs/releases/0.3.0"><span class="v">0.3 ↗</span><span>· 16 Dec</span><span class="hl">Every pane has a name you can say, search finds what agents drew over, and your board's hooks run where you can watch.</span></a></li>
+                <li><a href="/docs/releases/0.2.0"><span class="v">0.2 ↗</span><span>· 14 Dec</span><span class="hl">Update oyez in one click, nothing to download or drag. And ask an agent to start a task.</span></a></li>
+                <li><a href="/docs/releases/0.1.1"><span class="v">0.1.1 ↗</span><span>· 14 Dec</span><span class="hl">Close the window and your agents keep working. oyez stays in the menu bar, and says which one waits on you.</span></a></li>
+                <li><a href="/docs/releases/0.1.0"><span class="v">0.1 ↗</span><span>· 13 Dec</span><span class="hl">Never leave an agent waiting.</span></a></li>
+              </ul>
+              <ul aria-hidden="true">
+                <li><a href="/docs/releases/0.6.0" tabindex="-1"><span class="v">oyez 0.6 is out ↗</span><span>· 1 Jan</span><span class="hl">Tag your tasks and find them by #tag, an update stays said until you take it, and after one the status bar says what's new.</span></a></li>
+                <li><a href="/docs/releases/0.5.0" tabindex="-1"><span class="v">0.5 ↗</span><span>· 31 Dec</span><span class="hl">What needs you comes up as a notice in the window's corner, a card shows a dot per agent, and oyez has a new icon: a flag.</span></a></li>
+                <li><a href="/docs/releases/0.4.0" tabindex="-1"><span class="v">0.4 ↗</span><span>· 29 Dec</span><span class="hl">oyez is open source, under MIT. A hook stops at the line that failed and says which, and a wide board scrolls sideways.</span></a></li>
+                <li><a href="/docs/releases/0.3.0" tabindex="-1"><span class="v">0.3 ↗</span><span>· 16 Dec</span><span class="hl">Every pane has a name you can say, search finds what agents drew over, and your board's hooks run where you can watch.</span></a></li>
+                <li><a href="/docs/releases/0.2.0" tabindex="-1"><span class="v">0.2 ↗</span><span>· 14 Dec</span><span class="hl">Update oyez in one click, nothing to download or drag. And ask an agent to start a task.</span></a></li>
+                <li><a href="/docs/releases/0.1.1" tabindex="-1"><span class="v">0.1.1 ↗</span><span>· 14 Dec</span><span class="hl">Close the window and your agents keep working. oyez stays in the menu bar, and says which one waits on you.</span></a></li>
+                <li><a href="/docs/releases/0.1.0" tabindex="-1"><span class="v">0.1 ↗</span><span>· 13 Dec</span><span class="hl">Never leave an agent waiting.</span></a></li>
+              </ul>
+            </div>
+          </div></div>
+
+          <div class="ticker versions draft" data-draft="A · every release, going left: the versions and how much each brought"><div class="tick" aria-label="Releases, newest first">
+            <div class="track" style="--ch:272">
+              <ul>
+                <li><a href="/docs/releases/0.6.0"><span class="v">oyez 0.6 is out ↗</span><span>· 1 Jan · 13 improvements</span></a></li>
+                <li><a href="/docs/releases/0.5.0"><span class="v">0.5 ↗</span><span>· 31 Dec · 11 improvements</span></a></li>
+                <li><a href="/docs/releases/0.4.0"><span class="v">0.4 ↗</span><span>· 29 Dec · 8 improvements</span></a></li>
+                <li><a href="/docs/releases/0.3.0"><span class="v">0.3 ↗</span><span>· 16 Dec · 9 improvements</span></a></li>
+                <li><a href="/docs/releases/0.2.0"><span class="v">0.2 ↗</span><span>· 14 Dec · 6 improvements</span></a></li>
+                <li><a href="/docs/releases/0.1.1"><span class="v">0.1.1 ↗</span><span>· 14 Dec · 7 improvements</span></a></li>
+                <li><a href="/docs/releases/0.1.0"><span class="v">0.1 ↗</span><span>· 13 Dec · the first</span></a></li>
+              </ul>
+              <ul aria-hidden="true">
+                <li><a href="/docs/releases/0.6.0" tabindex="-1"><span class="v">oyez 0.6 is out ↗</span><span>· 1 Jan · 13 improvements</span></a></li>
+                <li><a href="/docs/releases/0.5.0" tabindex="-1"><span class="v">0.5 ↗</span><span>· 31 Dec · 11 improvements</span></a></li>
+                <li><a href="/docs/releases/0.4.0" tabindex="-1"><span class="v">0.4 ↗</span><span>· 29 Dec · 8 improvements</span></a></li>
+                <li><a href="/docs/releases/0.3.0" tabindex="-1"><span class="v">0.3 ↗</span><span>· 16 Dec · 9 improvements</span></a></li>
+                <li><a href="/docs/releases/0.2.0" tabindex="-1"><span class="v">0.2 ↗</span><span>· 14 Dec · 6 improvements</span></a></li>
+                <li><a href="/docs/releases/0.1.1" tabindex="-1"><span class="v">0.1.1 ↗</span><span>· 14 Dec · 7 improvements</span></a></li>
+                <li><a href="/docs/releases/0.1.0" tabindex="-1"><span class="v">0.1 ↗</span><span>· 13 Dec · the first</span></a></li>
+              </ul>
+            </div>
+          </div></div>
         </div>
         <div class="icon" aria-hidden="true"></div>
       </div>
     </div>
     <div class="stage">the loop, the app recorded as it runs</div>
+  </div>
+</section>
 
-    <div class="ways">
-      <p class="note">How recent: the three ways, the line as A draws it. The page is built when a release lands, then
-      stays as built until the next push to main.</p>
-      <ol>
-        <li>
-          <span class="out"><a href="#">oyez 0.6 is out ↗</a>·<time datetime="2027-01-01">1 Jan</time></span>
-          <p><b>The date, written at build.</b> No script, nothing to keep fresh: true a week later as on the day.
-          The reader does the sum. The notes need a <code>date</code> for it.</p>
-          <p class="pick">My pick.</p>
-        </li>
-        <li>
-          <span class="out"><a href="#">oyez 0.6 is out ↗</a>·<time datetime="2027-01-01T11:07+01:00">55m ago</time></span>
-          <p><b>The date, then a script makes it relative</b> in the browser: <code>55m ago</code>, <code>3h ago</code>,
-          <code>yesterday</code>, then the date again after a week. Client JavaScript for a word: your call. Needs the
-          release's hour too, not its day (its tag's time, or GitHub's <code>published_at</code>).</p>
-        </li>
-        <li>
-          <span class="out"><a href="#">oyez 0.6 is out ↗</a>·<time datetime="2027-01-01">today</time></span>
-          <p><b>A relative day, written at build, rebuilt each night</b> (a Vercel cron calling a deploy hook) so
-          <code>today</code> becomes <code>yesterday</code>. No script, but a build every day nothing ships, and a day
-          off at worst: it is <code>today</code> until midnight's build.</p>
-        </li>
-      </ol>
+<p class="page-cut" id="roadmap">/roadmap</p>
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="#" aria-label="oyez, home"><svg class="mark" viewBox="-34 -36 522 172" aria-hidden="true"><rect x="-34" y="-36" width="522" height="172" class="slab"/><g class="letters"><circle class="ring" cx="66" cy="50" r="37" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg></a>
+    <a class="link" href="#">How it works</a>
+    <a class="link" href="#roadmap" aria-current="page">What's coming</a>
+    <a class="download" href="#">Download for Mac</a>
+  </div>
+</header>
+
+<section class="coming">
+  <div class="wrap">
+    <div class="inner">
+      <div class="say">
+        <h1>What’s coming.<sup>*</sup></h1>
+        <p class="lede">What we'll build next. No dates and no order.</p>
+        <p class="fine">*Subject to change without notice. Features may ship smaller, later or better than described. Agents sold separately.</p>
+        <a class="jump draft" data-draft="was: What already shipped: the release notes" href="#shipped">What already shipped ↓</a>
+      </div>
+      <ul class="list">
+        <li><h2>Sideways scrolling</h2><p>Boards wider than the window scroll sideways: trackpad, ⇧ + wheel, arrow keys, or drag a card to the edge.</p><a class="done" href="#">Done in 0.4.0 →</a></li>
+        <li><h2>Hooks stop on failure</h2><p>A hook stops at the first line that fails and shows which one.</p><a class="done" href="#">Done in 0.4.0 →</a></li>
+        <li><h2>Panes you can name</h2><p>Every terminal pane has a short name you can say, like <code>tamo</code>, so you and your agents mean the same one. ⌘L copies it.</p><a class="done" href="#">Done in 0.3.0 →</a></li>
+        <li class="more">and the rest of the list, as it is</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<p class="elided">the problem, the space, a few more tricks</p>
-
-<section class="s">
+<section class="shipped" id="shipped">
   <div class="wrap">
-    <div class="rule"></div>
-    <div class="two draft above" data-draft="D · the cadence and the count: here before the done timeline, or on /roadmap under what's coming">
-      <div>
+    <div class="inner draft above" data-draft="D · the releases counted, under what's coming">
+      <div class="say">
         <h2 class="h">7 releases in 19 days.</h2>
-        <p class="lede"><b>54 changes since 0.1.0</b>, each a line of its release's notes, newest first.</p>
+        <p class="lede"><b>54 improvements since 0.1.0</b>, each a line of its release's notes, newest first.</p>
         <div class="days" aria-label="Releases by day, 13 December to 1 January">
           <div class="rail" style="--n:20">
             <div class="day"><a href="#" title="0.1.0 · 13 Dec" aria-label="0.1.0 · 13 Dec"></a></div>
@@ -223,45 +280,24 @@ footer .cols .out a{color:var(--bone)}
           </div>
           <div class="ends"><span>0.1.0<br>13 Dec</span><span><b>0.6.0</b><br>1 Jan</span></div>
         </div>
-        <p class="aside"><a href="/roadmap">What's coming →</a><a href="https://github.com/oyez-sh/oyez">The code is on GitHub ↗</a></p>
+        <p class="aside"><a href="https://github.com/oyez-sh/oyez">The code is on GitHub ↗</a></p>
       </div>
       <ol class="releases">
-        <li><a href="/docs/releases/0.6.0"><span class="v">0.6.0</span><span class="d">1 Jan</span><span class="hl">Tag your tasks and find them by #tag, an update stays said until you take it, and after one the status bar says what's new.</span><span class="n">13 changes</span></a></li>
-        <li><a href="/docs/releases/0.5.0"><span class="v">0.5.0</span><span class="d">31 Dec</span><span class="hl">What needs you comes up as a notice in the window's corner, a card shows a dot per agent, and oyez has a new icon: a flag.</span><span class="n">11 changes</span></a></li>
-        <li><a href="/docs/releases/0.4.0"><span class="v">0.4.0</span><span class="d">29 Dec</span><span class="hl">oyez is open source, under MIT. A hook stops at the line that failed and says which, and a wide board scrolls sideways.</span><span class="n">8 changes</span></a></li>
-        <li><a href="/docs/releases/0.3.0"><span class="v">0.3.0</span><span class="d">16 Dec</span><span class="hl">Every pane has a name you can say, search finds what agents drew over, and your board's hooks run where you can watch.</span><span class="n">9 changes</span></a></li>
-        <li><a href="/docs/releases/0.2.0"><span class="v">0.2.0</span><span class="d">14 Dec</span><span class="hl">Update oyez in one click, nothing to download or drag. And ask an agent to start a task.</span><span class="n">6 changes</span></a></li>
-        <li><a href="/docs/releases/0.1.1"><span class="v">0.1.1</span><span class="d">14 Dec</span><span class="hl">Close the window and your agents keep working. oyez stays in the menu bar, and says which one waits on you.</span><span class="n">7 changes</span></a></li>
+        <li><a href="/docs/releases/0.6.0"><span class="v">0.6.0</span><span class="d">1 Jan</span><span class="hl">Tag your tasks and find them by #tag, an update stays said until you take it, and after one the status bar says what's new.</span><span class="n">13 improvements</span></a></li>
+        <li><a href="/docs/releases/0.5.0"><span class="v">0.5.0</span><span class="d">31 Dec</span><span class="hl">What needs you comes up as a notice in the window's corner, a card shows a dot per agent, and oyez has a new icon: a flag.</span><span class="n">11 improvements</span></a></li>
+        <li><a href="/docs/releases/0.4.0"><span class="v">0.4.0</span><span class="d">29 Dec</span><span class="hl">oyez is open source, under MIT. A hook stops at the line that failed and says which, and a wide board scrolls sideways.</span><span class="n">8 improvements</span></a></li>
+        <li><a href="/docs/releases/0.3.0"><span class="v">0.3.0</span><span class="d">16 Dec</span><span class="hl">Every pane has a name you can say, search finds what agents drew over, and your board's hooks run where you can watch.</span><span class="n">9 improvements</span></a></li>
+        <li><a href="/docs/releases/0.2.0"><span class="v">0.2.0</span><span class="d">14 Dec</span><span class="hl">Update oyez in one click, nothing to download or drag. And ask an agent to start a task.</span><span class="n">6 improvements</span></a></li>
+        <li><a href="/docs/releases/0.1.1"><span class="v">0.1.1</span><span class="d">14 Dec</span><span class="hl">Close the window and your agents keep working. oyez stays in the menu bar, and says which one waits on you.</span><span class="n">7 improvements</span></a></li>
         <li><a href="/docs/releases/0.1.0"><span class="v">0.1.0</span><span class="d">13 Dec</span><span class="hl">Never leave an agent waiting.</span><span class="n">the first</span></a></li>
       </ol>
     </div>
   </div>
 </section>
 
-<p class="elided">look at what you shipped, the close</p>
+<div style="height:160px"></div>
 
-<footer>
-  <div class="wrap">
-    <div class="under">
-      <div class="cols">
-        <div>
-          <h2>product</h2>
-          <a href="#">Download</a><a href="#">How it works</a><a href="#">Docs</a><a href="#">What's coming</a><a href="#">The font</a><a href="#">Pricing</a><a href="#">FAQ</a>
-        </div>
-        <div>
-          <h2>elsewhere</h2>
-          <a href="#">GitHub</a><a href="#">Releases</a>
-        </div>
-        <div>
-          <h2>oyez.sh <span class="yeah">– Oh, Yeah.</span></h2>
-          <span>Made in Saint-Ouen, bisous.</span>
-          <span>© 2026</span>
-          <span class="out draft" data-draft="C · the foot, in its last column"><a href="/docs/releases/0.6.0">oyez 0.6 is out ↗</a>·<time datetime="2027-01-01">1 Jan</time></span>
-        </div>
-      </div>
-    </div>
-  </div>
-</footer>
+<div class="switch">ticker<a class="to-headlines" href="#top">with the headlines</a><a class="to-versions" href="#versions">the versions alone</a></div>
 
 </body>
 </html>
