@@ -1,13 +1,15 @@
-// The site's cards, for a link shared (Open Graph, X): public/og/oyez.png for the landing page and
-// public/og/docs.png for the docs, 1200 by 630. Each is the brand's social card (oyez repo,
+// The site's cards, for a link shared (Open Graph, X): public/og/oyez.png for the landing page,
+// public/og/docs.png for the docs, and public/og/blog/<id>.png for each article, its title said
+// loud (src/blog/said.ts), 1200 by 630. Each is the brand's social card (oyez repo,
 // positioning.md §8: bone grounds for the card, the bright card in a dark feed): the box, night on
 // bone, then the words in Oyez Display capitals and a line of mono. Drawn as HTML with the site's
 // own fonts and shot by headless Chrome, as the oyez repo's `cargo xtask shot` does. Run it again
-// when the words change: node scripts/og.mjs
+// when the words change, and for each new article: node scripts/og.mjs (test/blog.test.ts fails the
+// check while an article has no card).
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -24,16 +26,53 @@ const cards = [
   {
     file: "oyez.png",
     words: ["Never leave", "an agent", "waiting."],
-    line: "a native Mac workspace for running coding agents",
+    line: "a Mac terminal for running coding agents in parallel",
   },
   {
     file: "docs.png",
     words: ["Docs"],
     line: "boards, tasks, agents, the MCP server and the oyez command",
   },
+  ...articles(),
 ];
 
-const page = (/** @type {{words: string[], line: string}} */ card) => `<!doctype html>
+/** Each article's card: its title said loud, as its cover says it, and where it is. */
+function articles() {
+  const folder = join(root, "src/content/blog");
+  const kinds = {
+    guide: "Guide",
+    recipe: "Recipe",
+    comparison: "Comparison",
+    engineering: "Engineering",
+  };
+  let names = [];
+  try {
+    names = readdirSync(folder).filter((name) => name.endsWith(".md"));
+  } catch {
+    return [];
+  }
+  return names.map((name) => {
+    const front = /^---\n([\s\S]*?)\n---/.exec(readFileSync(join(folder, name), "utf8"))?.[1] ?? "";
+    const field = (key) =>
+      new RegExp(`^${key}:\\s*(.*)$`, "m")
+        .exec(front)?.[1]
+        ?.trim()
+        .replace(/^["']|["']$/g, "") ?? "";
+    const title = field("title");
+    if (!title) throw new Error(`og: ${name} has no title`);
+    const said = `${title.replace(/'/g, "’")}${/[.?]$/.test(title) ? "" : "."}`;
+    return {
+      file: `blog/${name.replace(/\.md$/, ".png")}`,
+      words: [said],
+      line: `oyez.sh/blog · ${kinds[/** @type {keyof typeof kinds} */ (field("kind"))] ?? "Article"}`,
+      size: said.length > 44 ? 92 : 112,
+    };
+  });
+}
+
+const page = (
+  /** @type {{words: string[], line: string, size?: number}} */ card,
+) => `<!doctype html>
 <html><head><meta charset="utf-8"><style>
 @font-face { font-family: "Oyez Display"; src: url("file://${fonts}/OyezDisplay.woff2"); font-weight: 900; }
 @font-face { font-family: "JetBrains Mono"; src: url("file://${fonts}/JetBrainsMono-Regular.woff2"); }
@@ -43,17 +82,17 @@ svg { width: 220px; height: auto; display: block; }
 .slab { fill: #0e0f13; }
 .letters { fill: #ece8df; }
 .ring { fill: none; stroke: #ece8df; }
-h1 { margin: 0; font: 900 ${card.words.length > 1 ? 112 : 220}px/0.86 "Oyez Display"; letter-spacing: -0.045em; text-transform: uppercase; font-feature-settings: "case"; }
+h1 { margin: 0; font: 900 ${card.size ?? (card.words.length > 1 ? 112 : 220)}px/0.86 "Oyez Display"; text-wrap: balance; letter-spacing: -0.045em; text-transform: uppercase; font-feature-settings: "case"; }
 p { margin: 24px 0 0; font: 26px "JetBrains Mono"; color: #5b574f; }
 </style></head><body>
 <svg viewBox="-34 -36 522 172"><rect x="-34" y="-36" width="522" height="172" class="slab"/><g class="letters">${letters}</g></svg>
 <div><h1>${card.words.join("<br>")}</h1><p>${card.line}</p></div>
 </body></html>`;
 
-mkdirSync(out, { recursive: true });
+mkdirSync(join(out, "blog"), { recursive: true });
 const scratch = mkdtempSync(join(tmpdir(), "oyez-og-"));
 for (const card of cards) {
-  const html = join(scratch, card.file.replace(".png", ".html"));
+  const html = join(scratch, basename(card.file).replace(".png", ".html"));
   writeFileSync(html, page(card));
   execFileSync(
     chrome,

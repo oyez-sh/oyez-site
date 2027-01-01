@@ -1,0 +1,396 @@
+---
+// An article, at /blog/<its file's name>, as blog-b-cover draws one (the direction David picked, 1
+// January 2027): the cover loud, its title said beside its cover, its answer and byline; then the
+// pages quiet, the docs' prose (prose.css) with what is on it at the left; then what to read next.
+// Its structured data (TechArticle, BreadcrumbList) is for search and answer engines; its Markdown
+// is at its address plus `.md`.
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Top from "../../components/Top.astro";
+import Footer from "../../components/Footer.astro";
+import Cover from "../../components/blog/Cover.astro";
+import Card from "../../components/blog/Card.astro";
+import { inlineHtml, unmarked } from "../../docs/inline";
+import { docsSource } from "../../site";
+import { kindName } from "../../blog/kinds";
+import { loud } from "../../blog/said";
+import { cardHref, day, href, markdownHref, minutes, posts, type Post } from "../../blog/posts";
+import "../../styles/prose.css";
+
+export async function getStaticPaths() {
+  const all = await posts();
+  return all.map((post) => ({ params: { slug: post.id }, props: { post, all } }));
+}
+
+interface Props {
+  post: Post;
+  all: Post[];
+}
+
+const { post, all } = Astro.props;
+const { Content, headings } = await render(post);
+const path = href(post);
+const site = Astro.site ?? new URL("https://oyez.sh");
+const url = new URL(path, site).href;
+const toc = headings.filter((heading) => heading.depth === 2);
+const updated = post.data.updated?.slice(0, 10);
+const changed = updated && updated > post.data.date ? updated : undefined;
+// What to read next: the others, the same kind first, then the newest, three at most.
+const next = all
+  .filter((each) => each !== post)
+  .sort(
+    (a, b) =>
+      Number(b.data.kind === post.data.kind) - Number(a.data.kind === post.data.kind) ||
+      b.data.date.localeCompare(a.data.date),
+  )
+  .slice(0, 3);
+
+// Ask an answer engine about this article: it reads the article's Markdown.
+const ask = `Read ${new URL(markdownHref(post), site).href} and answer my questions from it.`;
+
+const publisher = { "@type": "Organization", name: "oyez", url: site.href };
+const data: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: post.data.title,
+    description: unmarked(post.data.description),
+    url,
+    mainEntityOfPage: url,
+    image: new URL(cardHref(post), site).href,
+    inLanguage: "en",
+    datePublished: post.data.date,
+    dateModified: changed ?? post.data.date,
+    articleSection: kindName(post.data.kind),
+    author: { "@type": "Person", name: post.data.author },
+    publisher,
+    isPartOf: { "@type": "Blog", name: "oyez blog", url: new URL("/blog", site).href },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "oyez", item: site.href },
+      { "@type": "ListItem", position: 2, name: "Blog", item: new URL("/blog", site).href },
+      { "@type": "ListItem", position: 3, name: post.data.title, item: url },
+    ],
+  },
+];
+---
+
+<Layout
+  title={`${post.data.title} · oyez`}
+  description={unmarked(post.data.description)}
+  path={path}
+  image={cardHref(post)}
+  kind="article"
+  data={data}
+>
+  <Fragment slot="head">
+    <link rel="alternate" type="text/markdown" href={markdownHref(post)} />
+    <link rel="alternate" type="application/rss+xml" title="oyez blog" href="/blog/rss.xml" />
+    <meta property="article:published_time" content={post.data.date} />
+    {changed && <meta property="article:modified_time" content={changed} />}
+  </Fragment>
+  <Top />
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="inner">
+          <div class="say">
+            <div>
+              <p class="label">
+                <a href="/blog">The blog</a> · {kindName(post.data.kind)}
+              </p>
+              <h1>{loud(post.data.title)}</h1>
+            </div>
+            <div>
+              <p class="lede" set:html={inlineHtml(post.data.description)} />
+              <p class="label by">
+                <span>
+                  By <b>{post.data.author}</b>
+                </span>
+                <time datetime={post.data.date}>{day(post.data.date)}</time>
+                <span>{minutes(post)} min read</span>
+                {post.data.draft && <span class="draft-mark">draft, not out</span>}
+              </p>
+            </div>
+          </div>
+          <Cover title={post.data.title} />
+        </div>
+      </div>
+    </section>
+
+    <section class="body">
+      <div class="wrap">
+        <div class="inner">
+          <nav class="on" aria-label="In this article">
+            {toc.length > 1 && (
+              <>
+                <p class="label">In this article</p>
+                <ul>
+                  {toc.map((heading) => (
+                    <li>
+                      <a href={`#${heading.slug}`}>{heading.text}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <div class="actions">
+              <a href={markdownHref(post)} data-copy-markdown>
+                Copy as Markdown
+              </a>
+              <a href={`https://claude.ai/new?q=${encodeURIComponent(ask)}`}>Open in Claude</a>
+              <a href={`https://chatgpt.com/?q=${encodeURIComponent(ask)}`}>Open in ChatGPT</a>
+            </div>
+          </nav>
+          <article class="prose">
+            <Content />
+            <p class="stamp">
+              <a href={`${docsSource}${post.filePath}`}>Edit on GitHub</a>
+              {changed && <span> · Updated {day(changed)}</span>}
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    {next.length > 0 && (
+      <section class="next">
+        <div class="wrap">
+          <div class="head">
+            <h2>Read next.</h2>
+            <a class="feed" href="/blog">
+              Every article
+            </a>
+          </div>
+          <div class="grid">
+            {next.map((each) => (
+              <Card post={each} short />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  import "../../docs/copy";
+</script>
+
+<style>
+  .label {
+    margin: 0;
+    color: var(--bone-quiet);
+    font-size: var(--size-meta);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .label a {
+    color: var(--bone-quiet);
+    text-decoration: none;
+  }
+
+  .label a:hover {
+    color: var(--bone);
+  }
+
+  .hero {
+    padding: clamp(32px, 4vw, 64px) 0 0;
+  }
+
+  .hero .inner {
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    gap: var(--col-gap);
+    padding-top: 24px;
+    border-top: var(--rule) solid var(--bone);
+  }
+
+  .say {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  h1 {
+    margin: 20px 0 0;
+    color: var(--bone);
+    font: 900 var(--size-display-l) / 0.9 var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+    font-feature-settings: var(--features-display);
+    text-wrap: balance;
+  }
+
+  .lede {
+    max-width: 56ch;
+    margin: 0;
+    color: var(--bone-lede);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .lede :global(code) {
+    color: var(--bone);
+  }
+
+  .by {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 20px;
+  }
+
+  .by b {
+    color: var(--bone);
+    font-weight: var(--weight-regular);
+  }
+
+  .draft-mark {
+    color: #ff4d6d;
+  }
+
+  .body {
+    padding: clamp(64px, 8vw, 112px) 0 0;
+  }
+
+  .body .inner {
+    display: grid;
+    grid-template-columns: 3fr 9fr;
+    gap: var(--col-gap);
+  }
+
+  .on {
+    position: sticky;
+    top: 32px;
+    align-self: start;
+  }
+
+  .on ul {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .on li a {
+    display: block;
+    padding: 4px 0 4px 12px;
+    border-left: var(--rule) solid var(--frame);
+    color: var(--bone-quiet);
+    font-size: var(--size-meta);
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  .on li a:hover {
+    border-left-color: var(--bone);
+    color: var(--bone);
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 28px;
+  }
+
+  .actions a {
+    color: var(--bone-body);
+    font-size: var(--size-meta);
+    text-decoration: underline;
+    text-decoration-color: var(--frame);
+    text-underline-offset: 4px;
+  }
+
+  .actions a:hover {
+    color: var(--bone);
+  }
+
+  .prose {
+    max-width: 760px;
+  }
+
+  .prose > :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .stamp {
+    margin-top: 56px;
+    color: var(--bone-quiet);
+    font-size: var(--size-meta);
+  }
+
+  .next {
+    padding: clamp(72px, 9vw, 128px) 0 var(--section-top);
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: var(--rule) solid var(--bone);
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--bone);
+    font: 900 var(--size-display-m) / var(--leading-display-m) var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+  }
+
+  .feed {
+    color: var(--bone-body);
+    font-size: var(--size-label);
+    text-decoration-color: var(--bone-quiet);
+    text-underline-offset: 4px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 56px var(--col-gap);
+    margin-top: 40px;
+  }
+
+  @media (max-width: 1100px) {
+    .body .inner {
+      grid-template-columns: 1fr;
+    }
+
+    .on {
+      position: static;
+      margin-bottom: 48px;
+    }
+
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 860px) {
+    .hero .inner {
+      grid-template-columns: 1fr;
+    }
+
+    /* On a narrow screen the title says it once: the cover would say it again, a screen long. */
+    .hero .inner > :global(.cover) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

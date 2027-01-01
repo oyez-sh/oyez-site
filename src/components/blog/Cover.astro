@@ -1,0 +1,64 @@
+---
+// An article's cover, as blog-b-cover draws one with no art (the direction David picked, 1 January
+// 2027: the blog starts without art): its title said loud, night on bone, the box small at the
+// top, in a poster's 3:4. The bright shape in a dark page, as the bone card is in a dark feed
+// (oyez repo, positioning.md §8). Its type is sized by its own width, so a card's cover and the
+// article's read alike. Art, when the art factory makes it (oyez-growth/art-factory), takes its place.
+import Mark from "../Mark.astro";
+import { loud } from "../../blog/said";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="cover" aria-hidden="true">
+  <Mark kind="box" class="box" />
+  <p>{loud(title)}</p>
+</div>
+
+<style>
+  .cover {
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--bone);
+  }
+
+  .cover :global(.box) {
+    position: absolute;
+    top: 8cqw;
+    left: 8cqw;
+    height: 9cqw;
+  }
+
+  /* The box inverted on bone: a night slab, the letters bone (oyez repo, positioning.md §8). */
+  .cover :global(.slab) {
+    fill: var(--night);
+  }
+
+  .cover :global(.box .letters) {
+    fill: var(--bone);
+  }
+
+  .cover :global(.box .ring) {
+    stroke: var(--bone);
+  }
+
+  p {
+    position: absolute;
+    right: 8cqw;
+    bottom: 7cqw;
+    left: 8cqw;
+    margin: 0;
+    color: var(--night);
+    font: 900 12.5cqw / 0.88 var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+    font-feature-settings: var(--features-display);
+    text-wrap: balance;
+  }
+</style>

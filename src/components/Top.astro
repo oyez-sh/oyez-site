@@ -2,8 +2,8 @@
 // The top of the page, as the brand draws it (oyez repo, brand/oyez/volume.md, "Building the
 // website (loud)"; creative-work, B2-Applied): the box, small, on the left; on the right two text
 // links, then the one solid blue, Download for Mac. It belongs to the hero and scrolls away with
-// it: the button is the hero's one blue, and the close has the other. /roadmap wears it too, so
-// its links lead to the landing page's addresses, not this page's anchors.
+// it: the button is the hero's one blue, and the close has the other. /roadmap and the blog wear it
+// too, so its links lead to the landing page's addresses, not this page's anchors.
 import Mark from "./Mark.astro";
 import Download from "./Download.astro";
 
@@ -20,6 +20,9 @@ const here = Astro.url.pathname.replace(/\/$/, "");
     </a>
     <a class="link" href="/roadmap" aria-current={here === "/roadmap" ? "page" : undefined}>
       What's coming
+    </a>
+    <a class="link" href="/blog" aria-current={here.startsWith("/blog") ? "page" : undefined}>
+      Blog
     </a>
     <Download />
   </div>

@@ -1,0 +1,246 @@
+---
+// The blog, at /blog, as blog-b-cover draws its index (the direction David picked, 1 January 2027):
+// the landing page's header and foot; the newest article as the page's lead, its title said loud
+// beside its cover; then the rest, three across. A loud cover, quiet pages (oyez repo,
+// positioning.md §8, Volume).
+import Layout from "../../layouts/Layout.astro";
+import Top from "../../components/Top.astro";
+import Footer from "../../components/Footer.astro";
+import Cover from "../../components/blog/Cover.astro";
+import Card from "../../components/blog/Card.astro";
+import { inlineHtml, unmarked } from "../../docs/inline";
+import { kindName } from "../../blog/kinds";
+import { loud } from "../../blog/said";
+import { day, href, minutes, posts } from "../../blog/posts";
+
+const all = await posts();
+const [lead, ...rest] = all;
+const site = Astro.site ?? new URL("https://oyez.sh");
+const description =
+  "How to run coding agents in parallel: a copy of the code for each, a terminal for each task, knowing which one waits on you, and being sure of the work.";
+
+const data: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: "oyez blog",
+    description,
+    url: new URL("/blog", site).href,
+    publisher: { "@type": "Organization", name: "oyez", url: site.href },
+    blogPost: all.map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.data.title,
+      url: new URL(href(post), site).href,
+      datePublished: post.data.date,
+      author: { "@type": "Person", name: post.data.author },
+    })),
+  },
+];
+---
+
+<Layout title="Blog · oyez" description={description} path="/blog" data={data}>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/rss+xml"
+    title="oyez blog"
+    href="/blog/rss.xml"
+  />
+  <Top />
+  <main>
+    {lead ? (
+      <section class="lead">
+        <div class="wrap">
+          <div class="inner">
+            <div class="say">
+              <div>
+                <p class="label">The blog · Latest · {kindName(lead.data.kind)}</p>
+                <h1>
+                  <a href={href(lead)}>{loud(lead.data.title)}</a>
+                </h1>
+              </div>
+              <div>
+                <p class="lede" set:html={inlineHtml(lead.data.description)} />
+                <p class="label meta">
+                  <time datetime={lead.data.date}>{day(lead.data.date, true)}</time>
+                  <span>{minutes(lead)} min</span>
+                  <span>{lead.data.author}</span>
+                </p>
+                <a class="read" href={href(lead)}>
+                  Read it
+                </a>
+              </div>
+            </div>
+            <a class="cover" href={href(lead)} aria-label={unmarked(lead.data.title)}>
+              <Cover title={lead.data.title} />
+            </a>
+          </div>
+        </div>
+      </section>
+    ) : (
+      <section class="lead">
+        <div class="wrap">
+          <div class="inner">
+            <h1>Blog.</h1>
+            <p class="lede">No articles yet.</p>
+          </div>
+        </div>
+      </section>
+    )}
+    <section class="rest">
+      <div class="wrap">
+        <div class="head">
+          <h2>{rest.length ? "More to read." : "More soon."}</h2>
+          <a class="feed" href="/blog/rss.xml">
+            RSS feed
+          </a>
+        </div>
+        {rest.length > 0 && (
+          <div class="grid">
+            {rest.map((post) => (
+              <Card post={post} />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .label {
+    margin: 0;
+    color: var(--bone-quiet);
+    font-size: var(--size-meta);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .lead {
+    padding: clamp(32px, 4vw, 64px) 0 0;
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    gap: var(--col-gap);
+    padding-top: 24px;
+    border-top: var(--rule) solid var(--bone);
+  }
+
+  .say {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  h1 {
+    margin: 20px 0 0;
+    color: var(--bone);
+    font: 900 var(--size-display-l) / 0.9 var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+    font-feature-settings: var(--features-display);
+    text-wrap: balance;
+  }
+
+  h1 a {
+    text-decoration: none;
+  }
+
+  h1 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 8px;
+  }
+
+  .lede {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--bone-lede);
+    font-size: var(--size-lede);
+  }
+
+  .lede :global(code) {
+    color: var(--bone);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 16px;
+  }
+
+  .read,
+  .feed {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--bone);
+    font-size: var(--size-label);
+    text-decoration-color: var(--bone-quiet);
+    text-underline-offset: 4px;
+  }
+
+  .feed {
+    margin: 0;
+    color: var(--bone-body);
+  }
+
+  .cover {
+    display: block;
+  }
+
+  .rest {
+    padding: clamp(72px, 9vw, 128px) 0 var(--section-top);
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: var(--rule) solid var(--bone);
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--bone);
+    font: 900 var(--size-display-m) / var(--leading-display-m) var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 56px var(--col-gap);
+    margin-top: 40px;
+  }
+
+  @media (max-width: 1100px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 860px) {
+    .inner {
+      grid-template-columns: 1fr;
+    }
+
+    .cover {
+      max-width: 420px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
