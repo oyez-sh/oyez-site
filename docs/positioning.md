@@ -225,7 +225,8 @@ cloud-agent questions are cut; how Connect handles an agent's config belongs to 
 - **Where is my data?** In markdown files on your disk, synced through your own git remote. No
   tracking: the one thing oyez sends is its version, once a day, with the update check.
 - **Linux? Windows?** Mac first. Linux later.
-- **Is it open source?** Not on the page until L0 call 4 answers it.
+- **Is it open source?** Yes, under MIT, since 0.4.0 (the oyez repo's `positioning.md` §6, David,
+  29 December 2026: said as "open source, MIT", never as a promise about what stays free).
 
 How to say the name is not a question (David: "we're too cool"): the foot's address says
 it, `oyez.sh – Oh, Yeah.`
@@ -262,8 +263,10 @@ David reviews (§9 here, item 8).
 - **Button:** Download for Mac, large, and the install command beside it (the page's only other
   blue).
 - **Footer:** the wordmark, `OYEZ.`, across the whole width; under a bone rule, the page's
-  sections; GitHub, Changelog, @oyez (pending L0 calls 1 and 4, L9); oyez.sh,
-  Made in Saint-Ouen, bisous. © 2026. No tagline. The address reads `oyez.sh – Oh, Yeah.`
+  sections; elsewhere, GitHub (the app's repo, `github.com/oyez-sh/oyez`, public under MIT since
+  0.4.0) and Releases (its releases on GitHub), no social handle until there is one (David, 29
+  December 2026; `src/site.ts`); oyez.sh, Made in Saint-Ouen, bisous. © 2026. No tagline. The
+  address reads `oyez.sh – Oh, Yeah.`
 
 ---
 
@@ -327,6 +330,8 @@ David reviews (§9 here, item 8).
    just say it's fast"). The page says native and fast, with no number and no Mac to confirm.
 5. Whether to name competitors anywhere, and each claim about them checked.
 6. Agent logos (trademark use) or names in type only. Recommendation: type only.
-7. Open source or not, for the FAQ.
+7. ~~Open source or not, for the FAQ~~: answered (the oyez repo's `positioning.md` §6, David, 29
+   December 2026): open source, under MIT, at `github.com/oyez-sh/oyez` since 0.4.0. Whether the
+   page says it, and where, is a line proposed in `oyez-web/page-catches-up`.
 8. The in-app diff in real use (Pillar 3): once it is where David reviews before a PR, it leads
    Pillar 3's section and the video; until then, the checks do.
