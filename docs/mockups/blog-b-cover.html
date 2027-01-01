@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog · oyez · mockup B, Cover</title>
+<!--
+  The blog, direction B: Cover. A loud cover, quiet pages (positioning.md §8, Volume: "VICE had a loud cover and
+  long, quiet reporting inside"). The landing page's header and foot; each article has a cover, a piece of
+  brand/art on its own ground, or, when it has none, its title set on bone; titles in Oyez Display capitals with the
+  landing page's full stop. Inside, the article is the docs' prose, with what is on it at the left.
+  A static mockup (oyez-web/blog-seo-aeo, "Build the blog"): three views, the index, an article, and its card.
+  Fonts and art from src/assets: open it from /mockups/ under pnpm dev, or from this folder. Dashed coral marks a
+  call for David.
+-->
+<style>
+@font-face{font-family:"JetBrains Mono";src:url("../../src/assets/fonts/JetBrainsMono-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"JetBrains Mono";src:url("../../src/assets/fonts/JetBrainsMono-SemiBold.woff2") format("woff2");font-weight:600}
+@font-face{font-family:"Oyez Display";src:url("../../src/assets/fonts/OyezDisplay.woff2") format("woff2");font-weight:900}
+
+:root{
+  --night:#0e0f13;--bone:#ece8df;--bone-lede:#d9d6cf;--bone-body:#b9b5ac;--bone-quiet:#8c887f;--on-bone-quiet:#5b574f;
+  --frame:#2a2c33;--text:#e6e6ea;--text-fine:#6e707a;--you:#7c9cff;--you-hover:#a3b8ff;
+  --font-display:"Oyez Display","Arial Black",sans-serif;--font:"JetBrains Mono",ui-monospace,monospace;
+  --tracking-display:-0.045em;--tracking-label:.04em;--rule:1.5px;--gutter:clamp(20px,2.4vw,40px);--col-gap:24px;--wrap:1520px;
+  --size-display-xl:clamp(52px,8.4vw,132px);--size-display-l:clamp(44px,6vw,96px);--size-display-s:clamp(22px,2.1vw,32px);
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{color-scheme:dark;scroll-padding-top:32px}
+body{margin:0;background:var(--night);color:var(--bone-body);font:15px/1.6 var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit}
+code,pre{font-family:var(--font)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.view{display:none}
+body[data-view="index"] .v-index,body[data-view="article"] .v-article,body[data-view="card"] .v-card{display:block}
+
+/* The landing page's header (Top.astro), Blog added. */
+.top .wrap{display:flex;align-items:center;gap:clamp(16px,2vw,32px);height:96px}
+.home{margin-right:auto}
+.mark{display:block;width:auto;height:34px}
+.slab{fill:var(--bone)}.letters{fill:var(--night)}.ring{fill:none;stroke:var(--night)}
+.link{color:var(--bone-body);font-size:13px;text-decoration:none}
+.link:hover,.link[aria-current]{color:var(--bone)}
+.download{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;background:var(--you);color:var(--night);font:600 13px var(--font);text-decoration:none;white-space:nowrap}
+.download:hover{background:var(--you-hover)}
+
+.display{margin:0;color:var(--bone);font-family:var(--font-display);font-weight:900;letter-spacing:var(--tracking-display);text-transform:uppercase;font-feature-settings:"case";text-wrap:balance}
+.label{color:var(--bone-quiet);font-size:12px;letter-spacing:var(--tracking-label);text-transform:uppercase}
+
+/* A cover: a poster's own 3:4, on the art's own ground, the piece whole inside it, so a poster and a sticker sit alike. */
+.cover{display:grid;place-items:center;aspect-ratio:3/4;overflow:hidden}
+.cover.on-bone{background:var(--bone)}.cover.on-night{background:var(--night);box-shadow:inset 0 0 0 1px var(--frame)}
+.cover img{display:block;width:100%;height:100%;object-fit:contain}
+.cover.sticker img{width:76%}
+.cover.tall{padding:7% 0}
+/* No art: the title on bone, as the card draws it. */
+.cover.type{place-items:end start;padding:8%;background:var(--bone)}
+.cover.type p{margin:0;color:var(--night);font:900 clamp(26px,3.2vw,48px)/.88 var(--font-display);letter-spacing:var(--tracking-display);text-transform:uppercase;text-wrap:balance}
+.cover.type .mini{position:absolute}
+.cover.type{position:relative}
+.cover.type svg{position:absolute;left:8%;top:8%;height:9%;width:auto}
+.cover.type svg .slab{fill:var(--night)}.cover.type svg .letters{fill:var(--bone)}.cover.type svg .ring{stroke:var(--bone)}
+
+/* The index: the latest article as the section's lead, then the rest, three across. */
+.lead{padding:clamp(32px,4vw,64px) 0 0}
+.lead .inner{display:grid;grid-template-columns:8fr 4fr;gap:var(--col-gap);padding-top:24px;border-top:var(--rule) solid var(--bone)}
+.lead .say{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.lead h1{font-size:var(--size-display-l);line-height:.9}
+.lead h1 a{text-decoration:none}
+.lead .lede{max-width:52ch;margin:0;color:var(--bone-lede);font-size:16px}
+.lead .meta{display:flex;gap:18px;margin-top:16px}
+.lead .read{display:inline-block;margin-top:20px;color:var(--bone);font-size:13px;text-underline-offset:4px;text-decoration-color:var(--bone-quiet)}
+
+.rest{padding:clamp(72px,9vw,128px) 0 clamp(96px,12vw,176px)}
+.rest .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:16px;padding-top:24px;border-top:var(--rule) solid var(--bone)}
+.rest h2{font-size:clamp(34px,4.6vw,68px);line-height:.92}
+.kinds{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px}
+.kinds a{color:var(--bone-quiet);text-decoration:none}
+.kinds a[aria-current],.kinds a:hover{color:var(--bone)}
+.kinds sup{color:var(--text-fine);margin-left:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px var(--col-gap);margin-top:40px}
+.card{display:flex;flex-direction:column;gap:14px;text-decoration:none}
+.card h3{font-size:var(--size-display-s);line-height:.95;margin-top:6px}
+.card p{margin:0;max-width:48ch}
+.card:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+
+/* An article: the cover, loud; then the pages, quiet. */
+.hero{padding:clamp(32px,4vw,64px) 0 0}
+.hero .inner{display:grid;grid-template-columns:8fr 4fr;gap:var(--col-gap);padding-top:24px;border-top:var(--rule) solid var(--bone)}
+.hero .say{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.hero h1{font-size:var(--size-display-l);line-height:.9}
+.hero .lede{max-width:56ch;margin:0;color:var(--bone-lede);font-size:17px;line-height:1.6}
+.by{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px}
+.by b{color:var(--bone);font-weight:400}
+
+.body{padding:clamp(64px,8vw,112px) 0 0}
+.body .inner{display:grid;grid-template-columns:3fr 9fr;gap:var(--col-gap)}
+.on{position:sticky;top:32px;align-self:start}
+.on ul{margin:12px 0 0;padding:0;list-style:none}
+.on li a{display:block;padding:4px 0 4px 12px;border-left:var(--rule) solid var(--frame);color:var(--bone-quiet);font-size:12px;line-height:1.5;text-decoration:none}
+.on li a[aria-current]{border-left-color:var(--bone);color:var(--bone)}
+.on li a:hover{color:var(--bone)}
+.on .actions{display:flex;flex-direction:column;gap:6px;margin-top:28px}
+.on .actions a{color:var(--bone-body);font-size:12px;text-decoration:underline;text-decoration-color:var(--frame);text-underline-offset:4px}
+
+.prose{max-width:760px;color:var(--bone-body);font-size:15px;line-height:1.7}
+.prose>*{max-width:64ch}
+.prose>.code,.prose>.table{max-width:none}
+.prose p{margin:16px 0 0}
+.prose>h2:first-child{margin-top:0}
+.prose h2{max-width:none;margin:72px 0 0;padding-top:20px;border-top:var(--rule) solid var(--bone);color:var(--bone);font:900 clamp(24px,2.3vw,32px)/1.1 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+.prose h2+p{margin-top:18px}
+.prose code{color:var(--bone)}
+.prose a{color:var(--bone-lede);text-decoration-color:var(--bone-quiet);text-underline-offset:4px}
+.table{overflow-x:auto;margin:24px 0 0}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 18px 10px 0;text-align:left;vertical-align:top}
+th{border-bottom:1px solid var(--bone-quiet);color:var(--bone-quiet);font-size:12px;font-weight:400;letter-spacing:var(--tracking-label);text-transform:uppercase;white-space:nowrap}
+td{border-bottom:1px solid var(--frame);font-size:14px;line-height:1.55}
+td:first-child{white-space:nowrap}
+.code{margin:24px 0 0;border:1px solid var(--frame)}
+.code figcaption{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 16px;border-bottom:1px solid var(--frame);color:var(--bone-quiet);font-size:12px}
+.copy{all:unset;padding:2px 8px;color:var(--bone-body);cursor:pointer}
+.code pre{overflow-x:auto;margin:0;padding:20px;color:var(--text);font-size:13.5px;line-height:1.65}
+.t-c{color:var(--text-fine)}.t-k{color:var(--bone)}
+.prose .stamp{margin-top:56px;color:var(--bone-quiet);font-size:12px}
+
+/* A statement closes the article: the statement's face, once (CLAUDE.md, Design). */
+.close{padding:clamp(72px,9vw,128px) 0 0}
+.close .inner{padding-top:24px;border-top:var(--rule) solid var(--bone)}
+.statement{max-width:30ch;margin:0;color:var(--bone);font:900 clamp(20px,1.9vw,28px)/1.2 var(--font-display);letter-spacing:-.02em}
+.close .grid{margin-top:48px;grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* The landing page's foot (Footer.astro), Blog in its list. */
+footer{padding:clamp(96px,12vw,176px) 0 48px;color:var(--bone-body);font:13px/1.7 var(--font)}
+.big{display:block;width:100%;height:auto}
+.big .letters{fill:var(--bone)}.big .ring{stroke:var(--bone)}
+.under{margin-top:clamp(32px,4vw,56px);padding-top:20px;border-top:var(--rule) solid var(--bone)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--col-gap)}
+.cols>div{display:flex;flex-direction:column;align-items:flex-start}
+.cols h4{margin:0 0 10px;color:var(--bone);font:13px var(--font);letter-spacing:var(--tracking-label);text-transform:uppercase}
+.cols a{text-decoration:none}.cols a:hover{color:var(--bone)}
+.cols span{color:var(--bone-quiet)}
+
+/* The card. */
+.cardpage{padding:clamp(32px,4vw,64px) 0 clamp(96px,12vw,176px)}
+.cardpage .inner{padding-top:24px;border-top:var(--rule) solid var(--bone)}
+.cardpage h1{font-size:var(--size-display-l);line-height:.88}
+.cardpage .lede{max-width:64ch;margin:24px 0 0;color:var(--bone-lede);font-size:16px}
+.og-frame{margin-top:40px;width:min(100%,1200px);aspect-ratio:1200/630;container-type:inline-size}
+.og{display:grid;grid-template-columns:minmax(0,1fr) 39.4cqw;width:100%;height:100%;overflow:hidden;background:var(--night);border:1px solid var(--frame)}
+.og .l{position:relative;padding:5cqw}
+.og .l .mark{height:4.2cqw}
+.og .l p{position:absolute;left:5cqw;right:4cqw;bottom:5cqw;margin:0;color:var(--bone);font:900 6.2cqw/.88 var(--font-display);letter-spacing:var(--tracking-display);text-transform:uppercase;text-wrap:balance}
+.og .r{display:grid;place-items:center;background:var(--bone);overflow:hidden}
+.og .r img{width:100%;height:100%;object-fit:contain}
+.og-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--col-gap);margin-top:24px;max-width:1200px}
+.og-pair .og-frame{margin:0;width:100%}
+.og.solo{display:block;position:relative;background:var(--bone)}
+.og.solo .mark{position:absolute;left:5cqw;top:5cqw;height:4.2cqw}
+.og.solo .mark .slab{fill:var(--night)}.og.solo .mark .letters{fill:var(--bone)}.og.solo .mark .ring{stroke:var(--bone)}
+.og.solo p{position:absolute;left:5cqw;right:5cqw;bottom:5cqw;margin:0;color:var(--night);font:900 7.4cqw/.88 var(--font-display);letter-spacing:var(--tracking-display);text-transform:uppercase;text-wrap:balance}
+.caption{margin-top:10px;color:var(--bone-quiet);font-size:12px}
+
+.draft{outline:1px dashed #ff4d6d;outline-offset:4px;position:relative}
+.draft::after{content:"call · " attr(data-draft);position:absolute;left:0;top:100%;margin-top:8px;color:#ff4d6d;font:11px/1.3 var(--font);white-space:nowrap;z-index:2;letter-spacing:0;text-transform:none}
+
+@media (max-width:1100px){.grid,.close .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.body .inner{grid-template-columns:1fr}.on{position:static;margin-bottom:48px}}
+@media (max-width:860px){.lead .inner,.hero .inner{grid-template-columns:1fr}.og-pair{grid-template-columns:1fr}}
+@media (max-width:640px){.grid,.close .grid{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.top .wrap{height:72px}.top .mark{height:26px}.link{display:none}}
+
+.mock-switch{position:fixed;left:16px;bottom:16px;z-index:100;display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:8px 12px;background:#0b0c0f;border:1px dashed #ff4d6d;color:#ff4d6d;font:11px/1 "JetBrains Mono",monospace}
+.mock-switch span{display:flex;gap:12px}
+.mock-switch a{color:#8b8d98;text-decoration:none}
+.mock-switch a[aria-current]{color:#ff4d6d}
+</style>
+</head>
+<body data-view="index">
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="#index" aria-label="oyez, home"><svg class="mark" viewBox="-34 -36 522 172" aria-hidden="true"><rect x="-34" y="-36" width="522" height="172" class="slab"/><g class="letters"><circle class="ring" cx="66" cy="50" r="37" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg></a>
+    <a class="link" href="#">How it works</a>
+    <a class="link" href="#">Docs</a>
+    <a class="link draft" data-draft="in the header, or the foot only?" href="#index" aria-current="page">Blog</a>
+    <a class="download" href="#">Download for Mac</a>
+  </div>
+</header>
+
+<!-- ============================== INDEX ============================== -->
+<main class="view v-index">
+  <section class="lead"><div class="wrap"><div class="inner">
+    <div class="say">
+      <div>
+        <p class="label">The blog · Latest · Guide</p>
+        <h1 class="display" style="margin-top:20px"><a href="#article">Git worktrees for coding agents, in practice.</a></h1>
+      </div>
+      <div>
+        <p class="lede">Give each agent its own checkout of the same repo. Making one takes a second; this is the rest:
+        dependencies, <code>.env</code>, and cleaning up once it is merged.</p>
+        <p class="meta label"><span>14 Jan 2027</span><span>9 min</span><span>David Baussart</span></p>
+        <a class="read" href="#article">Read it</a>
+      </div>
+    </div>
+    <a class="cover on-bone draft" data-draft="covers from brand/art: one piece per article, or reused?" href="#article"><img src="../../src/assets/brand/art/svg/03-juggling.svg" alt=""></a>
+  </div></div></section>
+
+  <section class="rest"><div class="wrap">
+    <div class="head">
+      <h2 class="display">More to read.</h2>
+      <nav class="kinds" aria-label="Kinds"><a href="#index" aria-current="page">All<sup>6</sup></a><a href="#">Guides<sup>3</sup></a><a href="#">Recipes<sup>1</sup></a><a href="#">Comparisons<sup>1</sup></a><a href="#">Engineering<sup>1</sup></a><a href="#">RSS</a></nav>
+    </div>
+    <div class="grid">
+      <a class="card" href="#article">
+        <div class="cover on-bone"><img src="../../src/assets/brand/art/svg/02-which-tab.svg" alt=""></div>
+        <span class="label">21 Jan 2027 · Guide · 7 min</span>
+        <h3 class="display">How to run several Claude Code sessions at once.</h3>
+        <p>Three agents on one codebase without stepping on each other: a copy each, a terminal each, and a way to see which one needs you.</p>
+      </a>
+      <a class="card" href="#article">
+        <div class="cover on-night"><img src="../../src/assets/brand/art/svg/01-eyes.svg" alt=""></div>
+        <span class="label">28 Jan 2027 · Guide · 6 min</span>
+        <h3 class="display">How to know when Claude Code is waiting on you.</h3>
+        <p>Its Notification and Stop hooks, a macOS banner, and a few lines of shell. No app needed.</p>
+      </a>
+      <a class="card" href="#article">
+        <div class="cover on-bone sticker"><img src="../../src/assets/brand/art/svg/05-push-without-the-flinch.svg" alt=""></div>
+        <span class="label">4 Feb 2027 · Recipe · 3 min</span>
+        <h3 class="display">Run your tests when a task moves to review.</h3>
+        <p>One line of <code>board.yml</code>: the tests run, their result lands on the card, and a failure takes the task back.</p>
+      </a>
+      <a class="card" href="#article">
+        <div class="cover on-night"><img src="../../src/assets/brand/art/svg/08-nobodys-watching.svg" alt=""></div>
+        <span class="label">11 Feb 2027 · Comparison · 10 min</span>
+        <h3 class="display">Tabs, tmux or cloud agents: which fits how you work.</h3>
+        <p>What each gets right about running agents in parallel, where each breaks, and who each is for.</p>
+      </a>
+      <a class="card" href="#article">
+        <div class="cover on-bone tall"><img src="../../src/assets/brand/art/svg/09-care-label.svg" alt=""></div>
+        <span class="label">18 Feb 2027 · Engineering · 12 min</span>
+        <h3 class="display">Drawing a terminal on the GPU.</h3>
+        <p>How oyez draws its panes with GPUI and <code>alacritty_terminal</code>, and what we measured on the way.</p>
+      </a>
+      <a class="card" href="#article">
+        <div class="cover type draft" data-draft="no art: the title on bone, made at build time"><svg viewBox="-34 -36 522 172" aria-hidden="true"><rect x="-34" y="-36" width="522" height="172" class="slab"/><g class="letters"><circle class="ring" cx="66" cy="50" r="37" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg><p>Review an agent’s work in rounds.</p></div>
+        <span class="label">25 Feb 2027 · Guide · 8 min</span>
+        <h3 class="display">Review an agent’s work in rounds.</h3>
+        <p>Agents work in rounds, so review them that way: what changed since you last looked, and notes sent straight back.</p>
+      </a>
+    </div>
+  </div></section>
+</main>
+
+<!-- ============================== ARTICLE ============================== -->
+<main class="view v-article">
+  <section class="hero"><div class="wrap"><div class="inner">
+    <div class="say">
+      <div>
+        <p class="label"><a href="#index" style="text-decoration:none">The blog</a> · Guide</p>
+        <h1 class="display" style="margin-top:20px">Git worktrees for coding agents, in practice.</h1>
+      </div>
+      <div>
+        <p class="lede">Give each coding agent its own git worktree: a second checkout of the same repository, in its
+        own folder, on its own branch, so two agents never edit the same files. <code>git worktree add</code> makes one
+        in a second. Getting it ready to run takes longer: the dependencies, the <code>.env</code>, and the cleanup
+        once the branch is merged.</p>
+        <p class="by label"><span>By <b>David Baussart</b></span><span>14 January 2027</span><span>9 min read</span></p>
+      </div>
+    </div>
+    <div class="cover on-bone"><img src="../../src/assets/brand/art/svg/03-juggling.svg" alt=""></div>
+  </div></div></section>
+
+  <section class="body"><div class="wrap"><div class="inner">
+    <nav class="on" aria-label="In this article">
+      <p class="label">In this article</p>
+      <ul>
+        <li><a href="#why" aria-current="true">Why does each agent need its own copy?</a></li>
+        <li><a href="#what">What is a git worktree?</a></li>
+        <li><a href="#missing">What does a new worktree not have?</a></li>
+        <li><a href="#cleanup">How do I clean up once it is merged?</a></li>
+        <li><a href="#repos">What about several repos?</a></li>
+        <li><a href="#oyez">Or let oyez do the juggling</a></li>
+      </ul>
+      <div class="actions"><a href="#">Copy as Markdown</a><a href="#">Open in Claude</a><a href="#">Open in ChatGPT</a></div>
+    </nav>
+
+    <article class="prose">
+      <h2 id="why">Why does each agent need its own copy of the code?</h2>
+      <p>Two agents in one checkout share one set of files. One runs the tests while the other is halfway through a
+      file they both touch. One switches branch, and the other's files change under it. Stashing does not fix it:
+      there is still one folder, and two writers.</p>
+      <p>A second clone works, and costs a second download and a second history to keep in sync. A worktree costs
+      neither.</p>
+
+      <h2 id="what">What is a git worktree?</h2>
+      <p>A second working folder attached to the same repository. It shares your clone's history, so it is made in a
+      second and fetches nothing. Each worktree has its own branch checked out, and a branch can be out in only one
+      worktree at a time.</p>
+      <figure class="code"><figcaption><span>sh</span><button class="copy" type="button">Copy</button></figcaption>
+<pre><code><span class="t-c"># from your clone, ~/code/app</span>
+git worktree add ../app-fix-auth -b task/fix-auth
+cd ../app-fix-auth
+claude</code></pre></figure>
+      <p><code>git worktree list</code> shows every worktree of the repo, and the branch each has out.</p>
+
+      <h2 id="missing">What does a new worktree not have?</h2>
+      <p>Only what git tracks is there. Everything your <code>.gitignore</code> names stays behind in your clone, and
+      that is usually what the project needs to run.</p>
+      <div class="table"><table><thead><tr><th>Missing</th><th>Why</th><th>What to do</th></tr></thead><tbody>
+        <tr><td><code>node_modules/</code></td><td>ignored, never committed</td><td>Install again. pnpm links from one store on disk, so it downloads nothing it already has.</td></tr>
+        <tr><td><code>.env</code>, <code>.env.local</code></td><td>ignored, it holds secrets</td><td>Link it to your clone's, so there is one to keep current.</td></tr>
+        <tr><td><code>target/</code>, <code>.next/</code></td><td>build output</td><td>Build again. The first build in a new worktree is a cold one.</td></tr>
+        <tr><td>editor settings</td><td>ignored, yours</td><td>Copy them if you miss them.</td></tr>
+      </tbody></table></div>
+      <p>A short script makes it the same every time:</p>
+      <figure class="code"><figcaption><span>new-task.sh</span><button class="copy" type="button">Copy</button></figcaption>
+<pre><code>#!/bin/sh
+<span class="t-c"># new-task.sh fix-auth: a worktree for one agent, ready to run</span>
+set -e
+repo="$PWD"
+dir="$repo-$1"
+git worktree add "$dir" -b "task/$1"
+ln -sf "$repo/.env" "$dir/.env"
+cd "$dir" &amp;&amp; pnpm install --frozen-lockfile</code></pre></figure>
+
+      <h2 id="cleanup">How do I clean up once the branch is merged?</h2>
+      <p>Remove the worktree, then its branch. <code>git worktree remove</code> refuses while the folder holds work not
+      committed, which is the check you want.</p>
+      <figure class="code"><figcaption><span>sh</span><button class="copy" type="button">Copy</button></figcaption>
+<pre><code>git worktree remove ../app-fix-auth
+git branch -d task/fix-auth
+<span class="t-c"># a folder you deleted by hand: forget it</span>
+git worktree prune</code></pre></figure>
+      <p>Worktrees are quick to make and easy to forget. Nine merged tasks, each with its own <code>node_modules</code>
+      and build folder, can hold tens of gigabytes.</p>
+
+      <h2 id="repos">What about a task that spans several repos?</h2>
+      <p>One worktree per repo, all on the same branch, side by side in one folder for the task. Start the agent in
+      that folder and it sees both.</p>
+      <figure class="code"><figcaption><span>text</span><button class="copy" type="button">Copy</button></figcaption>
+<pre><code>~/tasks/fix-auth/
+  api/    <span class="t-c">worktree of ~/code/api, on task/fix-auth</span>
+  web/    <span class="t-c">worktree of ~/code/web, on task/fix-auth</span></code></pre></figure>
+
+      <h2 id="oyez">Or let oyez do the juggling</h2>
+      <p>All of the above, for every task, is what oyez does when you open one. oyez is a Mac terminal for running
+      coding agents in parallel: each task gets a worktree of each repo it touches, on <code>task/&lt;id&gt;</code>,
+      set up as your <code>repos.yml</code> says before your shell starts, and removed once its work lands.</p>
+      <figure class="code"><figcaption><span>repos.yml</span><button class="copy" type="button">Copy</button></figcaption>
+<pre><code><span class="t-k">github.com/acme/web</span>:
+  <span class="t-k">setup</span>:
+    - ln -sf "$MAIN_CHECKOUT/.env" .env
+    - pnpm install</code></pre></figure>
+      <p>It is free and open source. If you would rather keep the script, the script works.</p>
+      <p><a href="#">How oyez makes a task's copies</a></p>
+      <p class="stamp"><a href="#">Edit on GitHub</a> · Updated 14 January 2027</p>
+    </article>
+  </div></div></section>
+
+  <section class="close"><div class="wrap"><div class="inner">
+    <p class="statement draft" data-draft="a statement closes every article: the page's second of two">Five tasks in flight should feel like five desks, not one desk with fifty tabs.</p>
+    <div class="grid">
+      <a class="card" href="#article">
+        <div class="cover on-bone"><img src="../../src/assets/brand/art/svg/02-which-tab.svg" alt=""></div>
+        <span class="label">Guide · 7 min</span>
+        <h3 class="display">How to run several Claude Code sessions at once.</h3>
+      </a>
+      <a class="card" href="#article">
+        <div class="cover on-night"><img src="../../src/assets/brand/art/svg/01-eyes.svg" alt=""></div>
+        <span class="label">Guide · 6 min</span>
+        <h3 class="display">How to know when Claude Code is waiting on you.</h3>
+      </a>
+      <a class="card" href="#article">
+        <div class="cover on-bone sticker"><img src="../../src/assets/brand/art/svg/05-push-without-the-flinch.svg" alt=""></div>
+        <span class="label">Recipe · 3 min</span>
+        <h3 class="display">Run your tests when a task moves to review.</h3>
+      </a>
+    </div>
+  </div></div></section>
+</main>
+
+<!-- ============================== CARD ============================== -->
+<main class="view v-card">
+  <section class="cardpage"><div class="wrap"><div class="inner">
+    <h1 class="display">The card.</h1>
+    <p class="lede">What a link to the article shows on X, Slack or LinkedIn: 1200 × 630, the title on night at the
+    left, the cover on its ground at the right. An article without art gets its title on bone, drawn at build time,
+    so a new one still needs nothing but its Markdown.</p>
+    <div class="og-frame"><div class="og">
+      <div class="l">
+        <svg class="mark" viewBox="-34 -36 522 172" aria-hidden="true"><rect x="-34" y="-36" width="522" height="172" class="slab"/><g class="letters"><circle class="ring" cx="66" cy="50" r="37" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg>
+        <p>Git worktrees for coding agents, in practice.</p>
+      </div>
+      <div class="r"><img src="../../src/assets/brand/art/svg/03-juggling.svg" alt=""></div>
+    </div></div>
+    <p class="caption">With a cover: <code>cover: juggling</code> in the article's frontmatter.</p>
+    <div class="og-pair">
+      <div>
+        <div class="og-frame"><div class="og solo">
+          <svg class="mark" viewBox="-34 -36 522 172" aria-hidden="true"><rect x="-34" y="-36" width="522" height="172" class="slab"/><g class="letters"><circle class="ring" cx="66" cy="50" r="37" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg>
+          <p>Review an agent’s work in rounds.</p>
+        </div></div>
+        <p class="caption">Without one: the title on bone, the bright card in a dark feed (positioning.md §8).</p>
+      </div>
+    </div>
+    <p class="caption" style="margin-top:32px">What crawlers and assistants read (the head, the JSON-LD, <code>llms.txt</code>, the RSS item) is the same in every direction: mockup A's card view shows it.</p>
+  </div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <svg class="big" viewBox="16 -2 424 104" role="img" aria-label="OYEZ."><g class="letters"><circle class="ring" cx="66" cy="50" r="37" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg>
+  <div class="under"><div class="cols">
+    <div><h4>product</h4><a href="#">Download</a><a href="#">How it works</a><a href="#">Docs</a><a href="#index">Blog</a><a href="#">What's coming</a><a href="#">The font</a><a href="#">Pricing</a><a href="#">FAQ</a></div>
+    <div><h4>elsewhere</h4><a href="#">GitHub</a><a href="#">RSS</a></div>
+    <div><h4>oyez.sh</h4><span>Made in Saint-Ouen, bisous.</span><span>© 2026</span></div>
+  </div></div>
+</div></footer>
+
+<div class="mock-switch">mockup<span><a href="blog-a-masthead.html" data-dir>A · Masthead</a><a href="blog-b-cover.html" aria-current="page" data-dir>B · Cover</a><a href="blog-c-ledger.html" data-dir>C · Ledger</a></span><span><a href="#index" data-view="index">index</a><a href="#article" data-view="article">article</a><a href="#card" data-view="card">card</a></span></div>
+
+<script>
+// Mockup only: the hash picks the view (#index, #article, #card), and the directions keep it.
+const views = ["index", "article", "card"];
+const show = () => {
+  const view = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "index";
+  document.body.dataset.view = view;
+  document.querySelectorAll(".mock-switch [data-view]").forEach((a) => a.toggleAttribute("aria-current", a.dataset.view === view));
+  document.querySelectorAll(".mock-switch [data-dir]").forEach((a) => (a.hash = view));
+  scrollTo(0, 0);
+};
+addEventListener("hashchange", () => views.includes(location.hash.slice(1)) && show());
+show();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog · oyez · mockup C, Ledger</title>
+<!--
+  The blog, direction C: Ledger. Reading first, the quietest of the three. The index is a ledger, one line an
+  article, by month, as a git log reads; an article is one narrow column with notes in its margin, opened by its
+  short answer. Titles in Oyez Display's sentence case with their full stop (the statement's face), so a title can
+  say oyez, lowercase, as a search result should.
+  A static mockup (oyez-web/blog-seo-aeo, "Build the blog"): three views, the index, an article, and its card.
+  Fonts from src/assets: open it from /mockups/ under pnpm dev, or from this folder. Dashed coral marks a call for
+  David.
+-->
+<style>
+@font-face{font-family:"JetBrains Mono";src:url("../../src/assets/fonts/JetBrainsMono-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"JetBrains Mono";src:url("../../src/assets/fonts/JetBrainsMono-SemiBold.woff2") format("woff2");font-weight:600}
+@font-face{font-family:"Oyez Display";src:url("../../src/assets/fonts/OyezDisplay.woff2") format("woff2");font-weight:900}
+
+:root{
+  --night:#0e0f13;--bone:#ece8df;--bone-lede:#d9d6cf;--bone-body:#b9b5ac;--bone-quiet:#8c887f;--on-bone-quiet:#5b574f;
+  --frame:#2a2c33;--text:#e6e6ea;--text-fine:#6e707a;--selected:#16171c;--you:#7c9cff;--you-hover:#a3b8ff;
+  --font-display:"Oyez Display","Arial Black",sans-serif;--font:"JetBrains Mono",ui-monospace,monospace;
+  --tracking-display:-0.045em;--tracking-label:.04em;--rule:1.5px;--gutter:clamp(20px,2.4vw,40px);
+  --column:680px;--notes:240px;--notes-gap:48px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{color-scheme:dark;scroll-padding-top:32px}
+body{margin:0;background:var(--night);color:var(--bone-body);font:15px/1.75 var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit}
+code,pre{font-family:var(--font)}
+code{color:var(--bone)}
+.view{display:none}
+body[data-view="index"] .v-index,body[data-view="article"] .v-article,body[data-view="card"] .v-card{display:block}
+.label{color:var(--bone-quiet);font-size:12px;letter-spacing:var(--tracking-label);text-transform:uppercase}
+
+/* A thin header: the box, where you are in mono, the way round, the one blue. */
+.top{display:flex;align-items:center;gap:20px;height:72px;padding:0 var(--gutter);border-bottom:var(--rule) solid var(--bone)}
+.home{display:flex}
+.mark{display:block;width:auto;height:26px}
+.slab{fill:var(--bone)}.letters{fill:var(--night)}.ring{fill:none;stroke:var(--night)}
+.here{color:var(--bone);font-size:13px;text-decoration:none}
+.here span{color:var(--bone-quiet);margin-right:10px}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{color:var(--bone-body);font-size:13px;text-decoration:none}
+.links a:hover{color:var(--bone)}
+.download{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;background:var(--you);color:var(--night);font:600 13px var(--font);text-decoration:none;white-space:nowrap}
+.download:hover{background:var(--you-hover)}
+
+/* A title: the statement's face, sentence case, its full stop. */
+.title{margin:0;color:var(--bone);font-family:var(--font-display);font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+
+/* The index: one column, a ledger by month. */
+.ledger{max-width:960px;margin:0 auto;padding:72px var(--gutter) 160px}
+.ledger>.title{font-size:clamp(36px,4.6vw,60px);line-height:1.02;max-width:20ch}
+.ledger>.intro{max-width:60ch;margin:20px 0 0;color:var(--bone-lede);font-size:16px;line-height:1.6}
+.ledger>.follow{display:flex;gap:20px;margin:20px 0 0;font-size:13px}
+.ledger>.follow a{color:var(--bone-body);text-underline-offset:4px;text-decoration-color:var(--frame)}
+.month{margin:72px 0 0}
+.month h2{margin:0;padding:14px 0 0;border-top:var(--rule) solid var(--bone);color:var(--bone);font:900 17px/1 var(--font-display);letter-spacing:var(--tracking-display);text-transform:uppercase}
+.rows{margin:8px 0 0;padding:0;list-style:none}
+.rows li{display:grid;grid-template-columns:72px minmax(0,1fr) 150px;gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--frame)}
+.rows time{color:var(--bone-quiet);font-size:13px}
+.rows a{color:var(--bone);font-size:15px;font-weight:600;text-decoration:none}
+.rows a:hover{text-decoration:underline;text-underline-offset:4px}
+.rows p{grid-column:2;margin:2px 0 0;max-width:64ch;color:var(--bone-body);font-size:14px;line-height:1.6}
+.rows .k{grid-column:3;grid-row:1;text-align:right;color:var(--bone-quiet);font-size:12px}
+
+/* An article: one column a little off centre, its notes in the margin (floated out, so they sit by their line). */
+.paper{padding:64px var(--gutter) 160px}
+.paper .col{max-width:var(--column);margin:0 auto}
+@media (min-width:1180px){.paper .col{margin-left:calc((100% - var(--column) - var(--notes-gap) - var(--notes)) / 2)}}
+.paper .kicker{display:flex;flex-wrap:wrap;gap:6px 16px}
+.paper .kicker a{text-decoration:none}
+.paper h1.title{margin-top:20px;font-size:clamp(34px,4.4vw,56px);line-height:1.04}
+.paper .by{margin:20px 0 0;color:var(--bone-quiet);font-size:13px}
+.paper .by b{color:var(--bone);font-weight:400}
+.answer{margin:40px 0 0;padding:18px 22px 22px;border:1px solid var(--frame);border-top:var(--rule) solid var(--bone)}
+.answer p{margin:10px 0 0;color:var(--bone-lede);font-size:16px;line-height:1.65}
+.contents{margin:32px 0 0;padding:0;list-style:none;counter-reset:q}
+.contents li{counter-increment:q;display:grid;grid-template-columns:32px 1fr;font-size:13px;line-height:1.9}
+.contents li::before{content:counter(q,decimal-leading-zero);color:var(--text-fine)}
+.contents a{color:var(--bone-body);text-decoration:none}
+.contents a:hover{color:var(--bone)}
+.actions{display:flex;flex-wrap:wrap;gap:8px 20px;margin:24px 0 0}
+.actions a{color:var(--bone-body);font-size:12px;text-decoration:underline;text-decoration-color:var(--frame);text-underline-offset:4px}
+
+.text h2{position:relative;margin:64px 0 0;padding-top:16px;border-top:1px solid var(--frame);color:var(--bone);font:900 clamp(22px,2vw,27px)/1.15 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+.text h2 .n{display:block;margin-bottom:10px;color:var(--text-fine);font:400 12px var(--font);letter-spacing:var(--tracking-label)}
+.text p{margin:16px 0 0}
+.text a{color:var(--bone-lede);text-decoration-color:var(--bone-quiet);text-underline-offset:4px}
+.note{display:block;margin:12px 0 0;padding-left:14px;border-left:var(--rule) solid var(--frame);color:var(--bone-quiet);font-size:12.5px;line-height:1.6}
+.note b{color:var(--bone-body);font-weight:400}
+@media (min-width:1180px){.note{float:right;clear:right;width:var(--notes);margin:4px calc(-1 * (var(--notes) + var(--notes-gap))) 0 0}}
+.table{overflow-x:auto;margin:24px 0 0}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 18px 10px 0;text-align:left;vertical-align:top}
+th{border-bottom:1px solid var(--bone-quiet);color:var(--bone-quiet);font-size:12px;font-weight:400;letter-spacing:var(--tracking-label);text-transform:uppercase;white-space:nowrap}
+td{border-bottom:1px solid var(--frame);font-size:14px;line-height:1.55}
+td:first-child{white-space:nowrap}
+.code{margin:24px 0 0;border:1px solid var(--frame)}
+.code figcaption{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 16px;border-bottom:1px solid var(--frame);color:var(--bone-quiet);font-size:12px}
+.copy{all:unset;padding:2px 8px;color:var(--bone-body);cursor:pointer}
+.code pre{overflow-x:auto;margin:0;padding:20px;color:var(--text);font-size:13.5px;line-height:1.65}
+.t-c{color:var(--text-fine)}.t-k{color:var(--bone)}
+.end{margin:80px 0 0}
+.end .rows li{grid-template-columns:minmax(0,1fr) 150px}
+.end .rows p{grid-column:1}
+.end .rows .k{grid-column:2}
+.stamp{display:flex;justify-content:space-between;margin-top:24px;color:var(--bone-quiet);font-size:12px}
+
+/* The card. */
+.cardpage{max-width:1280px;margin:0 auto;padding:64px var(--gutter) 160px}
+.cardpage>.title{font-size:clamp(34px,4.4vw,56px);line-height:1.04}
+.cardpage>p{max-width:66ch;margin:20px 0 0;color:var(--bone-lede);font-size:16px}
+.og-frame{margin-top:40px;width:min(100%,1200px);aspect-ratio:1200/630;container-type:inline-size}
+.og{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bone)}
+.og .k{position:absolute;left:5cqw;top:5cqw;color:var(--on-bone-quiet);font:400 1.6cqw var(--font);letter-spacing:var(--tracking-label);text-transform:uppercase}
+.og p{position:absolute;left:5cqw;right:12cqw;top:11cqw;margin:0;color:var(--night);font:900 6.6cqw/1.02 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+.og .mark{position:absolute;left:5cqw;bottom:5cqw;height:3.6cqw}
+.og .mark .slab{fill:var(--night)}.og .mark .letters{fill:var(--bone)}.og .mark .ring{stroke:var(--bone)}
+.og .url{position:absolute;right:5cqw;bottom:5.4cqw;color:var(--on-bone-quiet);font:400 1.6cqw var(--font)}
+.caption{margin-top:10px;color:var(--bone-quiet);font-size:12px}
+
+.draft{outline:1px dashed #ff4d6d;outline-offset:4px;position:relative}
+.draft::after{content:"call · " attr(data-draft);position:absolute;left:0;top:100%;margin-top:8px;color:#ff4d6d;font:11px/1.3 var(--font);white-space:nowrap;z-index:2;letter-spacing:0;text-transform:none}
+
+@media (max-width:720px){.rows li{grid-template-columns:1fr}.rows p,.rows .k{grid-column:1;grid-row:auto;text-align:left}.links{display:none}.download{margin-left:auto}}
+
+.mock-switch{position:fixed;left:16px;bottom:16px;z-index:100;display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:8px 12px;background:#0b0c0f;border:1px dashed #ff4d6d;color:#ff4d6d;font:11px/1 "JetBrains Mono",monospace}
+.mock-switch span{display:flex;gap:12px}
+.mock-switch a{color:#8b8d98;text-decoration:none}
+.mock-switch a[aria-current]{color:#ff4d6d}
+</style>
+</head>
+<body data-view="index">
+
+<header class="top">
+  <a class="home" href="#index" aria-label="oyez, home"><svg class="mark" viewBox="-34 -36 522 172" aria-hidden="true"><rect x="-34" y="-36" width="522" height="172" class="slab"/><g class="letters"><circle class="ring" cx="66" cy="50" r="37" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg></a>
+  <a class="here" href="#index"><span>/</span>blog</a>
+  <nav class="links"><a href="#">Home</a><a href="#">Docs</a><a href="#">RSS</a></nav>
+  <a class="download" href="#">Download for Mac</a>
+</header>
+
+<!-- ============================== INDEX ============================== -->
+<main class="view v-index">
+<div class="ledger">
+  <h1 class="title draft" data-draft="titles in sentence case: a step past the two statements a page">Running coding agents in parallel, written down.</h1>
+  <p class="intro">Guides to the juggling: a copy of the code for each agent, a terminal for each task, knowing which
+  one waits on you, and being sure of the work. Notes on how oyez is made, too.</p>
+  <p class="follow"><a href="#">RSS feed</a><a href="#">Release notes</a></p>
+
+  <section class="month">
+    <h2>February 2027</h2>
+    <ol class="rows">
+      <li><time datetime="2027-02-25">Feb 25</time><a href="#article">Review an agent's work in rounds.</a><span class="k">Guide · 8 min</span>
+        <p>Agents work in rounds, so review them that way: what changed since you last looked, and notes sent straight back.</p></li>
+      <li><time datetime="2027-02-18">Feb 18</time><a href="#article">Drawing a terminal on the GPU.</a><span class="k">Engineering · 12 min</span>
+        <p>How oyez draws its panes with GPUI and <code>alacritty_terminal</code>, and what we measured on the way.</p></li>
+      <li><time datetime="2027-02-11">Feb 11</time><a href="#article">Tabs, tmux or cloud agents: which fits how you work.</a><span class="k">Comparison · 10 min</span>
+        <p>What each gets right about running agents in parallel, where each breaks, and who each is for.</p></li>
+      <li><time datetime="2027-02-04">Feb 4</time><a href="#article">Run your tests when a task moves to review.</a><span class="k">Recipe · 3 min</span>
+        <p>One line of <code>board.yml</code>: the tests run, their result lands on the card, and a failure takes the task back.</p></li>
+    </ol>
+  </section>
+  <section class="month">
+    <h2>January 2027</h2>
+    <ol class="rows">
+      <li><time datetime="2027-01-28">Jan 28</time><a href="#article">How to know when Claude Code is waiting on you.</a><span class="k">Guide · 6 min</span>
+        <p>Its Notification and Stop hooks, a macOS banner, and a few lines of shell. No app needed.</p></li>
+      <li><time datetime="2027-01-21">Jan 21</time><a href="#article">How to run several Claude Code sessions at once.</a><span class="k">Guide · 7 min</span>
+        <p>Three agents on one codebase without stepping on each other: a copy each, a terminal each, and a way to see which one needs you.</p></li>
+      <li><time datetime="2027-01-14">Jan 14</time><a href="#article">Git worktrees for coding agents, in practice.</a><span class="k">Guide · 9 min</span>
+        <p>Give each agent its own checkout of the same repo. Making one takes a second; this is the rest: dependencies, <code>.env</code>, and cleaning up once it is merged.</p></li>
+    </ol>
+  </section>
+</div>
+</main>
+
+<!-- ============================== ARTICLE ============================== -->
+<main class="view v-article">
+<article class="paper"><div class="col">
+  <p class="kicker label"><a href="#index">Blog</a><span>Guide</span><span>14 January 2027</span><span>9 min read</span></p>
+  <h1 class="title">Git worktrees for coding agents, in practice.</h1>
+  <p class="by">By <b>David Baussart</b>, who makes oyez.</p>
+
+  <div class="answer draft" data-draft="the answer in a frame of its own, the article's description word for word">
+    <span class="label">The short answer</span>
+    <p>Give each coding agent its own git worktree: a second checkout of the same repository, in its own folder, on its
+    own branch, so two agents never edit the same files. <code>git worktree add</code> makes one in a second. Getting
+    it ready to run takes longer: the dependencies, the <code>.env</code>, and the cleanup once the branch is merged.</p>
+  </div>
+
+  <ol class="contents">
+    <li><a href="#why">Why does each agent need its own copy of the code?</a></li>
+    <li><a href="#what">What is a git worktree?</a></li>
+    <li><a href="#missing">What does a new worktree not have?</a></li>
+    <li><a href="#cleanup">How do I clean up once the branch is merged?</a></li>
+    <li><a href="#repos">What about a task that spans several repos?</a></li>
+    <li><a href="#oyez">Or let oyez do the juggling.</a></li>
+  </ol>
+  <div class="actions"><a href="#">Copy as Markdown</a><a href="#">Open in Claude</a><a href="#">Open in ChatGPT</a></div>
+
+  <div class="text">
+    <h2 id="why"><span class="n">01</span>Why does each agent need its own copy of the code?</h2>
+    <p>Two agents in one checkout share one set of files. One runs the tests while the other is halfway through a file
+    they both touch. One switches branch, and the other's files change under it. Stashing does not fix it: there is
+    still one folder, and two writers.</p>
+    <p>A second clone works, and costs a second download and a second history to keep in sync. A worktree costs
+    neither.</p>
+
+    <h2 id="what"><span class="n">02</span>What is a git worktree?</h2>
+    <span class="note draft" data-draft="notes in the margin, under their line on a phone">Try to check out a branch another worktree has and git refuses, saying which folder has it. <b><code>--force</code></b> overrides it, and is rarely what you want.</span>
+    <p>A second working folder attached to the same repository. It shares your clone's history, so it is made in a
+    second and fetches nothing. Each worktree has its own branch checked out, and a branch can be out in only one
+    worktree at a time.</p>
+    <figure class="code"><figcaption><span>sh</span><button class="copy" type="button">Copy</button></figcaption>
+<pre><code><span class="t-c"># from your clone, ~/code/app</span>
+git worktree add ../app-fix-auth -b task/fix-auth
+cd ../app-fix-auth
+claude</code></pre></figure>
+    <p><code>git worktree list</code> shows every worktree of the repo, and the branch each has out.</p>
+
+    <h2 id="missing"><span class="n">03</span>What does a new worktree not have?</h2>
+    <p>Only what git tracks is there. Everything your <code>.gitignore</code> names stays behind in your clone, and
+    that is usually what the project needs to run.</p>
+    <div class="table"><table><thead><tr><th>Missing</th><th>Why</th><th>What to do</th></tr></thead><tbody>
+      <tr><td><code>node_modules/</code></td><td>ignored</td><td>Install again. pnpm links from one store on disk, so it downloads nothing it already has.</td></tr>
+      <tr><td><code>.env</code></td><td>ignored, secret</td><td>Link it to your clone's, so there is one to keep current.</td></tr>
+      <tr><td><code>target/</code>, <code>.next/</code></td><td>build output</td><td>Build again. The first build is a cold one.</td></tr>
+      <tr><td>editor settings</td><td>ignored, yours</td><td>Copy them if you miss them.</td></tr>
+    </tbody></table></div>
+    <span class="note">A link, not a copy: change a key in your clone's <code>.env</code> and every worktree has it.</span>
+    <p>A short script makes it the same every time:</p>
+    <figure class="code"><figcaption><span>new-task.sh</span><button class="copy" type="button">Copy</button></figcaption>
+<pre><code>#!/bin/sh
+<span class="t-c"># new-task.sh fix-auth: a worktree for one agent, ready to run</span>
+set -e
+repo="$PWD"
+dir="$repo-$1"
+git worktree add "$dir" -b "task/$1"
+ln -sf "$repo/.env" "$dir/.env"
+cd "$dir" &amp;&amp; pnpm install --frozen-lockfile</code></pre></figure>
+
+    <h2 id="cleanup"><span class="n">04</span>How do I clean up once the branch is merged?</h2>
+    <span class="note"><b><code>git worktree remove --force</code></b> removes it anyway. Look at what it would lose first.</span>
+    <p>Remove the worktree, then its branch. <code>git worktree remove</code> refuses while the folder holds work not
+    committed, which is the check you want.</p>
+    <figure class="code"><figcaption><span>sh</span><button class="copy" type="button">Copy</button></figcaption>
+<pre><code>git worktree remove ../app-fix-auth
+git branch -d task/fix-auth
+<span class="t-c"># a folder you deleted by hand: forget it</span>
+git worktree prune</code></pre></figure>
+    <p>Worktrees are quick to make and easy to forget. Nine merged tasks, each with its own <code>node_modules</code>
+    and build folder, can hold tens of gigabytes.</p>
+
+    <h2 id="repos"><span class="n">05</span>What about a task that spans several repos?</h2>
+    <p>One worktree per repo, all on the same branch, side by side in one folder for the task. Start the agent in that
+    folder and it sees both.</p>
+    <figure class="code"><figcaption><span>text</span><button class="copy" type="button">Copy</button></figcaption>
+<pre><code>~/tasks/fix-auth/
+  api/    <span class="t-c">worktree of ~/code/api, on task/fix-auth</span>
+  web/    <span class="t-c">worktree of ~/code/web, on task/fix-auth</span></code></pre></figure>
+
+    <h2 id="oyez"><span class="n">06</span>Or let oyez do the juggling.</h2>
+    <span class="note">oyez reads your clone's git and never writes into its config. You and your agents commit and merge.</span>
+    <p>All of the above, for every task, is what oyez does when you open one. oyez is a Mac terminal for running coding
+    agents in parallel: each task gets a worktree of each repo it touches, on <code>task/&lt;id&gt;</code>, set up as
+    your <code>repos.yml</code> says before your shell starts, and removed once its work lands.</p>
+    <figure class="code"><figcaption><span>repos.yml</span><button class="copy" type="button">Copy</button></figcaption>
+<pre><code><span class="t-k">github.com/acme/web</span>:
+  <span class="t-k">setup</span>:
+    - ln -sf "$MAIN_CHECKOUT/.env" .env
+    - pnpm install</code></pre></figure>
+    <p>It is free and open source. If you would rather keep the script, the script works.</p>
+    <p><a href="#">How oyez makes a task's copies</a> · <a href="#">Download oyez for Mac</a></p>
+  </div>
+
+  <section class="end month">
+    <h2>Read next</h2>
+    <ol class="rows">
+      <li><a href="#article">How to run several Claude Code sessions at once.</a><span class="k">Guide · 7 min</span>
+        <p>Three agents on one codebase without stepping on each other.</p></li>
+      <li><a href="#article">Run your tests when a task moves to review.</a><span class="k">Recipe · 3 min</span>
+        <p>One line of <code>board.yml</code>, and a failure takes the task back.</p></li>
+    </ol>
+    <p class="stamp"><a href="#">Edit on GitHub</a><span>Updated 14 January 2027</span></p>
+  </section>
+</div></article>
+</main>
+
+<!-- ============================== CARD ============================== -->
+<main class="view v-card">
+<div class="cardpage">
+  <h1 class="title">The card.</h1>
+  <p>What a link to the article shows on X, Slack or LinkedIn: 1200 × 630 on bone, the bright card in a dark feed
+  (positioning.md §8), its title in the same sentence case as on the page. Drawn from the title at build time.</p>
+  <div class="og-frame"><div class="og">
+    <span class="k">Guide · 9 min read</span>
+    <p>Git worktrees for coding agents, in practice.</p>
+    <svg class="mark" viewBox="-34 -36 522 172" aria-hidden="true"><rect x="-34" y="-36" width="522" height="172" class="slab"/><g class="letters"><circle class="ring" cx="66" cy="50" r="37" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg>
+    <span class="url">oyez.sh/blog</span>
+  </div></div>
+  <p class="caption">What crawlers and assistants read (the head, the JSON-LD, <code>llms.txt</code>, the RSS item) is the same in every direction: mockup A's card view shows it.</p>
+</div>
+</main>
+
+<div class="mock-switch">mockup<span><a href="blog-a-masthead.html" data-dir>A · Masthead</a><a href="blog-b-cover.html" data-dir>B · Cover</a><a href="blog-c-ledger.html" aria-current="page" data-dir>C · Ledger</a></span><span><a href="#index" data-view="index">index</a><a href="#article" data-view="article">article</a><a href="#card" data-view="card">card</a></span></div>
+
+<script>
+// Mockup only: the hash picks the view (#index, #article, #card), and the directions keep it.
+const views = ["index", "article", "card"];
+const show = () => {
+  const view = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "index";
+  document.body.dataset.view = view;
+  document.querySelectorAll(".mock-switch [data-view]").forEach((a) => a.toggleAttribute("aria-current", a.dataset.view === view));
+  document.querySelectorAll(".mock-switch [data-dir]").forEach((a) => (a.hash = view));
+  scrollTo(0, 0);
+};
+addEventListener("hashchange", () => views.includes(location.hash.slice(1)) && show());
+show();
+</script>
+
+</body>
+</html>
