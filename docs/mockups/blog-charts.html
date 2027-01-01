@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog · oyez · mockup, Charts</title>
+<!--
+  The blog's charts: industrial, in the brand's two colours. A chart is a plate, as a machine's is: its number
+  (FIG. 01), its title, the plot in bone on night with a ruler's ticks and crop marks, its numbers in Oyez Display,
+  its source in mono. Series are told apart by fill, never by colour: solid bone, the tape's hatch, an outline.
+  Hazard hatch means one thing, as the tape does: waiting on you, or what git leaves behind.
+  A static mockup (oyez-web/blog-seo-aeo, "Build the blog"). The data is made up until measured. Here a script
+  draws the SVG; on the site the same SVG is drawn at build time from a ```chart block in the article's Markdown,
+  with no client JavaScript, and the article's .md carries the numbers as a table. Dashed coral marks a call.
+-->
+<style>
+@font-face{font-family:"JetBrains Mono";src:url("../../src/assets/fonts/JetBrainsMono-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"JetBrains Mono";src:url("../../src/assets/fonts/JetBrainsMono-SemiBold.woff2") format("woff2");font-weight:600}
+@font-face{font-family:"Oyez Display";src:url("../../src/assets/fonts/OyezDisplay.woff2") format("woff2");font-weight:900}
+
+:root{
+  --night:#0e0f13;--bone:#ece8df;--bone-lede:#d9d6cf;--bone-body:#b9b5ac;--bone-quiet:#8c887f;--on-bone-quiet:#5b574f;
+  --frame:#2a2c33;--text:#e6e6ea;--text-fine:#6e707a;--you:#7c9cff;--you-hover:#a3b8ff;
+  --font-display:"Oyez Display","Arial Black",sans-serif;--font:"JetBrains Mono",ui-monospace,monospace;
+  --tracking-display:-0.045em;--tracking-label:.04em;--rule:1.5px;--gutter:clamp(20px,2.4vw,40px);--top:80px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{color-scheme:dark}
+body{margin:0;background:var(--night);color:var(--bone-body);font:15px/1.7 var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit}
+code{font-family:var(--font);color:var(--bone)}
+
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:24px;height:var(--top);padding:0 var(--gutter);border-bottom:var(--rule) solid var(--bone);background:var(--night)}
+.mark{display:block;width:auto;height:30px}
+.slab{fill:var(--bone)}.letters{fill:var(--night)}.ring{fill:none;stroke:var(--night)}
+.section-name{margin-left:-6px;color:var(--bone);font:900 26px/1 var(--font-display);letter-spacing:var(--tracking-display);text-transform:uppercase;text-decoration:none}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{color:var(--bone-body);font-size:13px;text-decoration:none}
+.download{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;background:var(--you);color:var(--night);font:600 13px var(--font);text-decoration:none;white-space:nowrap}
+
+.page{max-width:1280px;margin:0 auto;padding:56px var(--gutter) 160px}
+h1{margin:0;color:var(--bone);font:900 clamp(44px,5vw,72px)/.92 var(--font-display);letter-spacing:var(--tracking-display);text-transform:uppercase}
+.lede{max-width:66ch;margin:24px 0 0;color:var(--bone-lede);font-size:17px;line-height:1.6}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin:40px 0 0;padding:0;list-style:none;max-width:1100px}
+.rules li{padding:14px 0 18px;border-top:var(--rule) solid var(--bone);font-size:13px;line-height:1.6}
+.rules b{display:block;margin-bottom:6px;color:var(--bone);font:900 18px/1.05 var(--font-display);letter-spacing:-.02em}
+
+/* The article the charts sit in: the docs' column. */
+.col{max-width:760px;margin:96px auto 0}
+.col>p{max-width:64ch;margin:16px 0 0}
+.col>h2{margin:72px 0 0;padding-top:20px;border-top:var(--rule) solid var(--bone);color:var(--bone);font:900 clamp(24px,2.3vw,32px)/1.1 var(--font-display);letter-spacing:-.02em}
+.col>h2:first-child{margin-top:0}
+.kicker{color:var(--bone-quiet);font-size:12px;letter-spacing:var(--tracking-label);text-transform:uppercase}
+
+/* A figure: a plate. Its head (number, title, where the numbers come from), the plot, then the numbers as text. */
+.fig{margin:40px 0 0}
+.fig.wide{width:min(1200px,calc(100vw - 2 * var(--gutter)));margin-left:50%;transform:translateX(-50%)}
+.plate{border:1px solid var(--frame);border-top:6px solid var(--bone)}
+.fig-head{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:16px;padding:14px 18px 0}
+.fig-no{color:var(--bone-quiet);font-size:11px;letter-spacing:.12em}
+.fig-title{margin:0;color:var(--bone);font:900 21px/1.1 var(--font-display);letter-spacing:-.02em}
+.fig-unit{color:var(--bone-quiet);font-size:11px;letter-spacing:var(--tracking-label);text-transform:uppercase}
+.fig svg{display:block;width:100%;height:auto}
+.fig-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:10px 18px 12px;border-top:1px solid var(--frame);color:var(--bone-quiet);font-size:11px;letter-spacing:var(--tracking-label);text-transform:uppercase}
+.fig figcaption{margin:12px 0 0;max-width:64ch;color:var(--bone-body);font-size:14px;line-height:1.6}
+.fig figcaption b{color:var(--bone);font-weight:600}
+.fig details{margin:8px 0 0;font-size:12px}
+.fig summary{color:var(--bone-quiet);cursor:pointer}
+.fig table{margin:8px 0 0;border-collapse:collapse;font-size:12px}
+.fig td,.fig th{padding:4px 18px 4px 0;border-bottom:1px solid var(--frame);text-align:left}
+.fig th{color:var(--bone-quiet);font-weight:400;letter-spacing:var(--tracking-label);text-transform:uppercase}
+
+/* The light plate: the same chart on bone, for a card or a post. */
+.fig.light .plate{background:var(--bone);border-color:var(--bone);border-top-color:var(--night)}
+.fig.light .fig-title{color:var(--night)}
+.fig.light .fig-no,.fig.light .fig-unit,.fig.light .fig-foot{color:var(--on-bone-quiet)}
+.fig.light .fig-foot{border-top-color:#cfcabf}
+
+/* A stat strip: numbers said loud, in a row, over the tape. */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat{padding:22px 18px 20px;border-right:1px solid var(--frame)}
+.stat:last-child{border-right:0}
+.stat .v{display:block;color:var(--bone);font:900 clamp(56px,6vw,84px)/.86 var(--font-display);letter-spacing:var(--tracking-display)}
+.stat .v small{font-size:.42em;letter-spacing:-.02em;margin-left:.08em}
+.stat .l{display:block;margin-top:12px;font-size:12px;line-height:1.5}
+.tape{height:18px;background:repeating-linear-gradient(-45deg,var(--bone) 0 9px,var(--night) 9px 18px)}
+
+/* The SVG's words take the page's faces. */
+svg text{font-family:var(--font)}
+.ax{fill:var(--bone-quiet);font-size:11px;letter-spacing:.04em}
+.lab{fill:var(--bone-body);font-size:12px}
+.labb{fill:var(--bone);font-size:12px;font-weight:600}
+.num{fill:var(--bone);font-family:var(--font-display)!important;font-weight:900;letter-spacing:-.02em}
+.callout{fill:var(--bone);font-family:var(--font-display)!important;font-weight:900;font-size:15px;letter-spacing:-.01em;text-transform:uppercase}
+.light .ax{fill:var(--on-bone-quiet)}.light .lab{fill:#3a3731}.light .labb,.light .num,.light .callout{fill:var(--night)}
+
+.draft{outline:1px dashed #ff4d6d;outline-offset:4px;position:relative}
+.draft::after{content:"call · " attr(data-draft);position:absolute;right:0;top:calc(100% + 6px);color:#ff4d6d;font:11px/1.3 var(--font);white-space:nowrap;z-index:2;letter-spacing:0;text-transform:none}
+
+@media (max-width:760px){.rules{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--frame)}.links{display:none}}
+
+.mock-switch{position:fixed;left:16px;bottom:16px;z-index:100;display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:8px 12px;background:#0b0c0f;border:1px dashed #ff4d6d;color:#ff4d6d;font:11px/1 "JetBrains Mono",monospace}
+.mock-switch span{display:flex;gap:12px}
+.mock-switch a{color:#8b8d98;text-decoration:none}
+.mock-switch a[aria-current]{color:#ff4d6d}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="#" aria-label="oyez, home"><svg class="mark" viewBox="-34 -36 522 172" aria-hidden="true"><rect x="-34" y="-36" width="522" height="172" class="slab"/><g class="letters"><circle class="ring" cx="66" cy="50" r="37" stroke-width="26"/><polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58"/><polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100"/><polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26"/><circle cx="423" cy="85" r="15"/></g></svg></a>
+  <a class="section-name" href="#">Blog</a>
+  <nav class="links"><a href="#">Home</a><a href="#">Docs</a><a href="#">Blog</a></nav>
+  <a class="download" href="#">Download for Mac</a>
+</header>
+
+<main class="page">
+  <h1>Charts</h1>
+  <p class="lede">A chart in an article is a plate, like the one riveted to a machine: its number, its title, the
+  plot, and where the numbers come from. Bone on night, no colour, numbers said in the face that shouts. It prints
+  on a sticker as well as it reads on a phone.</p>
+  <ul class="rules">
+    <li><b>Fills, not colours.</b>Solid bone, the tape's hatch, an outline. Lime, blue and coral keep their meanings, so a chart never uses them.</li>
+    <li><b>The hatch means attention.</b>As the tape does: time an agent waited on you, the part git left behind. Never decoration.</li>
+    <li><b>Labels on the data.</b>No legend to decode where a label fits. Ticks like a ruler, crop marks at the corners, no grid.</li>
+    <li><b>Numbers loud, words quiet.</b>Values in Oyez Display, axes and sources in mono capitals.</li>
+    <li><b>Measured, or not shown.</b>Every plate names its source and machine. A number we have not measured on a release build is not drawn.</li>
+    <li><b>Text too.</b>Each chart says its point in its caption, and its numbers in a table, so a reader without the picture, or an assistant, gets the same answer.</li>
+  </ul>
+
+  <div class="col">
+    <p class="kicker">In an article</p>
+    <h2>What does a worktree cost?</h2>
+    <p>Almost nothing, until it builds. What git makes is your tracked files; what takes the disk is what your
+    <code>.gitignore</code> names.</p>
+
+    <figure class="fig">
+      <div class="plate">
+        <div class="fig-head"><span class="fig-no">FIG. 01</span><p class="fig-title">What one worktree of a Next.js app holds.</p><span class="fig-unit">MB</span></div>
+        <svg id="bars" viewBox="0 0 760 236" role="img" aria-labelledby="bars-t"><title id="bars-t">Tracked files 42 MB, node_modules 580 MB, .next 310 MB.</title></svg>
+        <div class="fig-foot"><span>Source: du -sm, one worktree, after pnpm install and next build</span><span class="draft" data-draft="made-up numbers until measured">MacBook Pro M3 · placeholder</span></div>
+      </div>
+      <figcaption><b>Git makes under 5% of it.</b> The rest comes from installing and building, in every worktree, once.</figcaption>
+      <details><summary>The numbers</summary><table><tr><th>Part</th><th>MB</th></tr><tr><td>Tracked files</td><td>42</td></tr><tr><td>node_modules/</td><td>580</td></tr><tr><td>.next/</td><td>310</td></tr></table></details>
+    </figure>
+
+    <h2>How long do agents wait on you?</h2>
+    <p>Longer than you think. Three agents, one morning, one developer switching between nine tabs:</p>
+
+    <figure class="fig">
+      <div class="plate">
+        <div class="fig-head"><span class="fig-no">FIG. 02</span><p class="fig-title">A morning, three agents.</p><span class="fig-unit">9:00 to 12:00</span></div>
+        <svg id="timeline" viewBox="0 0 760 282" role="img" aria-labelledby="tl-t"><title id="tl-t">Three agents from 9:00 to 12:00; the longest wait, 41 minutes.</title></svg>
+        <div class="fig-foot"><span>Source: oyez status changes, one vault</span><span class="draft" data-draft="made-up numbers until measured">placeholder</span></div>
+      </div>
+      <figcaption id="tl-cap"></figcaption>
+    </figure>
+
+    <h2>Is it fast?</h2>
+    <p>Measured, not claimed:</p>
+
+    <figure class="fig">
+      <div class="plate">
+        <div class="fig-head"><span class="fig-no">FIG. 03</span><p class="fig-title">Three numbers.</p><span class="fig-unit">release build</span></div>
+        <div class="stats">
+          <div class="stat"><span class="v">1<small>ms</small></span><span class="l">a frame, scrolling a board of 1,000 tasks</span></div>
+          <div class="stat"><span class="v"><small>&lt;</small>3<small>ms</small></span><span class="l">a keystroke, searching 10,000 task files</span></div>
+          <div class="stat"><span class="v">2<small>ms</small></span><span class="l">to open an 8 MB file</span></div>
+        </div>
+        <div class="tape" aria-hidden="true"></div>
+        <div class="fig-foot"><span>Source: decisions.md §6, measured again before it is said</span><span class="draft" data-draft="L0 call 8: re-measure on the release build">MacBook Pro M3 · to measure</span></div>
+      </div>
+    </figure>
+
+    <figure class="fig">
+      <div class="plate">
+        <div class="fig-head"><span class="fig-no">FIG. 04</span><p class="fig-title">Frame time, scrolling a 1,000-task board.</p><span class="fig-unit">ms a frame</span></div>
+        <svg id="frames" viewBox="0 0 760 280" role="img" aria-labelledby="fr-t"><title id="fr-t">Frame time about 1 ms over 600 frames, far under the 8.3 ms a 120 Hz screen allows.</title></svg>
+        <div class="fig-foot"><span>Source: oyez's frame timer, 600 frames, 120 Hz display</span><span class="draft" data-draft="made-up numbers until measured">placeholder</span></div>
+      </div>
+      <figcaption><b>About 1 ms, where 8.3 is allowed.</b> The slowest frame of the run is marked.</figcaption>
+    </figure>
+
+    <h2>Where does the disk go, once it is merged?</h2>
+    <p>Back to you. A task's copy goes once its work lands on main; one with any doubt about it stays.</p>
+
+    <figure class="fig">
+      <div class="plate">
+        <div class="fig-head"><span class="fig-no">FIG. 05</span><p class="fig-title">A week’s copies, freed and kept.</p><span class="fig-unit">1 block = 1 GB</span></div>
+        <svg id="blocks" viewBox="0 0 760 310" role="img" aria-labelledby="bl-t"><title id="bl-t">47 GB freed from 9 merged tasks' copies, 13 GB kept in 3.</title></svg>
+        <div class="fig-foot"><span>Source: oyez's status bar, one week</span><span class="draft" data-draft="made-up numbers until measured">placeholder</span></div>
+      </div>
+      <figcaption><b>Freed 47 GB from 9 merged tasks’ copies.</b> Three were kept: work not committed, a branch not merged, a space still open.</figcaption>
+    </figure>
+  </div>
+
+  <figure class="fig wide light" style="margin-top:120px">
+    <div class="plate">
+      <div class="fig-head"><span class="fig-no">FIG. 02, ON BONE</span><p class="fig-title draft" data-draft="the light plate: for a card, a post on X, a slide">A morning, three agents.</p><span class="fig-unit">9:00 to 12:00</span></div>
+      <svg id="timeline-light" viewBox="0 0 1200 330" role="img" aria-label="The same morning, on bone."></svg>
+      <div class="fig-foot"><span>oyez.sh/blog</span><span>placeholder</span></div>
+    </div>
+  </figure>
+</main>
+
+<div class="mock-switch">mockup<span><a href="blog-a-masthead.html#article">A · Masthead</a><a href="blog-b-cover.html#article">B · Cover</a><a href="blog-c-ledger.html#article">C · Ledger</a><a href="blog-charts.html" aria-current="page">Charts</a></span></div>
+
+<script>
+// Mockup only: draws the plates' SVG from their numbers. The site draws the same at build time, with no script.
+const BONE = "#ece8df", NIGHT = "#0e0f13", QUIET = "#8c887f", FRAME = "#2a2c33";
+const el = (s) => s;
+const defs = (ink, ground, id) => `<defs>
+  <pattern id="hatch-${id}" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(45)">
+    <rect width="9" height="9" fill="${ground}"/><rect width="4.5" height="9" fill="${ink}"/></pattern>
+  <pattern id="fine-${id}" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)">
+    <rect width="5" height="5" fill="${ground}"/><rect width="1.4" height="5" fill="${ink}"/></pattern>
+</defs>`;
+// Crop marks at the plot's four corners, outside it, as a print's.
+const crops = (x, y, w, h, c, l = 9, g = 5) => {
+  const m = (px, py, dx, dy) => `<path d="M${px + dx * g} ${py}h${dx * l}M${px} ${py + dy * g}v${dy * l}" stroke="${c}" stroke-width="1"/>`;
+  return m(x, y, -1, -1) + m(x + w, y, 1, -1) + m(x, y + h, -1, 1) + m(x + w, y + h, 1, 1);
+};
+// A ruler along the bottom: a major tick and its number every `step`, minor ticks between.
+const ruler = (x0, x1, y, lo, hi, step, minor, fmt, c) => {
+  const sx = (v) => x0 + ((v - lo) / (hi - lo)) * (x1 - x0);
+  let s = `<path d="M${x0} ${y}H${x1}" stroke="${c}" stroke-width="1.5"/>`;
+  for (let v = lo; v <= hi + 1e-9; v += minor) s += `<path d="M${sx(v)} ${y}v4" stroke="${c}" stroke-width="1"/>`;
+  for (let v = lo; v <= hi + 1e-9; v += step) s += `<path d="M${sx(v)} ${y}v9" stroke="${c}" stroke-width="1.5"/><text class="ax" x="${sx(v)}" y="${y + 24}" text-anchor="middle">${fmt(v)}</text>`;
+  return s;
+};
+
+// FIG. 01, bars: what git makes solid, what it leaves behind hatched, each value at its bar's end.
+(() => {
+  const rows = [["Tracked files", "what git worktree add makes", 42, "solid"], ["node_modules/", "after pnpm install", 580, "hatch"], [".next/", "after the first build", 310, "hatch"]];
+  const x0 = 236, x1 = 690, top = 34, h = 34, gap = 22, max = 600;
+  let s = defs(BONE, NIGHT, "b") + crops(x0, top - 10, x1 - x0, rows.length * (h + gap) - gap + 20, FRAME);
+  rows.forEach(([name, note, v, fill], i) => {
+    const y = top + i * (h + gap), w = (v / max) * (x1 - x0);
+    s += `<text class="labb" x="18" y="${y + 15}">${name}</text><text class="ax" x="18" y="${y + 31}">${note}</text>`;
+    s += `<rect x="${x0}" y="${y}" width="${Math.max(w, 3)}" height="${h}" fill="${fill === "solid" ? BONE : "url(#hatch-b)"}" ${fill === "hatch" ? `stroke="${BONE}" stroke-width="1.5"` : ""}/>`;
+    s += `<text class="num" x="${x0 + w + 10}" y="${y + h - 6}" font-size="26">${v}</text>`;
+  });
+  s += ruler(x0, x1, top + rows.length * (h + gap) + 4, 0, 600, 100, 25, (v) => v, QUIET);
+  document.getElementById("bars").insertAdjacentHTML("beforeend", s);
+})();
+
+// FIG. 02, the timeline: working is solid bone, waiting on you is the hatch, idle is a hairline.
+const morning = [
+  ["api", "claude", [["w", 0, 34], ["q", 34, 41], ["w", 41, 88], ["q", 88, 129], ["w", 129, 170], ["i", 170, 180]]],
+  ["web", "codex", [["w", 5, 52], ["q", 52, 58], ["w", 58, 96], ["q", 96, 104], ["w", 104, 150], ["q", 150, 180]]],
+  ["docs", "pi", [["i", 0, 20], ["w", 20, 44], ["q", 44, 47], ["w", 47, 75], ["i", 75, 110], ["w", 110, 139], ["q", 139, 141], ["w", 141, 165], ["i", 165, 180]]],
+];
+const timeline = (id, W, ink, ground, quiet, frame, big) => {
+  const x0 = big ? 150 : 110, x1 = W - 30, top = big ? 40 : 36, h = big ? 46 : 36, gap = big ? 26 : 22;
+  const sx = (m) => x0 + (m / 180) * (x1 - x0);
+  let s = defs(ink, ground, id) + crops(x0, top - 10, x1 - x0, morning.length * (h + gap) - gap + 20, frame);
+  let longest = null;
+  morning.forEach(([task, agent, spans], r) => {
+    const y = top + r * (h + gap);
+    s += `<text class="labb" x="18" y="${y + h / 2 - 2}">${task}</text><text class="ax" x="18" y="${y + h / 2 + 14}">${agent}</text>`;
+    s += `<path d="M${x0} ${y + h / 2}H${x1}" stroke="${frame}" stroke-width="1"/>`;
+    spans.forEach(([k, a, b]) => {
+      if (k === "i") return;
+      const x = sx(a), w = sx(b) - sx(a);
+      if (k === "w") s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${ink}"/>`;
+      else s += `<rect x="${x + .75}" y="${y + .75}" width="${w - 1.5}" height="${h - 1.5}" fill="url(#hatch-${id})" stroke="${ink}" stroke-width="1.5"/>`;
+      if (k === "q" && (!longest || b - a > longest.d)) longest = { d: b - a, x: x + w / 2, y };
+    });
+  });
+  const base = top + morning.length * (h + gap) + 2;
+  s += ruler(x0, x1, base, 0, 180, 30, 10, (m) => `${9 + Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`, quiet);
+  // The callout: the longest wait, said loud.
+  const cy = top - 18;
+  s += `<path d="M${longest.x} ${longest.y}V${cy + 6}" stroke="${ink}" stroke-width="1.5"/><circle cx="${longest.x}" cy="${longest.y}" r="3" fill="${ink}"/>`;
+  s += `<text class="callout" x="${longest.x + 8}" y="${cy + 10}" ${big ? 'font-size="19"' : ""}>${longest.d} min. Nobody looked.</text>`;
+  // The key, once, at the right: two swatches, since two fills mean two things here.
+  const ky = base + 44;
+  s += `<rect x="${x1 - 260}" y="${ky - 10}" width="22" height="12" fill="${ink}"/><text class="lab" x="${x1 - 230}" y="${ky}">working</text>`;
+  s += `<rect x="${x1 - 140}" y="${ky - 10}" width="22" height="12" fill="url(#hatch-${id})" stroke="${ink}" stroke-width="1.2"/><text class="lab" x="${x1 - 110}" y="${ky}">waiting on you</text>`;
+  document.getElementById(id).insertAdjacentHTML("beforeend", s);
+};
+timeline("timeline", 760, BONE, NIGHT, QUIET, FRAME, false);
+timeline("timeline-light", 1200, NIGHT, BONE, "#5b574f", "#cfcabf", true);
+{
+  let wait = 0;
+  morning.forEach(([, , spans]) => spans.forEach(([k, a, b]) => k === "q" && (wait += b - a)));
+  document.getElementById("tl-cap").innerHTML = `<b>They waited ${Math.floor(wait / 60)} h ${wait % 60} min between them</b>, out of nine agent-hours. The longest wait was a permission prompt in a background tab.`;
+}
+
+// FIG. 04, frame time: the line, the 120 Hz budget as a road marking, the slowest frame marked.
+(() => {
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const n = 600, v = Array.from({ length: n }, (_, i) => 0.85 + rnd() * 0.3 + (i === 141 ? 1.2 : 0) + (i === 388 ? 0.9 : 0));
+  const x0 = 56, x1 = 730, y0 = 236, y1 = 30, max = 10;
+  const sx = (i) => x0 + (i / (n - 1)) * (x1 - x0), sy = (ms) => y0 - (ms / max) * (y0 - y1);
+  let s = defs(BONE, NIGHT, "f") + crops(x0, y1, x1 - x0, y0 - y1, FRAME);
+  for (let ms = 0; ms <= max; ms += 2) s += `<path d="M${x0 - 8} ${sy(ms)}h8" stroke="${QUIET}" stroke-width="1.5"/><text class="ax" x="${x0 - 14}" y="${sy(ms) + 4}" text-anchor="end">${ms}</text>`;
+  for (let ms = 1; ms < max; ms += 2) s += `<path d="M${x0 - 4} ${sy(ms)}h4" stroke="${QUIET}" stroke-width="1"/>`;
+  s += `<path d="M${x0} ${y1}V${y0}" stroke="${QUIET}" stroke-width="1.5"/>`;
+  // The budget: a band of the fine hatch above it, what the screen would drop.
+  s += `<rect x="${x0}" y="${y1}" width="${x1 - x0}" height="${sy(8.33) - y1}" fill="url(#fine-f)" opacity=".35"/>`;
+  s += `<path d="M${x0} ${sy(8.33)}H${x1}" stroke="${BONE}" stroke-width="2" stroke-dasharray="14 8"/>`;
+  s += `<text class="callout" x="${x0 + 10}" y="${sy(8.33) + 20}">8.3 ms: the 120 Hz budget</text>`;
+  s += `<path d="M${v.map((ms, i) => `${sx(i).toFixed(1)} ${sy(ms).toFixed(1)}`).join("L")}" fill="none" stroke="${BONE}" stroke-width="1.5" stroke-linejoin="round"/>`;
+  const worst = v.indexOf(Math.max(...v));
+  s += `<circle cx="${sx(worst)}" cy="${sy(v[worst])}" r="4" fill="none" stroke="${BONE}" stroke-width="1.5"/><path d="M${sx(worst)} ${sy(v[worst]) - 6}V${sy(5)}" stroke="${BONE}" stroke-width="1"/><text class="num" x="${sx(worst) + 8}" y="${sy(5) + 8}" font-size="22">${v[worst].toFixed(1)}</text><text class="ax" x="${sx(worst) + 8}" y="${sy(5) + 24}">THE SLOWEST FRAME</text>`;
+  s += ruler(x0, x1, y0, 0, 600, 100, 20, (i) => i, QUIET);
+  document.getElementById("frames").insertAdjacentHTML("beforeend", s);
+})();
+
+// FIG. 05, blocks: each GB a block, stacked per task like pallets; freed solid, kept as an outline.
+(() => {
+  const freed = [["search-index", 11], ["fix-auth", 8], ["done-timeline", 7], ["pane-names", 6], ["flag-icon", 5], ["hooks-pane", 4], ["drag-cards", 3], ["sync-quiet", 2], ["mcp-run", 1]];
+  const kept = [["board-scroll", 6], ["agent-dot", 4], ["diff-rounds", 3]];
+  const x0 = 84, base = 218, bw = 38, bh = 13, g = 3, col = 52;
+  let s = "";
+  [...freed.map((t) => [...t, true]), ...kept.map((t) => [...t, false])].forEach(([task, gb, gone], i) => {
+    const x = x0 + i * col + (gone ? 0 : 24);
+    for (let b = 0; b < gb; b++) {
+      const y = base - (b + 1) * (bh + g);
+      s += gone ? `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" fill="${BONE}"/>` : `<rect x="${x + .75}" y="${y + .75}" width="${bw - 1.5}" height="${bh - 1.5}" fill="none" stroke="${BONE}" stroke-width="1.5"/>`;
+    }
+    s += `<text class="num" x="${x + bw / 2}" y="${base - gb * (bh + g) - 8}" text-anchor="middle" font-size="17">${gb}</text>`;
+    s += `<text class="ax" transform="translate(${x + bw / 2 + 4} ${base + 14}) rotate(-45)" text-anchor="end">${task}</text>`;
+  });
+  s += `<path d="M${x0 - 8} ${base + 2}H${x0 + 9 * col - 8}" stroke="${BONE}" stroke-width="3"/><path d="M${x0 + 9 * col + 16} ${base + 2}H${x0 + 12 * col + 16}" stroke="${QUIET}" stroke-width="3"/>`;
+  s += `<text class="callout" x="${x0 + 9 * col - 14}" y="40" text-anchor="end" font-size="26">Freed 47 GB.</text>`;
+  s += `<text class="callout" x="${x0 + 12 * col + 16}" y="40" text-anchor="end" font-size="15" style="fill:${QUIET}">Kept 13.</text>`;
+  document.getElementById("blocks").insertAdjacentHTML("beforeend", s);
+})();
+</script>
+
+</body>
+</html>
