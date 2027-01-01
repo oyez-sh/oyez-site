@@ -47,6 +47,8 @@ layouts:
 
 A key oyez does not know is ignored, so a newer file still loads. A file that cannot be read falls back to the default columns, and a notice says why; `oyez check` names the file and line of each mistake. A column's menu has **Edit board.yml…**, which opens it in oyez's own editor; the board follows it as you save.
 
+Or never open it: tell your agent, from any task, "add a column for blocked tasks". It edits `board.yml`, and the board follows it the same way.
+
 ## What is a column's state?
 
 Each column is **not started**, **started**, **done** or **canceled**, and a small grey pie before its name in its header says which: an empty ring not started; a share filled started, more for each started column further along the board; full done; a ring struck through canceled.

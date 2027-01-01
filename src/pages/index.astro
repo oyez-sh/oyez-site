@@ -2,7 +2,8 @@
 // The page, top to bottom (`docs/positioning.md` §7), at full volume (oyez repo, positioning.md
 // §8, Volume): each section is its own file in src/sections. Shorter since 28 December 2026
 // (`oyez-site/a-shorter-clearer-landing-page`): the hero says what it is and what it does for
-// you; the story in two sections, the problem and its answer, then the space; a few more tricks,
+// you; the story in two sections, the problem and its answer, then the space; then changing oyez
+// by asking your agent (Foundation A, 1 January 2027); a few more tricks,
 // a grid of cells each opening its docs page (the checks among them, a section until 28 December
 // 2026), then what it doesn't do and the price; then what you shipped (pride, the story's last
 // feeling), and the close, the mantra. The questions are cut: the docs answer.
@@ -11,6 +12,7 @@ import Footer from "../components/Footer.astro";
 import Hero from "../sections/Hero.astro";
 import Problem from "../sections/Problem.astro";
 import Space from "../sections/Space.astro";
+import Asking from "../sections/Asking.astro";
 import Facts from "../sections/Facts.astro";
 import Shipped from "../sections/Shipped.astro";
 import Close from "../sections/Close.astro";
@@ -38,6 +40,7 @@ const app = {
     <Hero />
     <Problem />
     <Space />
+    <Asking />
     <Facts />
     <Shipped />
     <Close />

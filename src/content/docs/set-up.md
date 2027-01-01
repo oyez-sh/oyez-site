@@ -49,7 +49,7 @@ Without a yes from you, it never changes your repos, their `CLAUDE.md` or `AGENT
 
 It moves the task to review with a line per file it wrote, and what it could not try. Read them, change what you like (⇧⌘P opens each file), and move the task to done. The vault commits every version of its files as it goes, so there is nothing to merge.
 
-Your next task runs on what it wrote: [Your first task](/docs/first-task).
+Your next task runs on what it wrote: [Your first task](/docs/first-task). When the way you work changes, change it the same way: tell the agent in any task what you want ("run the tests when a task reaches review"), and it edits the file.
 
 ## What if I have no agent yet?
 

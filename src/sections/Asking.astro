@@ -1,0 +1,123 @@
+---
+// 6. Change oyez by asking your agent, Foundation A (`docs/positioning.md` §7; the oyez repo's
+// positioning.md, David, 1 January 2027): confidence, oyez keeping up with you, before a few
+// more tricks. Its three paragraphs as positioning says them, plain at the top (voice rule 7).
+// The name stays lowercase in the heading's capitals (voice rule 9: never OYEZ without its full
+// stop), pending David's call (§9, item 9). The picture, a task's space as the app draws it (Space.astro's parts): from a task about
+// something else, Claude Code asked for a column, its turn over and seen (a hollow ring, `done`:
+// decisions.md §7), and the board's `board.yml` open beside it, a tab of the shell's pane as
+// oyez's own editor opens it (§5). Nothing about this Mac's settings: they are not the agent's until
+// `oyez-app/agent-settings` ships.
+import Section from "../components/Section.astro";
+import Drawn from "../components/Drawn.astro";
+import Dot from "../components/Dot.astro";
+---
+
+<Section id="asking">
+  <div class="two">
+    <div class="txt">
+      <h2 class="h" data-pending="docs/positioning.md §9, item 9">
+        Change <span class="name">oyez</span> by asking your agent.
+      </h2>
+      <p class="lede">
+        Your boards, their columns, the hooks that run your tests or open a pull request when a task
+        moves on, how each task's copy of the code gets ready: it's all a few plain files in your
+        vault.
+      </p>
+      <p class="lede">
+        You never have to open them. Tell your agent what you want, from any task: "add a column for
+        blocked tasks", "run the tests when a task reaches review", "link my <code>.env</code> in
+        every new copy". It edits the files, and oyez changes on the spot.
+      </p>
+      <p class="lede">
+        That's how you get started: on day one, an agent sets oyez up for you. It's also how oyez
+        keeps up with you after that. <b>The way you work changes; oyez changes with it.</b> No
+        settings screen to hunt through.
+      </p>
+    </div>
+    <div class="stage">
+      <Drawn
+        class="asking-shot"
+        label="A task space: asked for a column for blocked tasks, Claude Code has edited the board's board.yml, open beside it with the new column."
+      >
+        <div class="win">
+          <div class="tbar">
+            <span class="lights" aria-hidden="true">
+              <i class="tl"></i>
+              <i class="tl"></i>
+              <i class="tl"></i>
+            </span>
+            <span class="secondary">web</span>
+            <span class="quiet">/</span>
+            <span>Fix token refresh race</span>
+            <span class="quiet">·</span>
+            <span class="secondary">ongoing</span>
+          </div>
+          <div class="panes">
+            <div class="pane">
+              <div class="ptabs">
+                <span class="on">
+                  <Dot state="idle" />
+                  kemi<span class="for">claude</span>
+                </span>
+                <span class="r">done</span>
+              </div>
+              <pre class="term"><span class="m">›</span> add a column for blocked tasks
+
+<span class="m">read</span>   boards/web/board.yml
+<span class="m">edit</span>   boards/web/board.yml  <span class="m">+1 −1</span>
+
+Added blocked, between ongoing and review.
+The web board shows it now.
+
+<span class="you">›</span> <i class="caret wait"></i></pre>
+            </div>
+            <div class="pane">
+              <div class="ptabs">
+                <span>doka</span>
+                <span class="on">board.yml</span>
+              </div>
+              <pre class="term"><span class="ln">1</span>columns: [todo, ongoing, blocked, review, done]
+<span class="ln">2</span>
+<span class="ln">3</span>hooks:
+<span class="ln">4</span>  on_status:
+<span class="ln">5</span>    review: ["npm test"]
+<span class="ln">6</span>    done:
+<span class="ln">7</span>      - git push -u origin HEAD
+<span class="ln">8</span>      - name: open the pull request
+<span class="ln">9</span>        cmd: gh pr create --fill</pre>
+            </div>
+          </div>
+        </div>
+      </Drawn>
+    </div>
+  </div>
+</Section>
+
+<style>
+  /* The name in running case inside the heading's capitals (voice rule 9). */
+  .h .name {
+    text-transform: none;
+  }
+
+  /* Two panes of a task's space, drawn at 960 by 372 and scaled to fit the column. */
+  .stage :global(.asking-shot) {
+    --w: 960px;
+    --h: 372px;
+    --min: 0.46;
+  }
+
+  .panes {
+    height: 330px;
+  }
+
+  /* What a pane is for, beside its handle, in grey (decisions.md §6). */
+  .for {
+    color: var(--text-secondary);
+  }
+
+  /* The caret where you type, waiting on you. */
+  .caret.wait {
+    background: var(--text);
+  }
+</style>

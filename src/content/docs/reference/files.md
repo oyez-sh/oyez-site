@@ -18,6 +18,8 @@ What is shared lives in the vault, versioned with git. What is this Mac's lives 
 | `repos.yml`                | How a task's copy of each repo is set up.                         |
 | `views.yml`                | The boards' saved views, the same for everyone.                   |
 
+Each is yours to edit, in oyez or any editor, or your agent's: ask it, from any task, and oyez follows the file as it changes.
+
 ## In the vault, this Mac's
 
 | Path                       | What it is                                                            |

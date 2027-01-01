@@ -31,6 +31,12 @@ Your vault is `~/oyez` unless you chose another folder on the first run. It is a
 
 Everything else in the folder is yours; oyez reads only what is above. [Files and folders](/docs/reference/files) lists every file oyez reads and writes.
 
+## How do I change how oyez works?
+
+Ask your agent. Your boards, their columns, the hooks that run as a task moves on, how each task's copy of the code gets ready, your views and what a new task holds are the files above, and you never have to open them. Tell the agent in any task what you want ("add a column for blocked tasks"); it edits the file, and oyez follows it as it changes.
+
+That is how a vault starts: its first task is an agent setting oyez up (see [Set up with an agent](/docs/set-up)). It is also how oyez keeps up with you after that.
+
 ## Does oyez commit for me?
 
 Yes: what changes under `boards/`, and `template.md`, `repos.yml` and `views.yml`, nothing else. Whoever changed a task (you, the app, an agent, an editor, a pull), the change is committed once the vault has held still for 5 seconds, with a message that says it: `drag-cards: review → done`. An agent's edits through its MCP tools are committed under the agent's name. Then oyez pulls and pushes in the background. See [Git and sync](/docs/concepts/sync).

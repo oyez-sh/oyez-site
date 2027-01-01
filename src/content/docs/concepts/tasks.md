@@ -67,6 +67,8 @@ Your vault's `template.md`, beside `boards/`, when it has one: `{title}` and `{s
 
 That comment is all an agent is told about how you work. It is yours to change in your template: oyez types nothing into an agent of its own accord.
 
+Tell your agent, from any task, what a new task should hold: "add a Tests section to every new task". It writes `template.md`, and the next task you make has it.
+
 ## Who is a task assigned to?
 
 Starting a task assigns it to you: a task moved into a started column from one that is not (a column whose state is started, whatever its name: `ongoing`, `in-progress`, your board's own `doing`; see [Boards and columns](/docs/concepts/boards)), with no `assignee:`, gets yours in the same write, whoever moved it, you or an agent. An assignee already there is kept, and moving a task back out leaves it as it is.

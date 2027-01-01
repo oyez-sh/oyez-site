@@ -49,3 +49,5 @@ views:
 - `boards`: the boards it shows on; without it, every board.
 
 **save as view…** writes it for you: a name, and **every board** switched on or off (off: this board's alone). Saved under a name it has already, that view shows the new filter. **Edit views.yml…** in the `▾`, and **Edit views.yml** in ⇧⌘P, open the file in oyez's own editor; a view you change there shows its new filter at once. `oyez check` names the line of a view with no name, a key a view does not have, or a board the vault lacks.
+
+Or tell your agent, from any task: "save a view of my tasks tagged web". It writes the view in `views.yml`, and the board's `▾` lists it.

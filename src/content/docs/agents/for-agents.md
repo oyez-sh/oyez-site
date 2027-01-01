@@ -69,6 +69,7 @@ Every parameter, answer and error: [MCP tools](/docs/reference/mcp-tools) and [C
 - **When the person asks you to start a task**, `create_and_start_task` creates it as `create_task` does, then starts an agent of your kind, in your profile, in its space, told `start`. Only then: else `create_task`.
 - **When the person asks to clear a task's checks**, or a failed run no longer matters because its work landed on main anyway, `clear_checks`. It answers how the run went: tell the person.
 - **Your own tasks, or a tag's**: `list_tasks` with a `query`, `@me` for the person's, `@none` for no one's, `#web` for a tag's.
+- **When the person asks to change how oyez works** ("add a column for blocked tasks", "link my `.env` in every new copy"), from any task, edit the vault's files in `$OYEZ_VAULT`: a board's `board.yml`, `repos.yml`, `views.yml` or `template.md`. oyez follows them as they change. Their formats: [Boards and columns](/docs/concepts/boards), [Hooks](/docs/automation/hooks), [Repos and worktrees](/docs/concepts/repos-and-worktrees), [Tags and views](/docs/concepts/views) and [Tasks](/docs/concepts/tasks).
 - **After editing `board.yml`, `repos.yml` or `views.yml`**, `oyez check` says whether oyez reads them as you meant.
 
 ## What happens when I move a task?

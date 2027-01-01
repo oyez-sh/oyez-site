@@ -25,6 +25,8 @@ A hook is a command as text, or a `name` and its `cmd`. Its name is how it is sa
 
 Open a board's file with a column's `···` menu, **Edit board.yml…**, or **Edit board.yml** in ⇧⌘P.
 
+Or tell your agent, from any task: "run the tests when a task reaches review". It writes the hook in `board.yml`; like any hook, it asks you before it first runs.
+
 ## When does a hook run?
 
 When a task lands in its column, whoever moved it (you, an agent, `oyez`, an editor, a pull), after the move is written: the card is in its new column at once, its dot breathing violet while its hooks run, its card saying which one and for how long (`merge into main 4s`).

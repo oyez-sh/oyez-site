@@ -46,7 +46,8 @@ juggling, what oyez is and how it does the juggling; the story is two sections (
 its answer, the space); the rest of oyez is one grid, each cell opening its docs page; what the
 docs say better (the space's notes, the FAQ) is left to them.
 
-**The order:** 1 (the hero), 2 (the problem and its answer, one section), 4 (the space); then
+**The order:** 1 (the hero), 2 (the problem and its answer, one section), 4 (the space); then 6
+(change oyez by asking your agent, a section again since 1 January 2027); then
 **a few more tricks**, a grid of eight cells (5, 14, 15, 16, 7, 17, 6, 8; six until 1 January 2027); then what it doesn't do (9) and
 the price (10), side by side; then what you shipped (12); then the close (13), the mantra. 3 and
 11 are off the page. The
@@ -174,8 +175,28 @@ could not tie to the headline). What the section said, for when it comes back:
 
 ### 6. Plain files (Foundation A)
 
-A cell of a few more tricks since 28 December 2026: Your board is a folder. Its one-line
-`git diff` (`-status: review` `+status: done`, committed by oyez, 17:52) is cut with the quarter.
+A section again since 1 January 2027 (the oyez repo's `positioning.md` Foundation A, "Change oyez
+by asking your agent", David; `oyez-web/site-change-by-asking`), after the space and before a few
+more tricks: confidence, oyez keeping up with you.
+
+- **Heading:** Change oyez by asking your agent. The name stays lowercase in the display
+  capitals (voice rule 9: never OYEZ without its full stop). **confirm** how it sets.
+- **Body**, the three paragraphs as positioning says them: Your boards, their columns, the hooks
+  that run your tests or open a pull request when a task moves on, how each task's copy of the
+  code gets ready: it's all a few plain files in your vault. / You never have to open them. Tell
+  your agent what you want, from any task: "add a column for blocked tasks", "run the tests when
+  a task reaches review", "link my `.env` in every new copy". It edits the files, and oyez changes
+  on the spot. / That's how you get started: on day one, an agent sets oyez up for you. It's also
+  how oyez keeps up with you after that. **The way you work changes; oyez changes with it.** No
+  settings screen to hunt through.
+- **Visual:** a task's space, `web / Fix token refresh race · ongoing`: at the left, `kemi claude`,
+  its turn over and seen (the hollow ring, `done`), asked for a column for blocked tasks, its
+  `edit boards/web/board.yml +1 −1`; at the right, `board.yml` open in a tab of the shell's pane,
+  `blocked` among its columns.
+- **Never** that the agent changes this Mac's Settings, until `oyez-app/agent-settings` ships.
+
+The cell stays: Your board is a folder (no lock-in, said as worth). Its one-line `git diff`
+(`-status: review` `+status: done`, committed by oyez, 17:52) is cut with the quarter.
 
 ### 7. Your agents (Foundation B)
 
@@ -337,3 +358,6 @@ David reviews (§9 here, item 8).
    it in the price's list, "Open source, MIT." (David, 1 January 2027).
 8. The in-app diff in real use (Pillar 3): once it is where David reviews before a PR, it leads
    Pillar 3's section and the video; until then, the checks do.
+9. The name in a display heading (6, "Change oyez by asking your agent."): the first heading to
+   hold it. Set for now as `CHANGE oyez BY ASKING YOUR AGENT.`, the name in running case inside
+   the capitals, so it is never OYEZ without its full stop.
