@@ -3,8 +3,8 @@
 // shows we ship (David, 28 December 2026: "something subtle"); its words then say what it does
 // now. Nothing internal or security-related goes on. The `roadmap` task (landing-page board)
 // replaces this file with one read from the oyez board's up-next column, the page kept as it is.
-// Checked against the oyez board's tasks, and what shipped against the oyez repo's tags, 29
-// December 2026.
+// Checked against the oyez board's tasks, and what shipped against the oyez repo's tags and this
+// repo's release notes, 1 January 2027 (0.7.0).
 
 export interface Coming {
   /** Its name, in Oyez Display capitals: a few words. */
@@ -41,7 +41,8 @@ export const coming: Coming[] = [
   },
   {
     name: "Tags",
-    line: "See a task's tags on its card, filter the board by one, find them with `#auth`.",
+    line: "See a task's tags on its card, and click one to show only its tasks. `#auth` finds them in go to and search.",
+    shipped: "0.6.0",
   },
   {
     name: "Boards in order",
@@ -50,7 +51,8 @@ export const coming: Coming[] = [
   },
   {
     name: "Drop files on a pane",
-    line: "Drag a file from Finder onto a terminal and its path is typed at the prompt. A screenshot goes straight to your agent.",
+    line: "Drag a file from Finder onto a terminal and its path is typed at the prompt, so a screenshot dropped on your agent's pane gives it the path.",
+    shipped: "0.5.0",
   },
   {
     name: "Links between tasks",
@@ -62,11 +64,13 @@ export const coming: Coming[] = [
   },
   {
     name: "Feedback from the app",
-    line: "Tell us what is wrong, or what you want, without leaving oyez.",
+    line: "Send feedback from the ? beside settings: it opens a GitHub issue with your oyez, macOS and Mac filled in, sent only when you submit it.",
+    shipped: "0.5.0",
   },
   {
     name: "What’s new, in a line",
-    line: "After an update, one small banner says what it brought. Click it for the notes, or close it.",
+    line: "After an update, the status bar says `new in 0.7 ↗`. Click it for the notes, or let it go.",
+    shipped: "0.6.0",
   },
   {
     name: "Sideways scrolling",
@@ -80,7 +84,23 @@ export const coming: Coming[] = [
   },
   {
     name: "One dot per agent",
-    line: "Cards show a dot for each agent on the task, up to 4. Blue is waiting on you, lime is working.",
+    line: "Cards show a dot for each agent on the task, up to 3, waiting on you first. Blue is waiting on you, lime is working.",
+    shipped: "0.5.0",
+  },
+  {
+    name: "Cards, every word whole",
+    line: "A card says what needs you first, `needs permission 3m` in blue, its title whole and its id under it. Nothing is cut with `…`.",
+    shipped: "0.7.0",
+  },
+  {
+    name: "Views of a board",
+    line: "Save a board seen your way, `mine` or `#web`, in `views.yml`, the same for everyone who opens it. ⌃1 to ⌃9 switch.",
+    shipped: "0.7.0",
+  },
+  {
+    name: "Columns with a state",
+    line: "Each column is not started, started, done or canceled, and a small pie before its name says which. Only done counts as shipped.",
+    shipped: "0.7.0",
   },
   {
     name: "Light theme",

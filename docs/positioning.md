@@ -282,8 +282,8 @@ David reviews (§9 here, item 8).
   What shipped is listed first, newest release first (David, 28 December 2026). A line
   that shipped stays, its words saying what it does now, with a quiet "Done in 0.3.0 →" to that
   release's notes (David, 28 December 2026: "something subtle but that shows we're shipping").
-  Under the list, what shipped (David, 1 January 2027): the releases counted, "7 releases in 19
-  days.", then "54 improvements since 0.1.0" (as of 1 January 2027; one line of a release's notes,
+  Under the list, what shipped (David, 1 January 2027): the releases counted, "8 releases in 19
+  days.", then "65 improvements since 0.1.0" (as of 0.7.0, 1 January 2027; one line of a release's notes,
   one improvement), the releases by day as the app's done dots, and each release newest first, its
   day, headline and how many improvements it brought. Every number is counted from the notes as the
   page is built; "What already shipped ↓", under the fine print, goes down to it.
