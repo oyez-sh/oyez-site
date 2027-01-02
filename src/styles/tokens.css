@@ -120,6 +120,7 @@
   --dot: 6px; /* DOT */
   --dot-gap: var(--space-4); /* DOT_GAP: dots side by side */
   --dot-label-gap: var(--space-8); /* STATUS_DOT_GAP: a dot and its words */
+  --pie-drop: 1px; /* PIE_DROP: a column's pie under its name's line centre, on its x-height */
   --key-height: 18px; /* KEY_HINT_HEIGHT: a key said in a chip (`⌘L`) */
   --key-pad: 5px; /* KEY_HINT_PAD_X */
 

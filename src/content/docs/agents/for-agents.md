@@ -36,25 +36,25 @@ Questions for the person go under `## Open questions`. The person's own instruct
 
 The MCP server `oyez`, which connecting your agent in Settings › Agents adds, and the `oyez` command, on every pane's `PATH`. File tools work with the app closed; live tools need the app and a pane of oyez.
 
-| MCP tool                | `oyez` command                      | Does                                                                     |
-| ----------------------- | ----------------------------------- | ------------------------------------------------------------------------ |
-| `list_boards`           | `oyez board list`                   | The boards, their columns, how many tasks each holds.                    |
-| `create_board`          | `oyez board new <name>`             | Makes a board.                                                           |
-| `list_tasks`            | `oyez task list`                    | The tasks, by column.                                                    |
-| `get_task`              | `oyez task show [<task>]`           | A task: path, fields, each section by heading.                           |
-| `create_task`           | `oyez task new <title> --board <b>` | Makes a task.                                                            |
-| `update_task`           | `oyez task move`, `oyez task edit`  | Changes its title, fields, column or board, in one write.                |
-| `run`                   |                                     | Runs a command in a pane the person can see.                             |
-| `wait_for_exit`         |                                     | How a run ended, waiting a minute at most.                               |
-| `read_pane`             |                                     | What a pane of your space shows, scrollback included.                    |
-| `open_pane`             |                                     | Opens a shell pane beside yours.                                         |
-| `close_pane`            |                                     | Closes a pane, never your own.                                           |
-| `open_space`            |                                     | Starts a task's space, without moving the person.                        |
-| `create_and_start_task` |                                     | Makes a task and starts an agent like you in it, when the person asks.   |
-| `open_file`             | `oyez open <file>`                  | Shows a file in a tab beside your pane.                                  |
-| `clear_checks`          |                                     | Forgets how a task's hooks last ran, its coral with them.                |
-|                         | `oyez send <text>`                  | Types into a task's agent and says who got it (for a hook, not for you). |
-|                         | `oyez check`                        | Says what of `board.yml` and `repos.yml` oyez cannot use as written.     |
+| MCP tool                | `oyez` command                      | Does                                                                              |
+| ----------------------- | ----------------------------------- | --------------------------------------------------------------------------------- |
+| `list_boards`           | `oyez board list`                   | The boards, their columns and each one's state, how many tasks each holds.        |
+| `create_board`          | `oyez board new <name>`             | Makes a board.                                                                    |
+| `list_tasks`            | `oyez task list [<query>]`          | The tasks, by column; a query finds them by `#tag`, `@person` and words.          |
+| `get_task`              | `oyez task show [<task>]`           | A task: path, fields, each section by heading.                                    |
+| `create_task`           | `oyez task new <title> --board <b>` | Makes a task.                                                                     |
+| `update_task`           | `oyez task move`, `oyez task edit`  | Changes its title, fields, column or board, in one write.                         |
+| `run`                   |                                     | Runs a command in a pane the person can see.                                      |
+| `wait_for_exit`         |                                     | How a run ended, waiting a minute at most.                                        |
+| `read_pane`             |                                     | What a pane of your space shows, scrollback included.                             |
+| `open_pane`             |                                     | Opens a shell pane beside yours.                                                  |
+| `close_pane`            |                                     | Closes a pane, never your own.                                                    |
+| `open_space`            |                                     | Starts a task's space, without moving the person.                                 |
+| `create_and_start_task` |                                     | Makes a task and starts an agent like you in it, when the person asks.            |
+| `open_file`             | `oyez open <file>`                  | Shows a file in a tab beside your pane.                                           |
+| `clear_checks`          |                                     | Forgets how a task's hooks last ran, its coral with them.                         |
+|                         | `oyez send <text>`                  | Types into a task's agent and says who got it (for a hook, not for you).          |
+|                         | `oyez check`                        | Says what of `board.yml`, `repos.yml` and `views.yml` oyez cannot use as written. |
 
 Every parameter, answer and error: [MCP tools](/docs/reference/mcp-tools) and [CLI commands](/docs/reference/cli).
 
@@ -64,11 +64,13 @@ Every parameter, answer and error: [MCP tools](/docs/reference/mcp-tools) and [C
 - **Then `wait_for_exit`.** It waits a minute at most and answers `still running · 2m 14s` with the last line: answer the person, then wait again. `stopped by the user after 2m 14s` was their call, not a failure.
 - **Name a pane by its handle**, four letters such as `fabu`, as `run` and `open_pane` answer and the person reads on its tab, or by its address in your task, `fix-auth/fabu`, which the person copies with ⌘L.
 - **When the person says to check the terminal**, `read_pane` with no `pane` reads the other pane of your space, or lists them.
-- **A new task**: its `title` concise but precise, 40 characters at most (a longer one is kept, and you are told). Its `id` names the work, since it becomes the branch. Its `repos` are those the work happens in: opening it makes their copies.
+- **A new task**: its `title` concise but precise, 40 characters at most (a longer one is kept, and you are told). Its `id` names the work, since it becomes the branch. Its `repos` are those the work happens in: opening it makes their copies. Its `tags` are words, the vault's own where one fits: the tool's description lists them, the most used first.
 - **When the person asks to see a file** (a plan, a config), `open_file` shows it beside your pane.
 - **When the person asks you to start a task**, `create_and_start_task` creates it as `create_task` does, then starts an agent of your kind, in your profile, in its space, told `start`. Only then: else `create_task`.
 - **When the person asks to clear a task's checks**, or a failed run no longer matters because its work landed on main anyway, `clear_checks`. It answers how the run went: tell the person.
-- **After editing `board.yml` or `repos.yml`**, `oyez check` says whether oyez reads them as you meant.
+- **Your own tasks, or a tag's**: `list_tasks` with a `query`, `@me` for the person's, `@none` for no one's, `#web` for a tag's.
+- **When the person asks to change how oyez works** ("add a column for blocked tasks", "link my `.env` in every new copy"), from any task, edit the vault's files in `$OYEZ_VAULT`: a board's `board.yml`, `repos.yml`, `views.yml` or `template.md`. oyez follows them as they change. Their formats: [Boards and columns](/docs/concepts/boards), [Hooks](/docs/automation/hooks), [Repos and worktrees](/docs/concepts/repos-and-worktrees), [Tags and views](/docs/concepts/views) and [Tasks](/docs/concepts/tasks).
+- **After editing `board.yml`, `repos.yml` or `views.yml`**, `oyez check` says whether oyez reads them as you meant.
 
 ## What happens when I move a task?
 

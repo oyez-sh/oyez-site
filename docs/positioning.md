@@ -33,8 +33,8 @@ drawing of the app, where the app draws it), coral only for failure. The page it
 language of the dot before anyone installs.
 
 **The arc: anxiety, relief, confidence, pride.** The page is one story, told in four feelings,
-then the close. Anxiety: the juggling, an agent stuck since lunch (the problem). Relief: a status
-light tells you where you are needed, and every task has its own copy of the code (the problem's
+then the close. Anxiety: the juggling, an agent stuck since lunch (the problem). Relief: the agent
+dot tells you where you are needed, and every task has its own copy of the code (the problem's
 answer, the space). Confidence: a few more tricks, the hooks on every column first. Pride: a week
 of finished work, laid out by day (what you shipped, 12: cut for a shorter page, then back, David,
 28 December 2026), just before the mantra. Every section belongs to one of the feelings; a
@@ -46,8 +46,9 @@ juggling, what oyez is and how it does the juggling; the story is two sections (
 its answer, the space); the rest of oyez is one grid, each cell opening its docs page; what the
 docs say better (the space's notes, the FAQ) is left to them.
 
-**The order:** 1 (the hero), 2 (the problem and its answer, one section), 4 (the space); then
-**a few more tricks**, a grid of six cells (5, 14, 15, 7, 6, 8); then what it doesn't do (9) and
+**The order:** 1 (the hero), 2 (the problem and its answer, one section), 4 (the space); then 6
+(change oyez by asking your agent, a section again since 1 January 2027); then
+**a few more tricks**, a grid of eight cells (5, 14, 15, 16, 7, 17, 6, 8; six until 1 January 2027); then what it doesn't do (9) and
 the price (10), side by side; then what you shipped (12); then the close (13), the mantra. 3 and
 11 are off the page. The
 numbers below keep the sections' old places.
@@ -58,14 +59,16 @@ and it'd open to other pages with more info"): the heading **A few more tricks.*
 not "oyez is also"), then two columns of cells, a hairline
 over each row, each a title in display capitals, one line, and its docs page:
 
-| Cell                                                                                                                                                                                                                                                                     | Docs page           |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
-| **Hooks on every column.** Land a task in a column and its hooks run, one line of YAML each: your tests, a push, the pull request, a deploy, a ping to your chat. One that fails takes the task back. (5; David, 28 December 2026: "not really checks, it's any script") | Hooks →             |
-| **A diff of each round.** Only what changed since you last looked. Select lines, press ⌘L, and your note goes to the agent. (14)                                                                                                                                         | Review →            |
-| **⌘-click everything.** A path, a URL, a task's id, a pane's name: whatever a terminal prints takes you there. (15)                                                                                                                                                      | Spaces and panes →  |
-| **Bring your own agent.** Claude Code, Codex and pi connect in one click; any other CLI agent with one line. Switch tomorrow; the board does not care. (7)                                                                                                               | Connecting agents → |
-| **Your board is a folder.** Every task is a markdown file in your git repository. Read it on GitHub, edit it in vim. No database to lock you in. (6)                                                                                                                     | Boards →            |
-| **Native, and fast.** Rust, drawn on the GPU with GPUI, the framework behind Zed. Not a website in a trench coat. (8)                                                                                                                                                    | none yet            |
+| Cell                                                                                                                                                                                                                                                                                                                                                                 | Docs page           |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| **Hooks on every column.** Land a task in a column and its hooks run, one line of YAML each: your tests, a push, the pull request, a deploy, a ping to your chat. Each runs in a pane of the task, where you watch. One that fails takes the task back. (5; David, 28 December 2026: "not really checks, it's any script"; where they run, Pillar 3, 1 January 2027) | Hooks →             |
+| **A diff of each round.** Only what changed since you last looked. Select lines, press ⌘L, and your note goes to the agent. (14)                                                                                                                                                                                                                                     | Review →            |
+| **⌘-click everything.** A path, a URL, a task's id, a pane's name: whatever a terminal prints takes you there. (15)                                                                                                                                                                                                                                                  | Spaces and panes →  |
+| **Find what scrolled by.** ⇧⌘F finds what any task's terminals printed, even lines an agent has since drawn over, closed spaces included. (16; Pillar 2, David, 1 January 2027)                                                                                                                                                                                      | Spaces and panes →  |
+| **Bring your own agent.** Claude Code, Codex and pi connect in one click; any other CLI agent with one line. Switch tomorrow; the board does not care. (7)                                                                                                                                                                                                           | Connecting agents → |
+| **Your board, seen your way.** Tag tasks, then save views of a board, mine or #web, in one file, the same for everyone who opens it. (17; David, 1 January 2027; the oyez repo's `positioning.md` Foundation A, tags and `views.yml`, `oyez-app/positioning-views-tags-states`)                                                                                      | Boards →            |
+| **Your board is a folder.** Every task is a markdown file in your git repository. Read it on GitHub, edit it in vim. No database to lock you in. (6)                                                                                                                                                                                                                 | Boards →            |
+| **Native, and fast.** Rust, drawn on the GPU with GPUI, the framework behind Zed. Not a website in a trench coat. (8)                                                                                                                                                                                                                                                | none yet            |
 
 ### 1. Hero
 
@@ -90,11 +93,12 @@ over each row, each a title in display capitals, one line, and its docs page:
   PR, and a third agent asks for a permission. The board is 0.7's: cards, each column's pie
   (`loop-catches-up`, 2 January 2027). The shortcuts are captioned under the window.
   No laptop frame, no gradient. The board drawn live it replaced (`HeroBoard`: three agents
-  breathe lime, one turns blue, ⇧⌘U, a task slides into review on its own) stays for reuse.
+  breathe lime, one turns blue, ⇧⌘U, a task slides into review on its own) stays for reuse,
+  redrawn with 0.7.0's cards and pies.
 - **The releases** (David, 1 January 2027, `oyez-site/latest-release-indicator`): under the loop,
   the window's whole width, every release going slowly left, newest first, each its version, day and
   headline, opening its notes. The newest says what the app's status bar says of it,
-  `oyez 0.6 is out ↗ · 1 Jan`, where it rests for a reader who turned motion off. Read from the
+  `oyez 0.7 is out ↗ · 1 Jan`, where it rests for a reader who turned motion off. Read from the
   release notes as the page is built, never typed: it says oyez is alive, and ships often.
 
 Drawn before it and dropped (28 December 2026): "Tasks. Not tabs." (the solution, which the
@@ -120,10 +124,14 @@ section). Plain words at the top of the page; keys and how it works come further
   calls oyez a Mac terminal. Then the answer: In oyez every task is a
   card, and every agent on it has a dot: lime while it works, blue when it needs you. **You see
   where you are needed at a glance.**
-- **Visual:** the answer only, beside the words: three agents on a board, each with its dot (one
-  working, lime; one waiting on you, blue; one finished, in review; its blue card says
-  `done · 12m`, a finished turn not yet seen, §7), the status bar under it. No caption (David,
-  28 December 2026).
+- **Visual:** the answer only, beside the words: three agents on a board, drawn as the app draws
+  it since 0.7.0 (`decisions.md` §6 "A card", §4 column states): each column's pie before its
+  name; a card with two agents, a dot each, the one asking permission first, blue, its card saying
+  `needs permission 12m` in blue; a card whose agent runs its tests, lime, `testing 16s`; a task
+  in review with no agent left, `+126 −1 · ✓ 2 checks`, and two not started, each taking its
+  column's pie as its dot; the status bar under it, `2 agents working · 1 waiting on you`. No
+  caption (David, 28 December 2026). It was three rows, one meta line each (`rename · done · 12m`),
+  until 0.7.0's cards.
 - **Cut** (28 December 2026): the terminal with nine tabs, the page's only "before" image (the
   words say it), and the answer's own heading, "Every agent. One glance." (`positioning.md` §9
   still titles the act with it).
@@ -143,7 +151,8 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
   its own branch, its markdown file; type `claude`, `codex` or `pi` as you always do; quit,
   reboot, come back Monday.)
 - **Visual:** a task's space, drawn as the app is since its pane handles (`decisions.md` §6, the
-  oyez repo's `mockups/oyez-pane-names`): at the left, `tamo claude` thinking, its tests run in a
+  oyez repo's `mockups/oyez-pane-names`), its title bar saying the task's column,
+  `app / Drag tasks between columns · ongoing` (since 0.5.0): at the left, `tamo claude` thinking, its tests run in a
   pane of their own (`oyez run`, `fabu, beside this one`), and `zofi pi` under it, `needs you`
   with a question; at the right, the task file, then `fabu cargo` running `cargo test · 16s`; the
   status bar under them (`1 agent working · 1 waiting on you`). No source file (David, 28
@@ -168,8 +177,42 @@ could not tie to the headline). What the section said, for when it comes back:
 
 ### 6. Plain files (Foundation A)
 
-A cell of a few more tricks since 28 December 2026: Your board is a folder. Its one-line
-`git diff` (`-status: review` `+status: done`, committed by oyez, 17:52) is cut with the quarter.
+A section again since 1 January 2027 (the oyez repo's `positioning.md` Foundation A, "Change oyez
+by asking your agent", David; `oyez-web/site-change-by-asking`), after the space and before a few
+more tricks: confidence, oyez keeping up with you.
+
+- **Heading:** Change it by asking your agent. Positioning's line without the name (David, 2
+  January 2027: `CHANGE oyez BY ASKING YOUR AGENT.` "feels broken"; in capitals the name would be
+  OYEZ without its full stop, voice rule 9). The paragraph under it says what it is.
+- **Body**, the three paragraphs as positioning says them: Your boards, their columns, the hooks
+  that run your tests or open a pull request when a task moves on, how each task's copy of the
+  code gets ready: it's all a few plain files in your vault. / You never have to open them. Tell
+  your agent what you want, from any task: "add a column for blocked tasks", "run the tests when
+  a task reaches review", "show me only my tasks". It edits the files, and oyez changes
+  on the spot. / That's how you get started: on day one, an agent sets oyez up for you. It's also
+  how oyez keeps up with you after that. **The way you work changes; oyez changes with it.** No
+  settings screen to hunt through.
+- **Layout:** the heading at the left, its three paragraphs at the right from its top, on the
+  page's 5 to 7 grid.
+- **Visual:** no window (David, 2 January 2027: a third window of the app was "a lot"; "a good
+  idea to show examples"; "look at the whole website"). Under the words, three asks across the
+  width, as the brand's boards set columns, each on a hairline, going from plain to technical as
+  it goes down, their rows lined up: the ask as a prompt you sent, not a title (David's note),
+  your words as typed, lowercase, in mono, in a prompt's frame, `›` before and `↵` after, quiet;
+  the file and the lines it wrote, in mono; and a piece of the app as it then is, in its frame, no
+  window around it. No agent or task named over them (David: noise).
+  - `add a column for blocked tasks`: `boards/web/board.yml`, the board with `blocked 0` between
+    ongoing and review.
+  - `run the tests when a task reaches review`: `boards/web/board.yml`, a card in review, "Drag
+    tasks", its dot violet, `npm test 4s`.
+  - `show me only my tasks`: `views.yml`, the board in the view, `web / mine ▾  2 of 9 tasks`. It
+    replaced `link my .env in every new copy` (David: "hard to understand on the landing", a pain
+    that is clear for worktrees); the words above say it too, as positioning does since the same day.
+    Stacked on a tablet or a phone.
+- **Never** that the agent changes this Mac's Settings, until `oyez-app/agent-settings` ships.
+
+The cell stays: Your board is a folder (no lock-in, said as worth). Its one-line `git diff`
+(`-status: review` `+status: done`, committed by oyez, 17:52) is cut with the quarter.
 
 ### 7. Your agents (Foundation B)
 
@@ -197,8 +240,8 @@ A cell of a few more tricks since 28 December 2026, without numbers (David, 26 D
 
 - **Heading:** Free for individuals.
 - **Beside it**, a line each (David, 11 December 2026: the price said once): Every feature in the
-  app. Sync through your own git remote. Any number of boards and agents. No account, no credit
-  card. We don't want your email either. Nothing about teams (nothing is said until there is something to say; a paid plan may
+  app. Sync through your own git remote. Any number of boards and agents. Open source, MIT (the oyez repo's
+  `positioning.md` §6; on the page since 1 January 2027). No account, no credit card. We don't want your email either. Nothing about teams (nothing is said until there is something to say; a paid plan may
   come with a feature that needs one). **confirm** the exact words (L0 call 3).
 
 ### 11. FAQ
@@ -221,7 +264,8 @@ cloud-agent questions are cut; how Connect handles an agent's config belongs to 
 - **Where is my data?** In markdown files on your disk, synced through your own git remote. No
   tracking: the one thing oyez sends is its version, once a day, with the update check.
 - **Linux? Windows?** Mac first. Linux later.
-- **Is it open source?** Not on the page until L0 call 4 answers it.
+- **Is it open source?** Yes, under MIT, since 0.4.0 (the oyez repo's `positioning.md` §6, David,
+  29 December 2026: said as "open source, MIT", never as a promise about what stays free).
 
 How to say the name is not a question (David: "we're too cool"): the foot's address says
 it, `oyez.sh – Oh, Yeah.`
@@ -258,8 +302,10 @@ David reviews (§9 here, item 8).
 - **Button:** Download for Mac, large, and the install command beside it (the page's only other
   blue).
 - **Footer:** the wordmark, `OYEZ.`, across the whole width; under a bone rule, the page's
-  sections; GitHub, Changelog, @oyez (pending L0 calls 1 and 4, L9); oyez.sh,
-  Made in Saint-Ouen, bisous. © 2026. No tagline. The address reads `oyez.sh – Oh, Yeah.`
+  sections; elsewhere, GitHub (the app's repo, `github.com/oyez-sh/oyez`, public under MIT since
+  0.4.0) and Releases (its releases on GitHub), no social handle until there is one (David, 29
+  December 2026; `src/site.ts`); oyez.sh, Made in Saint-Ouen, bisous. © 2026. No tagline. The
+  address reads `oyez.sh – Oh, Yeah.`
 
 ---
 
@@ -278,8 +324,8 @@ David reviews (§9 here, item 8).
   What shipped is listed first, newest release first (David, 28 December 2026). A line
   that shipped stays, its words saying what it does now, with a quiet "Done in 0.3.0 →" to that
   release's notes (David, 28 December 2026: "something subtle but that shows we're shipping").
-  Under the list, what shipped (David, 1 January 2027): the releases counted, "7 releases in 19
-  days.", then "54 improvements since 0.1.0" (as of 1 January 2027; one line of a release's notes,
+  Under the list, what shipped (David, 1 January 2027): the releases counted, "8 releases in 19
+  days.", then "65 improvements since 0.1.0" (as of 0.7.0, 1 January 2027; one line of a release's notes,
   one improvement), the releases by day as the app's done dots, and each release newest first, its
   day, headline and how many improvements it brought. Every number is counted from the notes as the
   page is built; "What already shipped ↓", under the fine print, goes down to it.
@@ -323,6 +369,10 @@ David reviews (§9 here, item 8).
    just say it's fast"). The page says native and fast, with no number and no Mac to confirm.
 5. Whether to name competitors anywhere, and each claim about them checked.
 6. Agent logos (trademark use) or names in type only. Recommendation: type only.
-7. Open source or not, for the FAQ.
+7. ~~Open source or not, for the FAQ~~: answered (the oyez repo's `positioning.md` §6, David, 29
+   December 2026): open source, under MIT, at `github.com/oyez-sh/oyez` since 0.4.0. The page says
+   it in the price's list, "Open source, MIT." (David, 1 January 2027).
 8. The in-app diff in real use (Pillar 3): once it is where David reviews before a PR, it leads
    Pillar 3's section and the video; until then, the checks do.
+9. ~~The name in a display heading~~: answered (David, 2 January 2027): never. The lowercase
+   name in capitals "feels broken", so section 6's heading is "Change it by asking your agent."

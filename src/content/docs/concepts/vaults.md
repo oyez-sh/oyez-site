@@ -19,20 +19,27 @@ Your vault is `~/oyez` unless you chose another folder on the first run. It is a
     ideas/
   template.md            what a new task looks like (optional)
   repos.yml              how a task's copy of each repo is set up (optional)
+  views.yml              the boards' saved views, shared (optional)
   work/                  your tasks' folders and worktrees: this Mac's, never in git
   .oyez/                 this Mac's state for the vault: never in git
 ```
 
 - `boards/` holds one folder per board, and every markdown file in a board is a task. See [Boards and columns](/docs/concepts/boards) and [Tasks](/docs/concepts/tasks).
-- `template.md` and `repos.yml` are shared with the vault, and versioned. ⇧⌘P has **Edit repos.yml**.
+- `template.md`, `repos.yml` and `views.yml` are shared with the vault, and versioned. ⇧⌘P has **Edit repos.yml** and **Edit views.yml**. See [Tags and views](/docs/concepts/views).
 - `work/` is where each task's copies of its repos live (see [Repos and worktrees](/docs/concepts/repos-and-worktrees)). It ignores itself in git.
 - `.oyez/` keeps what is this Mac's: each space's layout, the hooks you trusted, the checks as they last ran. It carries its own `.gitignore`.
 
 Everything else in the folder is yours; oyez reads only what is above. [Files and folders](/docs/reference/files) lists every file oyez reads and writes.
 
+## How do I change how oyez works?
+
+Ask your agent. Your boards, their columns, the hooks that run as a task moves on, how each task's copy of the code gets ready, your views and what a new task holds are the files above, and you never have to open them. Tell the agent in any task what you want ("add a column for blocked tasks"); it edits the file, and oyez follows it as it changes.
+
+That is how a vault starts: its first task is an agent setting oyez up (see [Set up with an agent](/docs/set-up)). It is also how oyez keeps up with you after that.
+
 ## Does oyez commit for me?
 
-Yes, under `boards/`, and only there. Whoever changed a task (you, the app, an agent, an editor, a pull), the change is committed once the vault has held still for 5 seconds, with a message that says it: `drag-cards: review → done`. An agent's edits through its MCP tools are committed under the agent's name. Then oyez pulls and pushes in the background. See [Git and sync](/docs/concepts/sync).
+Yes: what changes under `boards/`, and `template.md`, `repos.yml` and `views.yml`, nothing else. Whoever changed a task (you, the app, an agent, an editor, a pull), the change is committed once the vault has held still for 5 seconds, with a message that says it: `drag-cards: review → done`. An agent's edits through its MCP tools are committed under the agent's name. Then oyez pulls and pushes in the background. See [Git and sync](/docs/concepts/sync).
 
 ## Where does oyez look for the vault?
 

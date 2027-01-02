@@ -55,11 +55,13 @@ Then it names, at most five, the small files your checkout has that git ignores 
 - **Edit repos.yml** in ⇧⌘P opens the file in oyez's own editor.
 - `oyez check` says what of it oyez cannot use as written (a key that names no repo, commands not under `setup:`), with its line.
 
+Or tell your agent, from any task: "link my `.env` in every new copy". It writes the line in `repos.yml`, and every copy made after it is set up with it.
+
 Setup commands run in the copy as hooks run (zsh with your login shell's environment, stopping at their first failed line), with `MAIN_CHECKOUT` (this Mac's clone) and `REPO` (the repo's name). oyez never links or copies a file you have not named.
 
 ## What happens to a copy once its task is done?
 
-It goes, once its work has landed, to keep the disk light: a copy of a task in its board's last column is removed when it holds nothing uncommitted and its branch's work is on the default branch (merged, rebased or squashed), as this Mac's clone knows it. oyez checks a minute after launch, then once a day, and the status bar says what it freed: `freed 47 GB from 9 merged tasks' copies`.
+It goes, once its work has landed, to keep the disk light: a copy of a task in a finished column of its board (done or canceled, see [Boards and columns](/docs/concepts/boards)) is removed when it holds nothing uncommitted and its branch's work is on the default branch (merged, rebased or squashed), as this Mac's clone knows it. oyez checks a minute after launch, then once a day, and the status bar says what it freed: `freed 47 GB from 9 merged tasks' copies`.
 
 Its branch stays. Opening the task again makes the copy again, runs its setup, and an agent resumes in the same folder. A copy with any doubt about it (work not committed, a branch not merged, its space open) is kept.
 

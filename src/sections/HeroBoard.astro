@@ -1,8 +1,10 @@
 ---
 // The hero's picture until the loop took its place (components/Loop.astro, David, 12 December
 // 2026), kept for reuse: the board, drawn in HTML at 1280 px and playing (hero-board.ts), as the
-// mockup draws it (oyez-landing, David, 10 December 2026). Its first moment is drawn here, so the page
-// shows it before any script runs and nothing shifts when it starts to play.
+// mockup draws it (oyez-landing, David, 10 December 2026), its columns and cards as the app draws
+// them since 0.7.0 (components/card.ts: each column's pie, a card's id on its own line, what it is
+// doing only when something is). Its first moment is drawn here, so the page shows it before any
+// script runs and nothing shifts when it starts to play.
 import Drawn from "../components/Drawn.astro";
 import "../styles/dot.css";
 import { board, first, sidebar, status } from "./hero-board";
@@ -12,7 +14,7 @@ const state = first();
 
 <Drawn
   class="hero-shot"
-  label="A board in oyez. Three agents work, their dots breathing lime. One turns blue: it needs permission. A macOS banner appears, the status bar reads 2 agents working, 1 waiting on you, and one key takes you there."
+  label="A board in oyez. Three agents work, their dots breathing lime. One turns blue: it needs permission. A macOS banner appears, the status bar reads 2 agents working, 2 waiting on you (one on another board, infra), and one key takes you there."
 >
   <div class="win hero-board">
     <div class="tbar">
@@ -67,13 +69,13 @@ const state = first();
             <span class="ds" id="sdots" set:html={sidebar(state)} />
           </span>
           <span class="b">website</span>
-          <span class="b">infra</span>
           <span class="b">
-            experiments
+            infra
             <span class="ds">
-              <i class="dot idle"></i>
+              <i class="dot waiting"></i>
             </span>
           </span>
+          <span class="b">experiments</span>
         </nav>
       </aside>
       <div class="main">
@@ -152,7 +154,7 @@ const state = first();
         setTimeout(() => key?.classList.remove("press"), 380);
         return;
       }
-      if (step.columns || step.dots || step.metas || step.working !== undefined) {
+      if (step.columns || step.dots || step.lines || step.working !== undefined) {
         state = apply(state, step);
         render(step.flash);
       }
@@ -177,10 +179,11 @@ const state = first();
 </script>
 
 <style is:global>
-  /* The drawing's own measures: the app's window at 1280 by 570, as the mockup draws it. */
+  /* The drawing's own measures: the app's window at 1280 px, as tall as its done column's 8 newest
+     cards and `27 more` need. */
   .hero-shot {
     --w: 1280px;
-    --h: 570px;
+    --h: 736px;
     --min: 0.7;
     margin-top: clamp(48px, 6vw, 80px);
   }
@@ -188,6 +191,8 @@ const state = first();
   /* A window of the app (drawing.css `.win`), its banner placed over it. */
   .hero-board {
     position: relative;
+    display: flex;
+    flex-direction: column;
     height: 100%;
   }
 
@@ -203,14 +208,15 @@ const state = first();
 
   .hero-board .body {
     display: flex;
-    min-height: 520px;
+    flex: 1;
+    min-height: 0;
   }
 
   .hero-board .side {
     display: flex;
     flex: none;
     flex-direction: column;
-    width: 224px;
+    width: 200px;
     border-right: var(--hairline-width) solid var(--hairline);
   }
 
@@ -262,66 +268,11 @@ const state = first();
     grid-template-columns: repeat(4, 1fr);
     gap: 32px;
     align-items: start;
-    padding: 24px 40px 40px;
+    padding: 24px 48px 48px;
   }
 
-  .hero-board .ch {
-    display: flex;
-    gap: 8px;
-    padding-bottom: 8px;
-    border-bottom: var(--hairline-width) solid var(--hairline);
-    color: var(--text-secondary);
-    font-size: 12px;
-    line-height: 18px;
-  }
-
-  .hero-board .card {
-    display: grid;
-    grid-template-columns: 6px minmax(0, 1fr);
-    column-gap: 10px;
-    row-gap: 4px;
-    padding: 12px 0;
-    border-bottom: var(--hairline-width) solid var(--hairline);
-    background: var(--ground);
-    font-size: 12px;
-  }
-
-  .hero-board .card .dot {
-    margin-top: 6px;
-  }
-
-  .hero-board .card .t {
-    display: -webkit-box;
-    overflow: hidden;
-    color: var(--text);
-    font-weight: 600;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-
-  .hero-board .card .m {
-    grid-column: 2;
-    overflow: hidden;
-    color: var(--text-secondary);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .hero-board .card .m .w {
-    color: var(--text);
-  }
-
-  .hero-board .card .m .q {
-    color: var(--you);
-  }
-
-  .hero-board .card.dn {
-    padding: 10px 0;
-  }
-
-  .hero-board .card.dn .t {
-    color: var(--text-secondary);
-    font-weight: 400;
+  .hero-board .sbar {
+    padding: 8px 48px;
   }
 
   .hero-board .card.flash {

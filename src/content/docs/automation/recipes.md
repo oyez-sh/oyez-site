@@ -51,7 +51,7 @@ hooks:
             git merge --no-edit main || { git merge --abort; exit 1; }
             cargo test
           done
-          echo "main kept moving: sign off again" >&2
+          echo "main kept moving: move it to done again" >&2
           exit 1
       - name: push
         cmd: git -C "$(git worktree list | head -1 | cut -d' ' -f1)" push
