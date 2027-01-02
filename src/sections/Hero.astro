@@ -51,6 +51,12 @@ import { fine } from "../site";
     padding-bottom: clamp(16px, 2vw, 32px);
   }
 
+  /* The section under the releases' band comes up closer than a section's space, half of
+     --section-top (David, 2 January 2027: less gap between the band and "Which tab was it?"). */
+  .hero + :global(.s) {
+    padding-top: calc(var(--section-top) / 2);
+  }
+
   /* An act's step under the close's: two sentences, each its own line or two (David, 28 December
    * 2026: the hero's headline grew from four words to two sentences). */
   h1 {
