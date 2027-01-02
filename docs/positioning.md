@@ -85,8 +85,10 @@ over each row, each a title in display capitals, one line, and its docs page:
   (L0 call 2, made: David, 13 December 2026); **confirm** the price line (L0 call 3).
 - **Visual** (David, 12 December 2026): the loop, thirty seconds of the app recorded as it runs
   (`docs/video/script.md`): five agents at work; one asks before a migration, ⇧⌘U, `yes`, it
-  carries on; another fixes its test, writes its summary and moves its own task to review; it is
-  opened, then moved to done while its checks run. The shortcuts are captioned under the window.
+  carries on; another fixes its test, writes its summary and moves its own task to review, where
+  its checks run on its card; it is opened, then moved to done while its hooks push it and open its
+  PR, and a third agent asks for a permission. The board is 0.7's: cards, each column's pie
+  (`loop-catches-up`, 2 January 2027). The shortcuts are captioned under the window.
   No laptop frame, no gradient. The board drawn live it replaced (`HeroBoard`: three agents
   breathe lime, one turns blue, ⇧⌘U, a task slides into review on its own) stays for reuse.
 - **The releases** (David, 1 January 2027, `oyez-site/latest-release-indicator`): under the loop,
