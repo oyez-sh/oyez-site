@@ -32,13 +32,56 @@ Or tell your agent, from any task: "run the tests when a task reaches review". I
 When a task lands in its column, whoever moved it (you, an agent, `oyez`, an editor, a pull), after the move is written: the card is in its new column at once, its dot breathing violet while its hooks run, its card saying which one and for how long (`merge into main 4s`).
 
 - In order, hook by hook. The first that fails stops the rest.
-- Once per repo of the task, in its copy (made first if it is not there yet), with `REPO` set; once in the task's folder when it has no repo.
+- Once per repo of the task, in its copy (made first if it is not there yet), with `REPO` set; once in the task's folder when it has no repo. A hook can say otherwise (below).
 - In zsh, macOS's own, whatever your shell: a board's hooks mean the same on every Mac. With your login shell's environment, so your `PATH`, and the task's (see [Environment](/docs/agents/environment)).
 - Each stops at its first failed line, and fails (below).
 - Each stopped, and failed, after 10 minutes: a hook is a command that finishes. A server belongs in a pane.
 - Only the last 40 lines of its output are kept as text, for the checks and the agent; its pane shows all of it as it runs.
 
 A task moved to another board runs no column's hooks: filing a task is not moving its work on.
+
+## Where, and for which tasks, does a hook run?
+
+Where it says, with three keys, each optional:
+
+- `in:` a repo, or a list of them, by address as `repos.yml` writes it: only in those repos' copies. A task in none of them skips the hook.
+- `once: true`: one time, in the task's folder (`TASK_DIR`), with no `REPO`, whatever repos the task has, none included. For what is about the task, not its code: a message, a question to the agent.
+- `tags:` a list: only for tasks with one of those tags, in any case. It says whether the hook runs; `in:` or `once:` say where.
+
+```yaml
+done:
+  - name: check
+    in: github.com/acme/api # only in this repo's copy
+    cmd: cargo test
+  - name: build the site
+    in: [github.com/acme/site]
+    cmd: pnpm build
+  - name: land on main # none of the keys: every repo
+    cmd: git -C "$(git worktree list | head -1 | cut -d' ' -f1)" merge --ff-only "$TASK_BRANCH"
+  - name: publish
+    tags: [release] # only for tasks tagged release
+    in: github.com/acme/api
+    cmd: cargo publish
+  - name: tell my phone # last: said only once it all passed
+    once: true
+    cmd: curl -fsS -d "$TASK_ID is done" "ntfy.sh/$NTFY_TOPIC"
+```
+
+For one move of a task:
+
+| The hook says             | Task in api + site | Task in site only |
+| ------------------------- | ------------------ | ----------------- |
+| nothing                   | 2 times            | 1 time            |
+| `in: github.com/acme/api` | 1 time             | skipped           |
+| `once: true`              | 1 time             | 1 time            |
+
+Write tags without `#`: in YAML, `tags: #release` is a comment. oyez says so rather than run the hook for every task.
+
+A hook a task skips is not a failure. Its run's pane says it in its place, `▍ publish · skipped: not tagged release`, and an agent's answer to its move names it; nothing shows in the status bar.
+
+Once is once per move, not once ever: a task that lands in the column again runs its hooks again. So put a hook that tells something last. The first failure stops the rest, so it is said only when everything before it passed.
+
+The order stays hook by hook, each in all its places before the next: every repo's check runs before any repo lands. `in:` and `once:` together is one or the other; `oyez check` says it, and any `in:` naming a repo `repos.yml` does not list, with its line. An oyez from before these keys leaves a hook that uses one out, and says so: a board that uses them wants every Mac that shares it up to date.
 
 ## Where do I watch them run?
 
@@ -79,7 +122,7 @@ Hooks are zsh, whatever your login shell (fish too). One that needs another shel
 
 Not the first time. Before a hook runs, oyez asks: the move (`Moved to done`), the task, `hook 2 of 3 · from board.yml`, the hook's name and its whole command as code, and what a failure would do (`If it fails, the task goes back to review and the rest don't run.`). **Run** (⌘↵), **Cancel**, or **Don't ask again for this hook**.
 
-Trust is per hook: its board, its column and its command exactly, kept on this Mac. A hook whose command changes, or one a pull brings, asks again. Settings › Boards › Confirm before hooks run, off, lets them all run without asking.
+Trust is per hook: its board, its column and the hook exactly, its command and where and for which tasks it runs (`in:`, `once:`, `tags:`, said after `from board.yml`), kept on this Mac. A hook whose command or keys change, or one a pull brings, asks again. Settings › Boards › Confirm before hooks run, off, lets them all run without asking.
 
 Cancel leaves the task where it moved, the rest not run: `1 of 2 checks ran`. A confirmation for a move an agent made comes up without taking your keyboard, so an Enter meant for a terminal never answers it.
 
