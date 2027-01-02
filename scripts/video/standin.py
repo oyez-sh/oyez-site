@@ -138,8 +138,18 @@ def pnpm(args: list[str]) -> None:
             say(f" ✓ {name} ({count} tests) {count * 7}ms", pause=0.25)
         say(" ✓ 11 more files (22 tests)", "", " Test Files  14 passed (14)", "      Tests  41 passed (41)", "   Duration  1.62s")
     elif args == ["typecheck"]:
+        # Review's first check: it and e2e end before the task's space opens (beats.py).
         pnpm_header("typecheck", "tsc --noEmit")
-        time.sleep(30)
+        time.sleep(1.0)
+    elif args == ["e2e"]:
+        pnpm_header("e2e", "playwright test")
+        # Short lines: the pane is half the space, and a wrapped line reads as noise.
+        say("Running 6 tests using 4 workers\n")
+        tests = ["checkout.spec.ts:4 › shows the cart's total", "checkout.spec.ts:11 › asks for a card", "login.spec.ts:3 › signs in", "login.spec.ts:9 › refuses a short password", "settings.spec.ts:5 › saves a name", "invite.spec.ts:7 › copies a link"]
+        for n, name in enumerate(tests, 1):
+            print(f"  ✓ {n} {name} ({0.8 + (n % 5) / 10:.1f}s)", flush=True)
+            time.sleep(0.15)
+        say("", "  6 passed (4.1s)")
 
 
 def gh(args: list[str]) -> None:
@@ -178,19 +188,33 @@ def claude(args: list[str]) -> None:
     def status(*words: str) -> None:
         subprocess.run(["oyez", "status", *words, "--harness", "claude", "--session", session], check=False)
 
-    print("╭───────────────────────────────────────╮")
-    print("│ ✻ Claude Code                          │")
-    print("╰───────────────────────────────────────╯\n")
+    # No imitation of Claude Code's screen: its pane is never on camera, and only says what it runs.
+    # Rate-limit /api/login's asks for a permission on its beat, and waits on you from then.
+    asks = t0() + beats.RATE_LIMIT_ASKS if task == "rate-limit-login" else None
+
+    def work(seconds: float) -> bool:
+        """Its step's time, or until it asks: whether it asked."""
+        if asks is not None and time.time() + seconds >= asks:
+            time.sleep(max(asks - time.time(), 0))
+            return True
+        time.sleep(seconds)
+        return False
+
     status("working", "--turn")
     for doing, command, seconds in CLAUDE[task] * 4:
         if doing == "running":
             print(f"⏺ Bash({command})", flush=True)
             status("running", "--command", command)
-            time.sleep(seconds)
+            asked = work(seconds)
             status("working", "--ended", command, "--exit", "0", "--duration-ms", str(seconds * 1000))
         else:
             status("working")
-            time.sleep(seconds)
+            asked = work(seconds)
+        if asked:
+            print("⏺ Bash(pnpm db:seed --env test)", flush=True)
+            status("waiting", "--message", "Claude needs your permission to use Bash")
+            time.sleep(900)
+            return
 
 
 def main() -> None:

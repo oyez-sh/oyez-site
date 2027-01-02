@@ -106,14 +106,10 @@ func place(pid: pid_t, frame: CGRect) -> Bool {
 
 // Brings the app to the front through Accessibility, which works whoever is in front (macOS
 // lets an app take the front only when the one there yields), and says whether it is there.
+// The app in front, as the workspace says it: no Accessibility needed, so OyezTake controls only
+// the demo's oyez (macOS 27, System & App Protection Override, Choose Apps), never the whole Mac.
 func focused() -> pid_t? {
-    var app: CFTypeRef?
-    guard AXUIElementCopyAttributeValue(AXUIElementCreateSystemWide(), kAXFocusedApplicationAttribute as CFString, &app) == .success,
-        let element = app
-    else { return nil }
-    var pid: pid_t = 0
-    AXUIElementGetPid(element as! AXUIElement, &pid)
-    return pid
+    NSWorkspace.shared.frontmostApplication?.processIdentifier
 }
 
 func front(_ pid: pid_t) async -> Bool {
@@ -187,18 +183,15 @@ func run(_ plan: Plan) async {
         log("needs Accessibility")
         return
     }
-    // macOS shows its Screen Recording request only when asked outright.
-    if !CGPreflightScreenCaptureAccess() {
-        CGRequestScreenCaptureAccess()
-        log("needs Screen Recording: asked")
-        try? await Task.sleep(nanoseconds: 1_000_000_000)
-        return
-    }
+    // Screen Recording, as ScreenCaptureKit finds it (macOS 27's preflight can say no to a grant
+    // it has); refused, macOS shows its request only when asked outright.
     let content: SCShareableContent
     do {
         content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
     } catch {
-        log("needs Screen Recording: \(error.localizedDescription)")
+        CGRequestScreenCaptureAccess()
+        log("needs Screen Recording: asked (\(error.localizedDescription))")
+        try? await Task.sleep(nanoseconds: 1_000_000_000)
         return
     }
     guard let screen = NSScreen.main, let display = content.displays.first(where: { $0.displayID == CGMainDisplayID() })

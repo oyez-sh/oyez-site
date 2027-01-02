@@ -24,7 +24,11 @@ CODE = HOME / "code" / "web"
 REMOTE = WORLD / "remote" / "web.git"
 TAKE = WORLD / "take"
 SUPPORT = HOME / "Library" / "Application Support" / "oyez"
-OYEZ = "/Applications/oyez.app/Contents/MacOS/oyez"
+# The released oyez the take records, the one OyezTake is allowed to control (System & App
+# Protection Override names the app where it was chosen): take.py records nothing else.
+RELEASE = "v0.7.0"
+APP_BUNDLE = Path("/Applications/oyez.app")
+OYEZ = str(APP_BUNDLE / "Contents/MacOS/oyez")
 MODEL_PORT = 8765
 ADDRESS = "github.com/acme/web"
 ME = "xd4v"
@@ -285,15 +289,39 @@ def make_repo() -> None:
 BOARD_YML = """columns: [todo, ongoing, review, done]
 hooks:
   on_status:
-    # Landing in done: the tests, then the branch pushed and its pull request opened.
+    # Landing in review: the checks.
+    review:
+    - name: typecheck
+      cmd: pnpm typecheck
+    - name: e2e
+      cmd: pnpm e2e
+    # Landing in done: the branch pushed and its pull request opened.
     done:
-    - name: test
-      cmd: pnpm test
     - name: push
       cmd: git push -u origin HEAD
     - name: open PR
       cmd: gh pr create --fill
 """
+
+# The vault's views: the board's title says `all tasks ▾`, a board with views and none shown.
+VIEWS_YML = """views:
+  - name: mine
+    show: "@me"
+  - name: billing
+    show: "#billing"
+"""
+
+# Each task's tags, as a team's board has them.
+TAGS = {
+    "invite-links": ["auth"],
+    "stripe-retries": ["billing"],
+    "csv-export": ["billing"],
+    "rate-limit-login": ["auth"],
+    "flaky-checkout": ["ci"],
+    "uuid-users": ["db"],
+    "dark-settings": ["ui"],
+    "empty-state": ["ui"],
+}
 
 # (id, title, status, assignee, how long ago it last changed, its spec)
 WEB = [
@@ -336,6 +364,10 @@ DOCS = [
     ("changelog-dec", "December changelog", "done", "mira-o", 3 * DAY, ""),
 ]
 
+# The space the window opens on, whose pane starts the take (take.py's ORDER starts with it): a
+# task in todo, a shell at its prompt and no agent, so nothing staged shows while the agents start.
+FIRST = "docs-search"
+
 REPO_OF = {"web": ADDRESS, "api": "github.com/acme/api", "docs": "github.com/acme/docs"}
 
 
@@ -345,6 +377,8 @@ def task_file(board: str, task: tuple) -> str:
     lines = ["---", f"status: {status}", f"created: {created}", f"repos: [{REPO_OF[board]}]"]
     if assignee:
         lines.append(f"assignee: {assignee}")
+    if id_ in TAGS:
+        lines.append(f"tags: [{', '.join(TAGS[id_])}]")
     lines += ["---", "", f"# {title}", "", "## Spec", spec, "", "## Implementation", IMPLEMENTATION_NOTE, "", "## Open questions"]
     return "\n".join(lines) + "\n"
 
@@ -352,15 +386,29 @@ def task_file(board: str, task: tuple) -> str:
 def make_vault() -> None:
     write(VAULT / ".gitignore", ".oyez/\nwork/\n")
     write(VAULT / "repos.yml", f"{ADDRESS}:\n")
+    write(VAULT / "views.yml", VIEWS_YML)
     git(VAULT, "init", "-q", "-b", "main")
     write(VAULT / "boards/web/board.yml", BOARD_YML, ago=10 * DAY)
     for board, tasks in (("web", WEB), ("api", API), ("docs", DOCS)):
         for task in tasks:
             write(VAULT / "boards" / board / f"{task[0]}.md", task_file(board, task), ago=task[4])
-    # The window opens on web, as the app saves where a window was (else it shows the first board).
-    write(VAULT / ".oyez/windows.json", json.dumps({"schema": 1, "windows": [{"board": "web"}]}) + "\n")
+    # The window opens on the first agent's space, as the app saves where a window was: its pane
+    # hands the take its secret (make_home), and the take goes to the board before T0.
+    write(VAULT / ".oyez/windows.json", json.dumps({"schema": 1, "windows": [{"space": FIRST}]}) + "\n")
     git(VAULT, "add", ".")
     git(VAULT, "commit", "-q", "-m", "acme: the boards", when=NOW - 10 * DAY, who=PEOPLE[ME])
+    # The task in review: its copy as oyez makes it, on its branch, and its checks passed when it
+    # landed there, so its card says its code and its checks.
+    git(CODE, "worktree", "add", "-q", str(VAULT / "work/web/empty-state/web"), "task/empty-state")
+    landed = int(NOW - 2 * HOUR)
+    checks = {
+        "schema": 1,
+        "column": "review",
+        "at": landed,
+        "checks": [{"title": "typecheck", "state": "passed"}, {"title": "e2e", "state": "passed", "said": "6 passed"}],
+        "back_in": None,
+    }
+    write(VAULT / ".oyez/checks/empty-state.json", json.dumps(checks) + "\n")
     # Each file keeps the time it last changed: the card's age, and the column's order.
     for board, tasks in (("web", WEB), ("api", API), ("docs", DOCS)):
         for task in tasks:
@@ -414,9 +462,14 @@ def make_home() -> None:
     # panes this folder as ZDOTDIR (take.py), and here HOME comes back to the world's.
     zshenv = f'export HOME="{HOME}"\nexport PATH="{path}"\nexport DEMO_WORLD="{WORLD}"\nexport ANTHROPIC_API_KEY=demo\n'
     write(HOME / ".zshenv", zshenv)
-    # A plain prompt, then the pane's agent, if the take gave it one.
+    # A plain prompt; the first pane's secret handed to the take, which opens the other spaces
+    # with it (the app's socket starts a space only for one of its panes, decisions.md §10); then
+    # the pane's agent, if the take gave it one.
     zshrc = """PROMPT='%F{8}%~%f %# '
 setopt no_beep
+if [[ -n $OYEZ_SECRET && ! -f $DEMO_WORLD/take/secret ]]; then
+  print -r -- $OYEZ_SECRET > $DEMO_WORLD/take/secret
+fi
 if [[ -n $TASK_ID && -f $DEMO_WORLD/take/agents/$TASK_ID ]]; then
   source $DEMO_WORLD/take/agents/$TASK_ID
 fi
@@ -451,6 +504,8 @@ fi
     extension = extension.replace(
         extension.split("const RESUME = ", 1)[1].split("\n", 1)[0], '"pi --session {session}";'
     )
+    # It reports through the recorded oyez.
+    extension = extension.replace('"/Applications/oyez.app/Contents/MacOS/oyez"', json.dumps(OYEZ))
     write(agent / "extensions/oyez.ts", extension)
     trusted = {str(VAULT / "work/web" / t[0] / "web"): True for t in WEB}
     write(agent / "trust.json", json.dumps(trusted, indent=2) + "\n")
@@ -464,7 +519,11 @@ fi
         "agents": {"open_panes": True},
         "keys": {},
         "username": ME,
+        # No update line on camera: the release is the one recorded.
+        "general": {"check_updates": False},
     }) + "\n")
+    # Launched before at this version: no `new since` card and no `new in 0.7 ↗` on camera.
+    write(SUPPORT / "updates.json", json.dumps({"launched": RELEASE.removeprefix("v")}) + "\n")
     write(SUPPORT / "repos.json", json.dumps({"schema": 1, "repos": {ADDRESS: str(CODE)}}) + "\n")
     # David's own picture, as his oyez keeps it (fetched again only when a week old); the team's
     # made up.

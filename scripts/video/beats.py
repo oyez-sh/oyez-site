@@ -18,6 +18,9 @@ FLAKY_MOVES = 10.9
 FLAKY_SAYS = 11.2
 # ⇧⌘U: its space opens on what it finished.
 OPEN_FLAKY = 13.5
+# Rate-limit /api/login's Claude Code asks for a permission, while the flaky test's space is open:
+# after the two the take opens, so ⇧⌘U (the longest waiting first) goes to them.
+RATE_LIMIT_ASKS = 16.0
 # ⌘[: back on the board; the pointer, never seen, rests on its card; ⌥→ moves it to done.
 BACK_FROM_FLAKY = 19.0
 POINT = 19.3
@@ -32,5 +35,5 @@ CAPTIONS = [
     (BACK_FROM_UUID, BACK_FROM_UUID + 1.6, "⌘[", "back to the board"),
     (OPEN_FLAKY, OPEN_FLAKY + 3.0, "⇧⌘U", "see what it finished"),
     (BACK_FROM_FLAKY, MOVE_TO_DONE - 0.1, "⌘[", "back to the board"),
-    (MOVE_TO_DONE, MOVE_TO_DONE + 3.0, "⌥→", "move it to done: its checks run"),
+    (MOVE_TO_DONE, MOVE_TO_DONE + 3.0, "⌥→", "move it to done: its hooks run"),
 ]

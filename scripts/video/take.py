@@ -23,7 +23,7 @@ import beats  # noqa: E402
 import world  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-APP = "/Applications/oyez.app/Contents/MacOS/oyez-app"
+APP = str(world.APP_BUNDLE / "Contents/MacOS/oyez-app")
 TAKER = Path.home() / "Applications/OyezTake.app"
 SOCKET = world.SUPPORT / "oyez.sock"
 SIZE = (1280, 800)
@@ -41,18 +41,23 @@ AGENTS = {
     "dark-settings": "claude-standin dark-settings",
 }
 # Opened in this order, so each settles where the board shows it.
-ORDER = ["dark-settings", "uuid-users", "react-19", "flaky-checkout", "rate-limit-login"]
+ORDER = [world.FIRST, "dark-settings", "uuid-users", "react-19", "flaky-checkout", "rate-limit-login"]
 
 
 def say(line: str) -> None:
     print(f"{time.strftime('%H:%M:%S')} {line}", flush=True)
 
 
+SECRET = world.TAKE / "secret"
+
+
 def ask(request: dict) -> dict:
+    """The app's socket, as the first pane asks it: with its secret (world.py's .zshrc)."""
+    secret = SECRET.read_text().strip() if SECRET.exists() else None
     with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
         connection.settimeout(10)
         connection.connect(str(SOCKET))
-        connection.sendall((json.dumps({"v": 1, **request}) + "\n").encode())
+        connection.sendall((json.dumps({"v": 1, **request, "secret": secret}) + "\n").encode())
         answer = b""
         while not answer.endswith(b"\n"):
             chunk = connection.recv(65536)
@@ -101,6 +106,8 @@ def plan(pid: int, t0: float) -> dict:
         "end": t0 + beats.END + 1.0,
         "log": str(world.TAKE / "take.log"),
         "actions": [
+            # From the first space to the board, `web` third in the sidebar: before T0, cut.
+            at(-1.0, "key", keys="cmd+3"),
             at(beats.OPEN_UUID, "key", keys="cmd+shift+u"),
             at(beats.TYPE_YES, "type", text="yes"),
             at(beats.ANSWER, "key", keys="return"),
@@ -118,7 +125,17 @@ def plan(pid: int, t0: float) -> dict:
 POINT_X, POINT_Y = 860, 125
 
 
+def released() -> None:
+    """The app is the release the script names, signed as oyez ships, never a build of the repo's."""
+    signed = subprocess.run(["codesign", "-dv", str(world.APP_BUNDLE)], capture_output=True, text=True).stderr
+    plist = world.APP_BUNDLE / "Contents/Info.plist"
+    version = subprocess.run(["defaults", "read", str(plist), "CFBundleShortVersionString"], capture_output=True, text=True).stdout.strip()
+    if "Identifier=sh.oyez.app" not in signed or "TeamIdentifier=3HSSNU456Z" not in signed or f"v{version}" != world.RELEASE:
+        raise SystemExit(f"{world.APP_BUNDLE} is not oyez {world.RELEASE} as released: install it from its GitHub release")
+
+
 def main() -> None:
+    released()
     stay = "--stay" in sys.argv
     # Stopped (its pane closed, Ctrl-C), it still takes its app and model down.
     for stop in (signal.SIGHUP, signal.SIGTERM):
@@ -141,8 +158,14 @@ def main() -> None:
             if app.poll() is not None:
                 raise SystemExit("the app quit: see ~/oyez-video/take/app.out")
             time.sleep(0.1)
-        time.sleep(1.5)
-        for task in ORDER:
+        # The window opens on the first space: its pane's secret opens the others.
+        while not SECRET.exists():
+            if app.poll() is not None or time.time() > launched + 20:
+                raise SystemExit("no pane handed its secret: see ~/oyez-video/take/app.out")
+            time.sleep(0.1)
+        say(f"{ORDER[0]}: open")
+        time.sleep(1.2)
+        for task in ORDER[1:]:
             answer = ask({"kind": "open_space", "task": task, "vault": str(world.VAULT)})
             say(f"{task}: {answer.get('ok', answer.get('error'))}")
             time.sleep(1.2)

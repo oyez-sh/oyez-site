@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds OyezTake.app (main.swift) into ~/Applications, signed ad hoc. macOS keys its Screen
-# Recording and Accessibility grants to the build: a new build asks again, so this only builds
-# when main.swift changed.
+# Recording and System & App Protection Override grants (macOS 27's name for Accessibility) to
+# the build: a new build asks again, so this only builds when main.swift changed.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 app="$HOME/Applications/OyezTake.app"
